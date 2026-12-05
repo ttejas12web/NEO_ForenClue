@@ -89,13 +89,13 @@ export function NewsletterSignup() {
         <div className="lg:col-span-7 space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-warning">
             <Sparkles size={14} />
-            <span>Forensic Intelligence Dispatch</span>
+            <span>ForenClue Newsletter</span>
           </div>
           <h3 className="font-heading font-bold text-lg sm:text-xl text-text-main">
-            Stay Updated on Declassified Cases, Lab Simulations & Webinars
+            Stay Updated on New Case Studies, Virtual Labs &amp; Webinars
           </h3>
           <p className="text-sm text-text-muted max-w-xl leading-relaxed">
-            Subscribe to receive forensic science alerts, new virtual lab releases, and upcoming expert seminar invitations straight to your inbox.
+            Subscribe to receive new case study updates, virtual lab releases, and upcoming webinar invitations straight to your inbox.
           </p>
         </div>
 

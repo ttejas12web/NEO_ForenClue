@@ -1,25 +1,22 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { 
-  Menu, 
-  X, 
-  LogOut, 
-  User as UserIcon, 
-  Sun, 
-  Moon, 
+import {
+  Menu,
+  X,
+  LogOut,
+  User as UserIcon,
+  Sun,
+  Moon,
   ChevronDown,
-  BookOpen, 
-  FileText, 
-  Mic, 
-  Video, 
-  Award, 
-  ShieldCheck, 
-  Info, 
-  Users, 
+  BookOpen,
+  Video,
+  Award,
+  ShieldCheck,
+  Users,
   GraduationCap,
   Trophy,
   Microscope,
   LogIn,
-  AlertCircle
+  AlertCircle,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
@@ -27,32 +24,68 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Logo } from '@/components/ui/Logo';
 import { useAuth } from '@/contexts/AuthContext';
 
-const directLinks = [
-  { name: 'Articles', path: '/articles' },
+const mainDirectLinks = [
+  { name: 'Home', path: '/' },
   { name: 'Cases', path: '/cases' },
-  { name: 'Simulations', path: '/simulations' },
   { name: 'Colleges', path: '/colleges' },
   { name: 'Ebooks', path: '/ebooks' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
 ];
 
 const resourcesDropdown = [
-  { name: 'Courses & Training', path: '/courses', icon: BookOpen },
-  { name: 'Quizzes & Challenges', path: '/quizzes', icon: Trophy },
-  { name: 'Webinars & Events', path: '/webinar', icon: Video },
-  { name: 'Forensic Guides', path: '/articles', icon: FileText },
-  { name: 'Virtual Lab Simulations', path: '/simulations', icon: Microscope },
+  {
+    name: 'Courses & Training',
+    description: 'Certified forensic & cyber curricula',
+    path: '/courses',
+    icon: BookOpen,
+  },
+  {
+    name: 'Quizzes & Challenges',
+    description: 'UGC-NET, NFAT & FACT practice tests',
+    path: '/quizzes',
+    icon: Trophy,
+  },
+  {
+    name: 'Webinars & Events',
+    description: 'Live expert sessions & recordings',
+    path: '/webinar',
+    icon: Video,
+  },
+  {
+    name: 'Virtual Lab Simulations',
+    description: '3D microscopy & spectrophotometry labs',
+    path: '/simulations',
+    icon: Microscope,
+  },
 ];
 
 const verifyDropdown = [
-  { name: 'Certificate Verification', path: '/certificate', icon: Award },
-  { name: 'ID Card Verification', path: '/employees', icon: ShieldCheck },
+  {
+    name: 'Certificate Verification',
+    description: 'Validate academic & training credentials',
+    path: '/certificate',
+    icon: Award,
+  },
+  {
+    name: 'ID Card Verification',
+    description: 'Verify official ForenClue personnel IDs',
+    path: '/employees',
+    icon: ShieldCheck,
+  },
 ];
 
 const teamDropdown = [
-  { name: 'Volunteers', path: '/volunteers', icon: Users },
-  { name: 'Campus Ambassadors', path: '/ambassadors', icon: GraduationCap },
+  {
+    name: 'Volunteers',
+    description: 'Forensic outreach & community contributors',
+    path: '/volunteers',
+    icon: Users,
+  },
+  {
+    name: 'Campus Ambassadors',
+    description: 'University student chapter representatives',
+    path: '/ambassadors',
+    icon: GraduationCap,
+  },
 ];
 
 export function Navbar() {
@@ -72,16 +105,29 @@ export function Navbar() {
   useEffect(() => {
     const handleQuotaExceeded = (e: Event) => {
       const customEvent = e as CustomEvent;
-      setQuotaError(customEvent.detail?.message || 'Firestore daily write quota exceeded.');
+      setQuotaError(
+        customEvent.detail?.message || 'Firestore daily write quota exceeded.'
+      );
     };
-    window.addEventListener('firestore-quota-exceeded', handleQuotaExceeded as EventListener);
+    window.addEventListener(
+      'firestore-quota-exceeded',
+      handleQuotaExceeded as EventListener
+    );
     return () => {
-      window.removeEventListener('firestore-quota-exceeded', handleQuotaExceeded as EventListener);
+      window.removeEventListener(
+        'firestore-quota-exceeded',
+        handleQuotaExceeded as EventListener
+      );
     };
   }, []);
 
   useEffect(() => {
-    if (['/courses', '/quizzes', '/webinar'].includes(location.pathname)) {
+    if (
+      ['/courses', '/quizzes', '/webinar', '/simulations'].some(
+        (p) =>
+          location.pathname === p || location.pathname.startsWith(p + '/')
+      )
+    ) {
       setIsMobileResourcesOpen(true);
     }
     if (['/certificate', '/employees'].includes(location.pathname)) {
@@ -95,8 +141,8 @@ export function Navbar() {
   const toggleTheme = () => {
     const root = document.documentElement;
     root.classList.add('theme-transitioning');
-    setIsDark(prev => !prev);
-    
+    setIsDark((prev) => !prev);
+
     if ((window as any).__themeTransitionTimer) {
       clearTimeout((window as any).__themeTransitionTimer);
     }
@@ -121,11 +167,11 @@ export function Navbar() {
         setIsOpen(false);
       }
     };
-    
+
     const handleOrientationChange = () => {
-        setIsOpen(false);
+      setIsOpen(false);
     };
-    
+
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleOrientationChange);
     return () => {
@@ -136,40 +182,57 @@ export function Navbar() {
 
   const isActiveRoute = (path: string) => {
     if (path === '/') return location.pathname === '/';
-    return location.pathname === path || location.pathname.startsWith(path + '/');
+    return (
+      location.pathname === path || location.pathname.startsWith(path + '/')
+    );
   };
 
-  const isResourcesActive = ['/courses', '/quizzes', '/webinar'].some(p => isActiveRoute(p));
-  const isVerifyActive = verifyDropdown.some(item => isActiveRoute(item.path));
-  const isTeamActive = teamDropdown.some(item => isActiveRoute(item.path));
+  const isResourcesActive = resourcesDropdown.some((item) =>
+    isActiveRoute(item.path)
+  );
+  const isVerifyActive = verifyDropdown.some((item) =>
+    isActiveRoute(item.path)
+  );
+  const isTeamActive = teamDropdown.some((item) => isActiveRoute(item.path));
 
   if (location.pathname.startsWith('/admin')) {
     return null;
   }
-  
+
   return (
-    <nav aria-label="Main Navigation" className="print:hidden fixed top-0 left-0 right-0 z-50 bg-crust/90 backdrop-blur-md border-b border-black/10 dark:border-white/10">
+    <nav
+      aria-label="Main Navigation"
+      className="print:hidden fixed top-0 left-0 right-0 z-50 bg-crust/95 backdrop-blur-md border-b border-black/10 dark:border-white/10"
+    >
       {quotaError && (
         <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-300 px-4 py-2 text-xs flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 max-w-7xl mx-auto truncate">
             <AlertCircle size={14} className="shrink-0 text-amber-400" />
-            <span className="truncate"><strong>Firestore Quota Notice:</strong> Free daily write limit reached. Database writes may be temporarily restricted. ({quotaError})</span>
+            <span className="truncate">
+              <strong>Firestore Quota Notice:</strong> Free daily write limit
+              reached. Database writes may be temporarily restricted. (
+              {quotaError})
+            </span>
           </div>
-          <button onClick={() => setQuotaError(null)} className="text-amber-300 hover:text-white p-1 shrink-0">
+          <button
+            onClick={() => setQuotaError(null)}
+            className="text-amber-300 hover:text-white p-1 shrink-0"
+          >
             <X size={14} />
           </button>
         </div>
       )}
+
       <div className="max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 h-20">
-          <div className="flex items-center gap-2 min-w-0 shrink-0">
-            {/* Logo */}
-            <Link 
-              to="/" 
+        <div className="flex items-center justify-between gap-4 h-20">
+          {/* Brand Zone */}
+          <div className="flex items-center min-w-0 shrink-0">
+            <Link
+              to="/"
               className="group flex flex-col justify-center min-w-0 py-1 focus:outline-none"
             >
               <div className="flex flex-col items-start min-w-0">
-                <Logo imgClassName="h-9 xs:h-10 sm:h-12 lg:h-12 transition-transform duration-200 group-hover:scale-[1.01]" />
+                <Logo imgClassName="h-9 xs:h-10 sm:h-11 lg:h-12 transition-transform duration-200 group-hover:scale-[1.01]" />
                 <span className="text-[8px] xs:text-[9px] sm:text-[10px] text-text-muted uppercase tracking-wider xs:tracking-widest mt-0.5 font-bold group-hover:text-warning transition-colors whitespace-nowrap select-none">
                   Your Partner in Forensic Precision
                 </span>
@@ -177,80 +240,91 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Nav - Direct Text Links for Crawlers & Visitors */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            {directLinks.map((link) => {
+          {/* Desktop Navigation Bar: Home, Cases, Colleges, Ebooks, Resources, Verify, Team, About Us */}
+          <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+            {mainDirectLinks.map((link) => {
               const active = isActiveRoute(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
                   className={cn(
-                    "px-2 xl:px-3 py-2 font-medium text-[13px] xl:text-sm transition-colors rounded-md whitespace-nowrap",
+                    'relative px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap shrink-0',
                     active
-                      ? "text-warning font-bold bg-warning/10 dark:bg-warning/20 shadow-xs"
-                      : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                      ? 'text-warning font-semibold'
+                      : 'text-text-main dark:text-white/90 hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                   )}
                 >
                   {link.name}
+                  {active && (
+                    <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-warning rounded-full" />
+                  )}
                 </Link>
               );
             })}
 
-            {/* More Programs & Verification Dropdown */}
-            <div className="relative group/resources-dropdown">
+            {/* Resources Dropdown */}
+            <div className="relative group/resources">
               <button
+                type="button"
                 className={cn(
-                  "flex items-center gap-1 px-2 xl:px-3 py-2 font-medium text-[13px] xl:text-sm transition-colors cursor-default rounded-md whitespace-nowrap",
-                  (isResourcesActive || isVerifyActive || isTeamActive)
-                    ? "text-warning font-bold bg-warning/10 dark:bg-warning/20 shadow-xs"
-                    : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                  'relative flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap shrink-0 cursor-pointer',
+                  isResourcesActive
+                    ? 'text-warning font-semibold'
+                    : 'text-text-main dark:text-white/90 hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                 )}
               >
-                More
-                <ChevronDown size={14} className="transition-transform duration-200 group-hover/resources-dropdown:rotate-180" />
+                <span>Resources</span>
+                <ChevronDown
+                  size={14}
+                  className="text-text-muted group-hover/resources:text-warning transition-transform duration-200 group-hover/resources:rotate-180"
+                />
+                {isResourcesActive && (
+                  <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-warning rounded-full" />
+                )}
               </button>
 
-              <div className="absolute right-0 top-full pt-2 opacity-0 invisible group-hover/resources-dropdown:opacity-100 group-hover/resources-dropdown:visible transition-all duration-200 z-50">
-                <div className="w-60 bg-surface border border-black/10 dark:border-white/10 rounded-md shadow-xl overflow-hidden py-1.5">
-                  <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-text-muted">Learning & Events</div>
-                  {resourcesDropdown.map((link) => {
-                    const Icon = link.icon;
-                    const active = isActiveRoute(link.path);
+              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible translate-y-1 group-hover/resources:opacity-100 group-hover/resources:visible group-hover/resources:translate-y-0 transition-all duration-150 z-50">
+                <div className="w-72 bg-surface border border-black/10 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden p-1.5">
+                  {resourcesDropdown.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActiveRoute(item.path);
                     return (
                       <Link
-                        key={link.path}
-                        to={link.path}
+                        key={item.path}
+                        to={item.path}
                         className={cn(
-                          "flex items-center gap-2.5 px-4 py-2 text-sm transition-colors",
+                          'flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors group/item',
                           active
-                            ? "text-warning font-bold bg-warning/10 dark:bg-warning/20"
-                            : "text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                            ? 'bg-warning/10 text-warning'
+                            : 'hover:bg-black/5 dark:hover:bg-white/5 text-text-main'
                         )}
                       >
-                        <Icon size={15} className={active ? "text-warning" : "text-warning/80"} />
-                        <span>{link.name}</span>
-                      </Link>
-                    );
-                  })}
-                  <div className="my-1 border-t border-black/10 dark:border-white/10" />
-                  <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-text-muted">Verification & Network</div>
-                  {[...verifyDropdown, ...teamDropdown].map((link) => {
-                    const Icon = link.icon;
-                    const active = isActiveRoute(link.path);
-                    return (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        className={cn(
-                          "flex items-center gap-2.5 px-4 py-2 text-sm transition-colors",
-                          active
-                            ? "text-warning font-bold bg-warning/10 dark:bg-warning/20"
-                            : "text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
-                        )}
-                      >
-                        <Icon size={15} className={active ? "text-warning" : "text-warning/80"} />
-                        <span>{link.name}</span>
+                        <div
+                          className={cn(
+                            'mt-0.5 p-2 rounded-lg border transition-colors shrink-0',
+                            active
+                              ? 'bg-warning/20 border-warning/40 text-warning'
+                              : 'bg-crust/60 border-black/10 dark:border-white/10 text-warning/80 group-hover/item:border-warning/30 group-hover/item:text-warning'
+                          )}
+                        >
+                          <Icon size={16} />
+                        </div>
+                        <div className="min-w-0">
+                          <div
+                            className={cn(
+                              'text-sm font-semibold leading-tight transition-colors',
+                              active
+                                ? 'text-warning'
+                                : 'text-text-main group-hover/item:text-warning'
+                            )}
+                          >
+                            {item.name}
+                          </div>
+                          <p className="text-[11px] text-text-muted mt-0.5 leading-snug">
+                            {item.description}
+                          </p>
+                        </div>
                       </Link>
                     );
                   })}
@@ -258,11 +332,170 @@ export function Navbar() {
               </div>
             </div>
 
+            {/* Verify Dropdown */}
+            <div className="relative group/verify">
+              <button
+                type="button"
+                className={cn(
+                  'relative flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap shrink-0 cursor-pointer',
+                  isVerifyActive
+                    ? 'text-warning font-semibold'
+                    : 'text-text-main dark:text-white/90 hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
+                )}
+              >
+                <span>Verify</span>
+                <ChevronDown
+                  size={14}
+                  className="text-text-muted group-hover/verify:text-warning transition-transform duration-200 group-hover/verify:rotate-180"
+                />
+                {isVerifyActive && (
+                  <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-warning rounded-full" />
+                )}
+              </button>
+
+              <div className="absolute left-0 top-full pt-2.5 opacity-0 invisible translate-y-1 group-hover/verify:opacity-100 group-hover/verify:visible group-hover/verify:translate-y-0 transition-all duration-150 z-50">
+                <div className="w-72 bg-surface border border-black/10 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden p-1.5">
+                  {verifyDropdown.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActiveRoute(item.path);
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={cn(
+                          'flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors group/item',
+                          active
+                            ? 'bg-warning/10 text-warning'
+                            : 'hover:bg-black/5 dark:hover:bg-white/5 text-text-main'
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            'mt-0.5 p-2 rounded-lg border transition-colors shrink-0',
+                            active
+                              ? 'bg-warning/20 border-warning/40 text-warning'
+                              : 'bg-crust/60 border-black/10 dark:border-white/10 text-warning/80 group-hover/item:border-warning/30 group-hover/item:text-warning'
+                          )}
+                        >
+                          <Icon size={16} />
+                        </div>
+                        <div className="min-w-0">
+                          <div
+                            className={cn(
+                              'text-sm font-semibold leading-tight transition-colors',
+                              active
+                                ? 'text-warning'
+                                : 'text-text-main group-hover/item:text-warning'
+                            )}
+                          >
+                            {item.name}
+                          </div>
+                          <p className="text-[11px] text-text-muted mt-0.5 leading-snug">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Team Dropdown */}
+            <div className="relative group/team">
+              <button
+                type="button"
+                className={cn(
+                  'relative flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap shrink-0 cursor-pointer',
+                  isTeamActive
+                    ? 'text-warning font-semibold'
+                    : 'text-text-main dark:text-white/90 hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
+                )}
+              >
+                <span>Team</span>
+                <ChevronDown
+                  size={14}
+                  className="text-text-muted group-hover/team:text-warning transition-transform duration-200 group-hover/team:rotate-180"
+                />
+                {isTeamActive && (
+                  <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-warning rounded-full" />
+                )}
+              </button>
+
+              <div className="absolute right-0 top-full pt-2.5 opacity-0 invisible translate-y-1 group-hover/team:opacity-100 group-hover/team:visible group-hover/team:translate-y-0 transition-all duration-150 z-50">
+                <div className="w-72 bg-surface border border-black/10 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden p-1.5">
+                  {teamDropdown.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActiveRoute(item.path);
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={cn(
+                          'flex items-start gap-3 px-3 py-2.5 rounded-lg transition-colors group/item',
+                          active
+                            ? 'bg-warning/10 text-warning'
+                            : 'hover:bg-black/5 dark:hover:bg-white/5 text-text-main'
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            'mt-0.5 p-2 rounded-lg border transition-colors shrink-0',
+                            active
+                              ? 'bg-warning/20 border-warning/40 text-warning'
+                              : 'bg-crust/60 border-black/10 dark:border-white/10 text-warning/80 group-hover/item:border-warning/30 group-hover/item:text-warning'
+                          )}
+                        >
+                          <Icon size={16} />
+                        </div>
+                        <div className="min-w-0">
+                          <div
+                            className={cn(
+                              'text-sm font-semibold leading-tight transition-colors',
+                              active
+                                ? 'text-warning'
+                                : 'text-text-main group-hover/item:text-warning'
+                            )}
+                          >
+                            {item.name}
+                          </div>
+                          <p className="text-[11px] text-text-muted mt-0.5 leading-snug">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* About Us Direct Link */}
+            <Link
+              to="/about"
+              className={cn(
+                'relative px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap shrink-0',
+                isActiveRoute('/about')
+                  ? 'text-warning font-semibold'
+                  : 'text-text-main dark:text-white/90 hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
+              )}
+            >
+              About Us
+              {isActiveRoute('/about') && (
+                <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-warning rounded-full" />
+              )}
+            </Link>
+          </div>
+
+          {/* Desktop Action Zone: Theme Switch & Account */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
               onClick={toggleTheme}
-              className="p-2 ml-2 rounded-full text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5 transition-colors relative overflow-hidden"
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="p-2 rounded-lg text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5 border border-transparent hover:border-black/10 dark:hover:border-white/10 transition-colors relative overflow-hidden cursor-pointer"
+              aria-label={
+                isDark ? 'Switch to light mode' : 'Switch to dark mode'
+              }
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -270,59 +503,79 @@ export function Navbar() {
                   initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
                   animate={{ rotate: 0, scale: 1, opacity: 1 }}
                   exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
                   className="flex items-center justify-center"
                 >
                   {isDark ? (
-                    <Sun size={18} className="text-amber-400 hover:text-amber-300" />
+                    <Sun
+                      size={18}
+                      className="text-amber-400 hover:text-amber-300"
+                    />
                   ) : (
-                    <Moon size={18} className="text-sky-500 hover:text-sky-600" />
+                    <Moon
+                      size={18}
+                      className="text-sky-500 hover:text-sky-600"
+                    />
                   )}
                 </motion.div>
               </AnimatePresence>
             </button>
 
             {user ? (
-              <div className="flex items-center gap-3 ml-4">
-                <div className="relative group/nav-dropdown">
-                  <Link 
-                    to="/dashboard"
-                    className="flex items-center gap-2 px-1 transition-colors group/profile"
-                  >
-                     {user.photoURL ? (
-                        <img src={user.photoURL} alt={user.displayName || 'User'} className="w-6 h-6 rounded-full" />
-                     ) : (
-                        <UserIcon size={18} className="text-text-muted group-hover/profile:text-warning" />
-                     )}
-                     <span className="text-xs font-medium text-text-main max-w-[80px] truncate group-hover/profile:text-warning transition-colors">Dashboard</span>
-                  </Link>
+              <div className="relative group/nav-dropdown">
+                <Link
+                  to="/dashboard"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-black/10 dark:border-white/10 hover:border-warning/40 transition-colors group/profile"
+                >
+                  {user.photoURL ? (
+                    <img
+                      src={user.photoURL}
+                      alt={user.displayName || 'User'}
+                      className="w-6 h-6 rounded-full object-cover"
+                    />
+                  ) : (
+                    <UserIcon
+                      size={17}
+                      className="text-text-muted group-hover/profile:text-warning"
+                    />
+                  )}
+                  <span className="text-xs font-semibold text-text-main max-w-[90px] truncate group-hover/profile:text-warning transition-colors">
+                    Dashboard
+                  </span>
+                  <ChevronDown
+                    size={13}
+                    className="text-text-muted group-hover/profile:text-warning transition-transform duration-200 group-hover/nav-dropdown:rotate-180"
+                  />
+                </Link>
 
-                  <div className="absolute right-0 top-full pt-2 opacity-0 invisible group-hover/nav-dropdown:opacity-100 group-hover/nav-dropdown:visible transition-all duration-200 z-50">
-                    <div className="w-48 bg-surface border border-black/10 dark:border-white/10 rounded-md shadow-xl overflow-hidden py-1">
-                      <Link to="/profile" className="block px-4 py-2 text-sm text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-black/5 dark:bg-white/5 transition-colors">
-                        View Profile
-                      </Link>
-                      <button 
-                        onClick={async () => {
-                          await logout();
-                          navigate('/');
-                        }}
-                        className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-black/5 dark:bg-white/5 transition-colors"
-                      >
-                        <LogOut size={14} />
-                        Sign Out
-                      </button>
-                    </div>
+                <div className="absolute right-0 top-full pt-2 opacity-0 invisible group-hover/nav-dropdown:opacity-100 group-hover/nav-dropdown:visible transition-all duration-150 z-50">
+                  <div className="w-48 bg-surface border border-black/10 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden py-1.5">
+                    <Link
+                      to="/profile"
+                      className="block px-4 py-2 text-sm text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                    >
+                      View Profile
+                    </Link>
+                    <button
+                      onClick={async () => {
+                        await logout();
+                        navigate('/');
+                      }}
+                      className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                    >
+                      <LogOut size={14} />
+                      Sign Out
+                    </button>
                   </div>
                 </div>
               </div>
             ) : (
-              <Link 
+              <Link
                 to="/login"
-                className="ml-3 xl:ml-4 px-4 py-2 bg-warning text-black hover:bg-warning-dark font-black text-xs uppercase tracking-wider rounded-lg transition-all shadow-md shadow-warning/20 flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+                className="px-4 py-2 bg-warning text-black hover:bg-warning-dark font-extrabold text-xs uppercase tracking-wider rounded-lg transition-all shadow-md shadow-warning/20 flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
               >
                 <LogIn size={15} className="shrink-0" />
-                <span>Sign In / Log In</span>
+                <span>Sign In</span>
               </Link>
             )}
           </div>
@@ -332,13 +585,14 @@ export function Navbar() {
             data-admin-editor-ignore="true"
             className="flex lg:hidden items-center gap-1.5 xs:gap-2 shrink-0 ml-auto"
           >
-            {/* Theme Toggle Button */}
             <button
               type="button"
               onClick={toggleTheme}
               className="w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl text-text-main hover:text-warning bg-surface/80 hover:bg-surface border border-black/10 dark:border-white/10 hover:border-warning/40 transition-all duration-200 cursor-pointer relative overflow-hidden flex items-center justify-center shrink-0 active:scale-95 shadow-xs touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-warning"
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={
+                isDark ? 'Switch to light mode' : 'Switch to dark mode'
+              }
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -346,7 +600,7 @@ export function Navbar() {
                   initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
                   animate={{ rotate: 0, scale: 1, opacity: 1 }}
                   exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
                   className="flex items-center justify-center"
                 >
                   {isDark ? (
@@ -358,17 +612,18 @@ export function Navbar() {
               </AnimatePresence>
             </button>
 
-            {/* Mobile Menu Hamburger Toggle */}
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={
+                isOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
               aria-expanded={isOpen}
               className={cn(
-                "w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl transition-all duration-200 flex items-center justify-center shrink-0 cursor-pointer active:scale-95 shadow-xs touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-warning",
-                isOpen 
-                  ? "bg-warning text-black border border-warning font-bold shadow-md shadow-warning/20" 
-                  : "bg-surface/80 hover:bg-surface text-text-main hover:text-warning border border-black/10 dark:border-white/10 hover:border-warning/40"
+                'w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl transition-all duration-200 flex items-center justify-center shrink-0 cursor-pointer active:scale-95 shadow-xs touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-warning',
+                isOpen
+                  ? 'bg-warning text-black border border-warning font-bold shadow-md shadow-warning/20'
+                  : 'bg-surface/80 hover:bg-surface text-text-main hover:text-warning border border-black/10 dark:border-white/10 hover:border-warning/40'
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -381,9 +636,15 @@ export function Navbar() {
                   className="flex items-center justify-center"
                 >
                   {isOpen ? (
-                    <X className="w-5 h-5 xs:w-5.5 xs:h-5.5 text-black" strokeWidth={2.5} />
+                    <X
+                      className="w-5 h-5 xs:w-5.5 xs:h-5.5 text-black"
+                      strokeWidth={2.5}
+                    />
                   ) : (
-                    <Menu className="w-5 h-5 xs:w-5.5 xs:h-5.5" strokeWidth={2.2} />
+                    <Menu
+                      className="w-5 h-5 xs:w-5.5 xs:h-5.5"
+                      strokeWidth={2.2}
+                    />
                   )}
                 </motion.div>
               </AnimatePresence>
@@ -392,19 +653,19 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-crust/98 backdrop-blur-xl border-b border-black/10 dark:border-white/10 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)] shadow-2xl"
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden bg-crust/98 backdrop-blur-xl border-b border-black/10 dark:border-white/10 overflow-y-auto overscroll-contain max-h-[calc(100dvh-5rem)] shadow-2xl"
             style={{ WebkitOverflowScrolling: 'touch' }}
           >
             <div className="px-3 xs:px-4 py-3 sm:py-4 space-y-1 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
-              {directLinks.map((link) => {
+              {mainDirectLinks.map((link) => {
                 const active = isActiveRoute(link.path);
                 return (
                   <Link
@@ -412,35 +673,41 @@ export function Navbar() {
                     to={link.path}
                     onClick={() => setIsOpen(false)}
                     className={cn(
-                      "flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all rounded-lg sm:rounded-xl",
+                      'flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all rounded-lg border',
                       active
-                        ? "text-warning font-bold bg-warning/15 border-l-4 border-warning shadow-xs"
-                        : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                        ? 'text-warning font-bold bg-warning/10 border-warning/30'
+                        : 'border-transparent text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                     )}
                   >
                     <span>{link.name}</span>
-                    {active && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
-                    )}
                   </Link>
                 );
               })}
 
-              {/* Resources Dropdown / Accordion on Mobile */}
+              {/* Resources Accordion on Mobile */}
               <div className="space-y-1">
                 <button
-                  onClick={() => setIsMobileResourcesOpen(!isMobileResourcesOpen)}
+                  type="button"
+                  onClick={() =>
+                    setIsMobileResourcesOpen(!isMobileResourcesOpen)
+                  }
                   className={cn(
-                    "w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg sm:rounded-xl",
+                    'w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg border',
                     isResourcesActive
-                      ? "text-warning font-bold bg-warning/10 border-l-4 border-warning/60"
-                      : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                      ? 'text-warning font-bold bg-warning/10 border-warning/30'
+                      : 'border-transparent text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                   )}
                 >
                   <span>Resources</span>
-                  <ChevronDown size={17} className={cn("transition-transform duration-200 text-text-muted", isMobileResourcesOpen && "rotate-180 text-warning")} />
+                  <ChevronDown
+                    size={17}
+                    className={cn(
+                      'transition-transform duration-200 text-text-muted',
+                      isMobileResourcesOpen && 'rotate-180 text-warning'
+                    )}
+                  />
                 </button>
-                
+
                 <AnimatePresence initial={false}>
                   {isMobileResourcesOpen && (
                     <motion.div
@@ -458,13 +725,18 @@ export function Navbar() {
                             to={link.path}
                             onClick={() => setIsOpen(false)}
                             className={cn(
-                              "flex items-center gap-2.5 px-3 py-2 text-xs sm:text-sm font-medium transition-colors rounded-lg",
+                              'flex items-center gap-2.5 px-3 py-2.5 text-xs sm:text-sm font-medium transition-colors rounded-lg',
                               active
-                                ? "text-warning font-bold bg-warning/10"
-                                : "text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                                ? 'text-warning font-bold bg-warning/10'
+                                : 'text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                             )}
                           >
-                            <Icon size={15} className={active ? "text-warning" : "text-warning/70"} />
+                            <Icon
+                              size={15}
+                              className={
+                                active ? 'text-warning' : 'text-warning/70'
+                              }
+                            />
                             <span>{link.name}</span>
                           </Link>
                         );
@@ -474,21 +746,28 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
 
-              {/* Verify Dropdown / Accordion on Mobile */}
+              {/* Verify Accordion on Mobile */}
               <div className="space-y-1">
                 <button
+                  type="button"
                   onClick={() => setIsMobileVerifyOpen(!isMobileVerifyOpen)}
                   className={cn(
-                    "w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg sm:rounded-xl",
+                    'w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg border',
                     isVerifyActive
-                      ? "text-warning font-bold bg-warning/10 border-l-4 border-warning/60"
-                      : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                      ? 'text-warning font-bold bg-warning/10 border-warning/30'
+                      : 'border-transparent text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                   )}
                 >
                   <span>Verify</span>
-                  <ChevronDown size={17} className={cn("transition-transform duration-200 text-text-muted", isMobileVerifyOpen && "rotate-180 text-warning")} />
+                  <ChevronDown
+                    size={17}
+                    className={cn(
+                      'transition-transform duration-200 text-text-muted',
+                      isMobileVerifyOpen && 'rotate-180 text-warning'
+                    )}
+                  />
                 </button>
-                
+
                 <AnimatePresence initial={false}>
                   {isMobileVerifyOpen && (
                     <motion.div
@@ -506,13 +785,18 @@ export function Navbar() {
                             to={link.path}
                             onClick={() => setIsOpen(false)}
                             className={cn(
-                              "flex items-center gap-2.5 px-3 py-2 text-xs sm:text-sm font-medium transition-colors rounded-lg",
+                              'flex items-center gap-2.5 px-3 py-2.5 text-xs sm:text-sm font-medium transition-colors rounded-lg',
                               active
-                                ? "text-warning font-bold bg-warning/10"
-                                : "text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                                ? 'text-warning font-bold bg-warning/10'
+                                : 'text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                             )}
                           >
-                            <Icon size={15} className={active ? "text-warning" : "text-warning/70"} />
+                            <Icon
+                              size={15}
+                              className={
+                                active ? 'text-warning' : 'text-warning/70'
+                              }
+                            />
                             <span>{link.name}</span>
                           </Link>
                         );
@@ -522,21 +806,28 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
 
-              {/* Team Dropdown / Accordion on Mobile */}
+              {/* Team Accordion on Mobile */}
               <div className="space-y-1">
                 <button
+                  type="button"
                   onClick={() => setIsMobileTeamOpen(!isMobileTeamOpen)}
                   className={cn(
-                    "w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg sm:rounded-xl",
+                    'w-full flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all text-left rounded-lg border',
                     isTeamActive
-                      ? "text-warning font-bold bg-warning/10 border-l-4 border-warning/60"
-                      : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                      ? 'text-warning font-bold bg-warning/10 border-warning/30'
+                      : 'border-transparent text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                   )}
                 >
                   <span>Team</span>
-                  <ChevronDown size={17} className={cn("transition-transform duration-200 text-text-muted", isMobileTeamOpen && "rotate-180 text-warning")} />
+                  <ChevronDown
+                    size={17}
+                    className={cn(
+                      'transition-transform duration-200 text-text-muted',
+                      isMobileTeamOpen && 'rotate-180 text-warning'
+                    )}
+                  />
                 </button>
-                
+
                 <AnimatePresence initial={false}>
                   {isMobileTeamOpen && (
                     <motion.div
@@ -554,13 +845,18 @@ export function Navbar() {
                             to={link.path}
                             onClick={() => setIsOpen(false)}
                             className={cn(
-                              "flex items-center gap-2.5 px-3 py-2 text-xs sm:text-sm font-medium transition-colors rounded-lg",
+                              'flex items-center gap-2.5 px-3 py-2.5 text-xs sm:text-sm font-medium transition-colors rounded-lg',
                               active
-                                ? "text-warning font-bold bg-warning/10"
-                                : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                                ? 'text-warning font-bold bg-warning/10'
+                                : 'text-text-muted hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                             )}
                           >
-                            <Icon size={15} className={active ? "text-warning" : "text-warning/70"} />
+                            <Icon
+                              size={15}
+                              className={
+                                active ? 'text-warning' : 'text-warning/70'
+                              }
+                            />
                             <span>{link.name}</span>
                           </Link>
                         );
@@ -575,35 +871,43 @@ export function Navbar() {
                 to="/about"
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  "flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all rounded-lg sm:rounded-xl",
+                  'flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold transition-all rounded-lg border',
                   isActiveRoute('/about')
-                    ? "text-warning font-bold bg-warning/15 border-l-4 border-warning shadow-xs"
-                    : "text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5"
+                    ? 'text-warning font-bold bg-warning/10 border-warning/30'
+                    : 'border-transparent text-text-main dark:text-white hover:text-warning hover:bg-black/5 dark:hover:bg-white/5'
                 )}
               >
                 <span>About Us</span>
-                {isActiveRoute('/about') && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
-                )}
               </Link>
 
               {user ? (
                 <div className="mt-4 pt-4 border-t border-black/10 dark:border-white/10 space-y-2">
-                  <Link 
+                  <Link
                     to="/dashboard"
                     onClick={() => setIsOpen(false)}
                     className="flex items-center gap-3 p-3 rounded-xl bg-surface/60 hover:bg-surface border border-black/5 dark:border-white/5 transition-all group"
                   >
                     {user.photoURL ? (
-                      <img src={user.photoURL} alt={user.displayName || 'User'} className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-warning/30" />
+                      <img
+                        src={user.photoURL}
+                        alt={user.displayName || 'User'}
+                        className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-warning/30"
+                      />
                     ) : (
                       <div className="w-10 h-10 rounded-full bg-surface-hover flex items-center justify-center shrink-0 border border-black/10 dark:border-white/10">
-                        <UserIcon size={20} className="text-text-muted transition-colors group-hover:text-warning" />
+                        <UserIcon
+                          size={20}
+                          className="text-text-muted transition-colors group-hover:text-warning"
+                        />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-text-main group-hover:text-warning transition-colors truncate">{user.displayName || 'User'}</p>
-                      <p className="text-[10px] text-text-muted uppercase tracking-widest font-mono">View Dashboard &rarr;</p>
+                      <p className="text-sm font-bold text-text-main group-hover:text-warning transition-colors truncate">
+                        {user.displayName || 'User'}
+                      </p>
+                      <p className="text-[10px] text-text-muted uppercase tracking-widest font-mono">
+                        View Dashboard &rarr;
+                      </p>
                     </div>
                   </Link>
                   <Link
@@ -613,10 +917,10 @@ export function Navbar() {
                   >
                     User Profile
                   </Link>
-                  <button 
-                    onClick={async () => { 
-                      await logout(); 
-                      setIsOpen(false); 
+                  <button
+                    onClick={async () => {
+                      await logout();
+                      setIsOpen(false);
                       navigate('/');
                     }}
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-text-muted font-bold text-sm hover:text-red-400 hover:bg-red-500/10 transition-colors rounded-lg cursor-pointer"

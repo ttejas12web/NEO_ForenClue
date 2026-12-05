@@ -149,7 +149,7 @@ export default function Community() {
 
     setIsPosting(true);
     setPostError(null);
-    setPostingStatus('Preparing case file...');
+    setPostingStatus('Preparing your post...');
 
     try {
       console.log("Creating doubtRef...");
@@ -712,7 +712,7 @@ export function PostCard({
       setIsEditing(false);
     } catch (err: any) {
       console.error("Failed to save edit:", err);
-      setEditError(err.message || "Failed to update case file.");
+      setEditError(err.message || "Failed to update post.");
     } finally {
       setIsSavingEdit(false);
       setEditStatus(null);
@@ -733,7 +733,7 @@ export function PostCard({
         {isEditing ? (
           <form onSubmit={handleSaveEdit} className="space-y-6">
             <div className="flex items-center justify-between border-b border-black/10 dark:border-white/5 pb-4">
-              <h4 className="text-lg font-heading font-black uppercase text-warning tracking-wider">Update Query / Case File</h4>
+              <h4 className="text-lg font-heading font-black uppercase text-warning tracking-wider">Edit Question</h4>
               <button 
                 type="button" 
                 onClick={() => {

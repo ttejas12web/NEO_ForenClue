@@ -2231,7 +2231,7 @@ export function runModuleAssignmentAutoCheck(
   const wordCountPassed = words.length >= rubric.minWordCount;
   criteriaResults.push({
     criterionId: 'written-depth',
-    label: `Minimum Technical Dossier Depth (≥ ${rubric.minWordCount} words; current: ${words.length} words)`,
+    label: `Minimum Report Word Count (≥ ${rubric.minWordCount} words; current: ${words.length} words)`,
     passed: wordCountPassed,
     feedback: wordCountPassed
       ? `Verified: Written forensic opinion contains ${words.length} words of detailed analysis.`

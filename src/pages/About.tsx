@@ -205,19 +205,6 @@ export default function About() {
         "Ph.D. Scholar (Genotoxicity & Mutagenicity)",
         "M.Sc. (Forensic Chemistry, Toxicology & Pharmacology)"
       ]
-    },
-    {
-      name: "Dr. Riya Mariya",
-      role: "Advisory Board Member & Forensic Odontologist",
-      image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgobEPn1woMfp278ivQTg-VZsKM02ZvNAQ8bxANMa26tSCP2gWdXJEQgPVcBBBkfeHLwlKdkCS9OlSdqpzE8dvmYtq8GlB1FwXSv49dakFckuCUgmPdsqZfNuqUZcJmIPUA3hRtnjbb1EAQyA4Nic4m9qSuZ3DOflHlZRT1s9ypVR8ob_hvGXnfowCKOgE/s1600/image.png",
-      linkedin: "https://www.linkedin.com/in/dr-riya-mariya/",
-      points: [
-        "Forensic Odontologist & Dentist",
-        "Assistant Professor",
-        "UGC NET Qualified & FACT 2026 Qualified",
-        "PG Professional Diploma in Forensic Archaeology",
-        "ForenClue Advisory Board Member"
-      ]
     }
   ];
 
@@ -251,7 +238,7 @@ export default function About() {
         name: 'India',
       },
       description:
-        'Founded in 2025 and headquartered in Pune, Maharashtra, India, ForenClue is a dedicated Forensic Science and Cybersecurity EdTech platform registered under MSME Udyam, Government of India, empowering students, educators, and investigators through peer-reviewed forensic guides, virtual labs, and documented case studies.',
+        'Founded in 2025 and based in Pune, Maharashtra, India, ForenClue is a dedicated Forensic Science and Cybersecurity education platform registered under MSME Udyam, Government of India, supporting students, educators, and professionals through courses, virtual labs, and documented case studies.',
       knowsAbout: [
         'Forensic Science',
         'Cyber Security',
@@ -319,18 +306,6 @@ export default function About() {
           worksFor: { '@id': 'https://forenclue.in/#organization' },
           sameAs: ['https://www.linkedin.com/in/rajatresearch'],
         },
-        {
-          '@type': 'Person',
-          '@id': 'https://forenclue.in/about#dr-riya-mariya',
-          name: 'Dr. Riya Mariya',
-          jobTitle: 'Advisory Board Member & Forensic Odontologist',
-          description:
-            'Forensic Odontologist, Dentist, Assistant Professor, UGC NET Qualified, FACT 2026 Qualified, PG Professional Diploma in Forensic Archaeology, and ForenClue Advisory Board Member.',
-          image:
-            'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgobEPn1woMfp278ivQTg-VZsKM02ZvNAQ8bxANMa26tSCP2gWdXJEQgPVcBBBkfeHLwlKdkCS9OlSdqpzE8dvmYtq8GlB1FwXSv49dakFckuCUgmPdsqZfNuqUZcJmIPUA3hRtnjbb1EAQyA4Nic4m9qSuZ3DOflHlZRT1s9ypVR8ob_hvGXnfowCKOgE/s1600/image.png',
-          worksFor: { '@id': 'https://forenclue.in/#organization' },
-          sameAs: ['https://www.linkedin.com/in/dr-riya-mariya/'],
-        },
       ],
     },
   ];
@@ -340,7 +315,7 @@ export default function About() {
       <SEO 
         title="About ForenClue – Mission, Editorial Standards, Leadership & Academic Mentors"
         description="Discover ForenClue, India's MSME Udyam registered Forensic Science & Cybersecurity EdTech platform headquartered in Pune, Maharashtra. Review our editorial standards, leadership team, and academic faculty."
-        keywords="about forenclue, forenclue pune, forenclue founders, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia, dr riya mariya, forensic science edtech india, forensic editorial standards"
+        keywords="about forenclue, forenclue pune, forenclue founders, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia, forensic science edtech india, forensic editorial standards"
         canonicalPath="/about"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -356,12 +331,12 @@ export default function About() {
             answer: "ForenClue is led by Founder & CEO Tejas Tapse, Co-Founder Ayush Gaikwad, Managing Director (MD) Pranav Kale Patil, and Chief Technology Officer (CTO) Punam Gadade."
           },
           {
-            question: "Who are the Academic Mentors and Advisory Board Members at ForenClue?",
-            answer: "ForenClue's academic review board includes Rajat Pithadia (UGC-NET & GSET Qualified Assistant Professor at Parul University, Wiley Author, and Ph.D. Scholar in Genotoxicity & Mutagenicity) and Dr. Riya Mariya (Forensic Odontologist, Assistant Professor, UGC-NET & FACT 2026 Qualified, PG Diploma in Forensic Archaeology)."
+            question: "Who are the Academic Mentors at ForenClue?",
+            answer: "ForenClue's academic mentor and editorial reviewer is Rajat Pithadia (UGC-NET & GSET Qualified Assistant Professor at Parul University, Wiley Author, and Ph.D. Scholar in Genotoxicity & Mutagenicity)."
           },
           {
             question: "What are ForenClue's editorial and fact-checking standards?",
-            answer: "Every article, laboratory manual, and forensic case study published on ForenClue undergoes academic review against standard operating procedures from the Directorate of Forensic Science Services (DFSS), Central Forensic Science Laboratories (CFSL), Bharatiya Sakshya Adhiniyam (BSA), and peer-reviewed literature, with primary citations included on every dossier."
+            answer: "Every course, laboratory manual, and forensic case study published on ForenClue undergoes academic review against standard guidelines from the Directorate of Forensic Science Services (DFSS), Central Forensic Science Laboratories (CFSL), Bharatiya Sakshya Adhiniyam (BSA), and peer-reviewed literature, with primary citations included on every case study."
           }
         ]}
         customSchema={aboutCustomSchema}
@@ -452,7 +427,7 @@ export default function About() {
             Editorial Standards, Peer Review &amp; Fact-Checking Policy
           </h2>
           <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-            ForenClue adheres to strict academic publishing and editorial governance standards across all Forensic Guides (<code className="text-warning">/articles</code>), Case Studies (<code className="text-warning">/cases</code>), and Virtual Laboratory Manuals (<code className="text-warning">/simulations</code>):
+            ForenClue adheres to strict academic publishing and editorial governance standards across all Case Studies (<code className="text-warning">/cases</code>), E-Library Publications (<code className="text-warning">/ebooks</code>), and Virtual Laboratory Manuals (<code className="text-warning">/simulations</code>):
           </p>
           <ul className="space-y-3 text-sm text-text-muted leading-relaxed">
             <li className="flex gap-3 items-start">
@@ -469,7 +444,7 @@ export default function About() {
             </li>
             <li className="flex gap-3 items-start">
               <span className="w-1.5 h-1.5 rounded-full bg-warning mt-2 shrink-0" />
-              <span><strong className="text-text-main">Corrections &amp; Updates Protocol:</strong> Readers, university faculty, and legal practitioners may submit citation updates or technical corrections directly to <a href="mailto:forenclue@gmail.com" className="text-warning hover:underline">forenclue@gmail.com</a>. All substantive revisions are timestamped on the respective publication page.</span>
+              <span><strong className="text-text-main">Corrections &amp; Updates Policy:</strong> Readers, university faculty, and legal practitioners may submit citation updates or technical corrections directly to <a href="mailto:forenclue@gmail.com" className="text-warning hover:underline">forenclue@gmail.com</a>. All substantive revisions are dated on the respective publication page.</span>
             </li>
           </ul>
           <div className="pt-4 border-t border-black/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-text-muted">
@@ -478,7 +453,7 @@ export default function About() {
               <strong className="text-text-main">ForenClue Ventures (MSME Udyam Registered)</strong>
             </div>
             <div>
-              <span className="font-mono uppercase text-[10px] text-warning block">Headquarters Base</span>
+              <span className="font-mono uppercase text-[10px] text-warning block">Office Location</span>
               <strong className="text-text-main">Pune, Maharashtra, India</strong>
             </div>
             <div>
@@ -517,7 +492,7 @@ export default function About() {
           Our curriculum, laboratory simulation guides, and forensic case studies are authored and peer-reviewed by credentialed university educators and forensic specialists.
         </p>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-8 max-w-3xl mx-auto">
           {academicMentors.map((mentor, i) => (
             <TeamCard key={i} member={mentor} index={i} />
           ))}

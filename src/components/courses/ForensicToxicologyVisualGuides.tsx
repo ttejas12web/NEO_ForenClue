@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 import { Maximize2, X, ZoomIn, CheckCircle2 } from 'lucide-react';
+import toxM1MindmapImg from '@/assets/images/tox_m1_adme_mindmap_1793820529061.jpg';
+import toxM2VisceraImg from '@/assets/images/tox_m2_viscera_mindmap_1793820532189.jpg';
+import toxM3InstrumentationImg from '@/assets/images/tox_m3_instrumentation_cheatsheet_1793820535965.jpg';
+import toxM4MetalsAlcoholImg from '@/assets/images/tox_m4_metals_alcohol_mindmap_1793820536454.jpg';
+import toxM5NdpsAlkaloidsImg from '@/assets/images/tox_m5_ndps_alkaloids_cheatsheet_1793820539029.jpg';
+import toxM6BiotoxinsBnssImg from '@/assets/images/tox_m6_biotoxins_bnss_mindmap_1793820540273.jpg';
 
 export interface ModuleVisualGuideData {
   moduleNumber: number;
@@ -34,7 +40,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 1,
     code: 'FT2601-M1',
     title: 'Poison Classification, ADME, Receptor Superfamilies & Antidotes',
-    clipartImageSrc: '/src/assets/images/tox_m1_adme_mindmap_1793820529061.jpg',
+    clipartImageSrc: toxM1MindmapImg,
     clipartImageCaption:
       'Figure 1.1: Illustrated Clipart Mindmap — Poison Classification, ADME Pathway, 4 Receptor Superfamilies & Specific Antidotes',
     mindmapTitle: 'Module 01 Mindmap: Principles of Toxicology, ADME & Pharmacodynamics',
@@ -131,7 +137,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 2,
     code: 'FT2601-M2',
     title: 'Autopsy Viscera Preservation, PMR & Isolation from Viscera',
-    clipartImageSrc: '/src/assets/images/tox_m2_viscera_mindmap_1793820532189.jpg',
+    clipartImageSrc: toxM2VisceraImg,
     clipartImageCaption:
       'Figure 2.1: Illustrated Clipart Cheatsheet — Autopsy Viscera Bottles I–IV, Postmortem Redistribution (PMR), Stas-Otto LLE & Conway Microdiffusion',
     mindmapTitle: 'Module 02 Mindmap: Autopsy Viscera Protocol, PMR & Classical Isolation',
@@ -228,7 +234,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 3,
     code: 'FT2601-M3',
     title: 'Acid Digestion, SPE/QuEChERS, Chromatography & Hyphenated MS/Atomic Spectroscopy',
-    clipartImageSrc: '/src/assets/images/tox_m3_instrumentation_cheatsheet_1793820535965.jpg',
+    clipartImageSrc: toxM3InstrumentationImg,
     clipartImageCaption:
       'Figure 3.1: Illustrated Clipart Cheatsheet — Microwave Acid Digestion, 4-Step SPE, Silica Gel TLC Plate, Triple Quadrupole LC-MS/MS & CV-AAS / ICP-MS',
     mindmapTitle: 'Module 03 Mindmap: Sample Digestion, Chromatography & Mass Spectrometry',
@@ -323,7 +329,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 4,
     code: 'FT2601-M4',
     title: 'Metallic Poisons, Inorganic Anions, CNS Depressants & Liquor Estimation',
-    clipartImageSrc: '/src/assets/images/tox_m4_metals_alcohol_mindmap_1793820536454.jpg',
+    clipartImageSrc: toxM4MetalsAlcoholImg,
     clipartImageCaption:
       'Figure 4.1: Illustrated Clipart Mindmap — Reinsch & Marsh Tests, Aluminium Phosphide AgNO3 Test, Fujiwara Reaction & Widmark Liquor Estimation',
     mindmapTitle: 'Module 04 Mindmap: Metallic Poisons, Anions, Volatiles & Alcohol',
@@ -418,7 +424,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 5,
     code: 'FT2601-M5',
     title: 'NDPS Act, Drugs of Abuse, Sports Doping & Alkaloid Characterization',
-    clipartImageSrc: '/src/assets/images/tox_m5_ndps_alkaloids_cheatsheet_1793820539029.jpg',
+    clipartImageSrc: toxM5NdpsAlkaloidsImg,
     clipartImageCaption:
       'Figure 5.1: Illustrated Clipart Cheatsheet — Color Spot Test Rack, Alkaloid Precipitation Reagents & WADA GC-C-IRMS Steroid Isotope Analysis',
     mindmapTitle: 'Module 05 Mindmap: NDPS Drugs, Alkaloids & Sports Doping Analysis',
@@ -514,7 +520,7 @@ export const MODULE_VISUAL_GUIDES: Record<number, ModuleVisualGuideData> = {
     moduleNumber: 6,
     code: 'FT2601-M6',
     title: 'Plant & Animal Poisons, Hair/EtG Forensics & Section 329 BNSS Courtroom Reporting',
-    clipartImageSrc: '/src/assets/images/tox_m6_biotoxins_bnss_mindmap_1793820540273.jpg',
+    clipartImageSrc: toxM6BiotoxinsBnssImg,
     clipartImageCaption:
       'Figure 6.1: Illustrated Clipart Mindmap — Botanical & Animal Poisons, Scalp Hair Segmental Timeline (1 cm/month), Urine EtG & Section 329 BNSS FSL Report',
     mindmapTitle: 'Module 06 Mindmap: Plant/Animal Toxinology, Hair/EtG & Section 329 BNSS',

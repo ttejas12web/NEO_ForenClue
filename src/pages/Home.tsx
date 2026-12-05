@@ -11,7 +11,6 @@ import { UpcomingQuizSection } from '@/components/quiz/UpcomingQuizSection';
 import { RecentELibrarySection } from '@/components/library/RecentELibrarySection';
 import { RecentQuizLeaderboardSection } from '@/components/quiz/RecentQuizLeaderboardSection';
 import { LandingColleges3DSlider } from '@/components/colleges/LandingColleges3DSlider';
-import { FeaturedArticlesSection } from '@/components/editorial/FeaturedArticlesSection';
 
 const MotionLink = motion.create(Link);
 
@@ -138,16 +137,16 @@ The ForenClue Curriculum Board
   return (
     <div className="flex flex-col min-h-screen">
       <SEO 
-        title="Forensic Science & Cybersecurity Publication, Case Studies & Virtual Labs"
-        description="ForenClue is India's dedicated forensic science and cybersecurity educational publication and learning platform based in Pune. Explore peer-reviewed forensic guides, documented case studies, virtual microscope and spectrophotometer labs, and accredited colleges."
-        keywords="forensic science, forensic editorial guides, crime scene investigation, fingerprint analysis, digital forensics, ballistics, forensic toxicology, forensic training india, forenclue"
+        title="Forensic Science & Cybersecurity Case Studies, Courses & Virtual Labs"
+        description="ForenClue is India's dedicated forensic science and cybersecurity educational platform based in Pune. Explore documented case studies, virtual microscope and spectrophotometer labs, e-books, courses, and accredited colleges."
+        keywords="forensic science, crime scene investigation, fingerprint analysis, digital forensics, ballistics, forensic toxicology, forensic training india, forenclue"
         canonicalPath=""
         breadcrumbs={[
           { name: 'Home', path: '/' }
         ]}
         faqs={[
-          { question: "What is ForenClue?", answer: "ForenClue is India's dedicated, MSME Udyam registered forensic science and cybersecurity publication and EdTech platform based in Pune, providing peer-reviewed forensic guides, documented case studies, 3D virtual laboratory simulations, and academic resources." },
-          { question: "Who can use ForenClue resources?", answer: "B.Sc. and M.Sc. Forensic Science students, UGC-NET/FACT aspirants, university faculty, legal professionals, and cybersecurity researchers can freely access our editorial guides, case studies, and virtual laboratory manuals." }
+          { question: "What is ForenClue?", answer: "ForenClue is India's dedicated, MSME Udyam registered forensic science and cybersecurity EdTech platform based in Pune, providing documented case studies, 3D virtual laboratory simulations, courses, e-books, and academic resources." },
+          { question: "Who can use ForenClue resources?", answer: "B.Sc. and M.Sc. Forensic Science students, UGC-NET/FACT aspirants, university faculty, legal professionals, and cybersecurity researchers can freely access our case studies, e-books, and virtual laboratory simulations." }
         ]}
       />
 
@@ -189,7 +188,7 @@ The ForenClue Curriculum Board
             >
               <EditableText 
                 id="home_hero_subtitle" 
-                defaultText="ForenClue is India's dedicated forensic science platform empowering students, educators, and legal professionals with peer-reviewed forensic guides, case-based learning, e-books, virtual simulations, and career pathways."
+                defaultText="ForenClue is India's dedicated forensic science platform empowering students, educators, and legal professionals with case-based learning, e-books, virtual simulations, courses, and career pathways."
                 isTextArea
                 className="text-center"
               />
@@ -197,13 +196,13 @@ The ForenClue Curriculum Board
             
             <motion.div style={{ translateZ: 40 }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <MotionLink 
-                to="/articles"
+                to="/courses"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="w-full sm:w-auto px-8 py-4 bg-warning text-crust font-black uppercase tracking-wider rounded-none relative group overflow-hidden transition-all shadow-xl shadow-warning/20"
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
-                  Read Forensic Guides <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  Explore Courses <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </span>
                 <div className="absolute inset-0 bg-warning-dark transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-0" />
               </MotionLink>
@@ -229,9 +228,6 @@ The ForenClue Curriculum Board
       </section>
 
       <CrimeTape text="INVESTIGATION IN PROGRESS - DO NOT CROSS -" />
-
-      {/* Featured Editorial Forensic Guides & Research Articles (Immediately Below Hero) */}
-      <FeaturedArticlesSection />
 
       {/* 3D Animated Colleges Auto-Slider: "Your City, Your College" */}
       <LandingColleges3DSlider />

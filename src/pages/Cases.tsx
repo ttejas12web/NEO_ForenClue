@@ -413,70 +413,122 @@ export default function Cases() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           {!selectedCase ? (
             <>
-          {/* Header */}
-          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div>
-              <h1 className="text-5xl md:text-7xl font-heading font-black uppercase tracking-tighter mb-4">
-                Forensic <span className="text-warning">Case Studies</span>
-              </h1>
-              <p className="text-lg text-text-muted max-w-2xl font-medium">
-                Academic breakdowns of documented forensic investigations, laboratory methodology, evidentiary chain of custody, and appellate judicial precedent.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 items-center">
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" size={16} />
-                <input 
-                  type="text" 
-                  placeholder="Search case methodology..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-surface border border-black/10 dark:border-white/10 rounded-xl py-3 pl-12 pr-4 text-xs font-bold focus:border-warning/50 outline-none transition-all"
-                />
+          {/* Editorial Header */}
+          <header className="mb-8 pb-6 border-b border-black/10 dark:border-white/10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <p className="text-xs font-mono uppercase tracking-widest text-warning font-semibold mb-2">
+                  ForenClue Case Library · Research &amp; Case Law
+                </p>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-text-main text-balance mb-3">
+                  Forensic <span className="text-warning">Case Studies</span>
+                </h1>
+                <p className="text-base sm:text-lg text-text-muted leading-relaxed">
+                  Clear, well-researched case studies covering forensic methods, evidence handling, and court outcomes.
+                </p>
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide">
-                <Filter size={14} className="text-warning shrink-0" />
-                {[
-                  { id: 'All', label: 'All Disciplines' },
-                  { id: 'Homicide', label: 'Criminalistics' },
-                  { id: 'Cold Case', label: 'Archival Review' },
-                  { id: 'Cyber', label: 'Digital Forensics' },
-                  { id: 'Death Investigation', label: 'Forensic Pathology' },
-                ].map(t => (
-                  <button 
-                    key={t.id}
-                    onClick={() => setFilterType(t.id)}
-                    className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all shrink-0 ${filterType === t.id ? 'bg-warning/10 border-warning text-warning' : 'border-black/10 dark:border-white/5 text-text-muted hover:border-black/10 dark:border-white/10'}`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
+
+              <div className="flex items-center gap-4 shrink-0">
+                <div className="text-left lg:text-right">
+                  <div className="text-2xl font-heading font-extrabold text-text-main tabular-nums">
+                    {filteredArchive.length}
+                  </div>
+                  <div className="text-xs text-text-muted">
+                    {filteredArchive.length === 1 ? 'Published Case' : 'Published Cases'}
+                  </div>
+                </div>
                 {isAdmin && (
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => {
-                       setCaseToEdit(null);
-                       setIsEditorOpen(true);
+                      setCaseToEdit(null);
+                      setIsEditorOpen(true);
                     }}
-                    className="px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-widest border border-warning/50 text-warning hover:bg-warning/10 transition-all shrink-0 flex items-center gap-1"
+                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-warning text-crust hover:bg-warning/90 text-xs font-bold tracking-wide transition-colors flex items-center gap-2 cursor-pointer shrink-0 shadow-sm"
                   >
-                    <Plus size={12}/> Add Case
+                    <Plus size={15} />
+                    <span>Add Case</span>
                   </button>
                 )}
               </div>
             </div>
-          </div>
 
-          {/* Academic & Editorial Framing Disclaimer */}
+            {/* Search & Discipline Filter Toolbar */}
+            <div className="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface/80 border border-black/10 dark:border-white/10 rounded-2xl p-3 sm:p-4">
+              <div className="relative w-full lg:w-80 shrink-0">
+                <Search
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
+                  size={16}
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  placeholder="Search cases by title or topic..."
+                  aria-label="Search cases by title or topic"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full min-h-[42px] bg-base border border-black/10 dark:border-white/10 rounded-xl py-2 pl-10 pr-9 text-sm text-text-main placeholder:text-text-muted focus:border-warning focus:outline-none transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded-md text-text-muted hover:text-text-main hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              <div
+                className="flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Filter cases by subject area"
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted mr-1.5 px-1">
+                  <Filter size={13} className="text-warning shrink-0" aria-hidden="true" />
+                  <span className="hidden sm:inline">Category:</span>
+                </span>
+                {[
+                  { id: 'All', label: 'All Categories' },
+                  { id: 'Homicide', label: 'Criminal Cases' },
+                  { id: 'Cold Case', label: 'Cold Cases' },
+                  { id: 'Cyber', label: 'Digital Forensics' },
+                  { id: 'Death Investigation', label: 'Forensic Pathology' },
+                ].map((t) => {
+                  const active = filterType === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setFilterType(t.id)}
+                      aria-pressed={active}
+                      className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning ${
+                        active
+                          ? 'bg-warning text-crust shadow-sm'
+                          : 'bg-base/70 border border-black/10 dark:border-white/10 text-text-muted hover:text-text-main hover:border-warning/40'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </header>
+
+          {/* Educational Disclaimer */}
           <aside
-            aria-label="Academic and Editorial Disclaimer"
-            className="mb-10 rounded-2xl border border-warning/25 bg-surface p-5 sm:p-6 text-xs sm:text-sm text-text-muted leading-relaxed"
+            aria-label="Educational Disclaimer"
+            className="mb-10 rounded-2xl border border-black/10 dark:border-white/10 bg-surface p-5 sm:p-6 text-xs sm:text-sm text-text-muted leading-relaxed"
           >
-            <div className="flex items-center gap-2 text-warning font-mono font-bold uppercase tracking-wider text-xs mb-1.5">
-              <BookOpen size={15} />
-              <span>Academic Framing &amp; Medico-Legal Educational Disclaimer</span>
+            <div className="flex items-center gap-2 text-warning font-semibold text-xs uppercase tracking-wider mb-1.5">
+              <BookOpen size={15} aria-hidden="true" />
+              <span>Educational Notice</span>
             </div>
             <p>
-              All case studies in the ForenClue Archive are compiled strictly for university-level forensic science, criminalistics, cybersecurity, and legal education. Each dossier focuses on analytical laboratory methodology (DNA profiling, toxicology, ballistics, dactyloscopy, and digital forensics), evidentiary chain of custody, and published judicial judgments. Non-essential sensational details are omitted in accordance with academic publishing standards.
+              All case studies on ForenClue are prepared strictly for academic learning in forensic science, cybersecurity, and law. Each case study focuses on laboratory methods, evidence handling, and published court records, presented in a clear and objective format.
             </p>
           </aside>
 
@@ -534,6 +586,29 @@ export default function Cases() {
               </motion.div>
             ))}
           </div>
+
+          {filteredArchive.length === 0 && (
+            <div className="mt-8 rounded-2xl border border-black/10 dark:border-white/10 bg-surface p-10 text-center">
+              <p className="font-heading text-lg font-bold text-text-main mb-2">
+                No matching case studies found
+              </p>
+              <p className="text-sm text-text-muted max-w-md mx-auto mb-5">
+                Try adjusting your search keywords or switch back to all categories.
+              </p>
+              {(searchQuery || filterType !== 'All') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setFilterType('All');
+                  }}
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-warning text-crust hover:bg-warning/90 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+              )}
+            </div>
+          )}
         </>
       ) : (
         <motion.div 
@@ -592,12 +667,12 @@ export default function Cases() {
             </div>
           </div>
 
-          {/* Academic Case Study Framing Notice */}
-          <aside className="rounded-2xl border border-warning/25 bg-surface p-4 sm:p-5 text-xs sm:text-sm text-text-muted leading-relaxed">
+          {/* Educational Notice */}
+          <aside className="rounded-2xl border border-black/10 dark:border-white/10 bg-surface p-4 sm:p-5 text-xs sm:text-sm text-text-muted leading-relaxed">
             <strong className="text-warning uppercase font-mono tracking-wider block mb-1">
-              Academic Case Study Dossier • Forensic Methodology &amp; Evidentiary Review
+              Educational Case Study · Analysis &amp; Legal Review
             </strong>
-            This case study is presented strictly for educational analysis of forensic science techniques, crime scene reconstruction protocols, and judicial admissibility standards based on public court judgments and documented records.
+            This case study is presented for educational review of forensic methods, evidence handling, and court findings based on public records.
           </aside>
 
           {/* Hero Banner Grid Area */}
@@ -667,9 +742,9 @@ export default function Cases() {
                                   id: `${selectedCase.id}_attachment_${i}`,
                                   title: displayName,
                                   pdfUrl: a,
-                                  author: "ForenClue Forensic Lab",
-                                  category: "Case Support Evidence",
-                                  type: "Attachment Dossier"
+                                  author: "ForenClue Editorial Team",
+                                  category: "Case Reference Document",
+                                  type: "Case Attachment"
                                 });
                               }}
                               key={i} 
@@ -1242,14 +1317,14 @@ export default function Cases() {
                   <Share2 size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black uppercase tracking-tight text-white leading-none">Investigative Share Link</h3>
-                  <p className="text-[10px] text-text-muted mt-1.5 font-mono">Dossier Level: Verified Case Study File</p>
+                  <h3 className="text-lg font-black uppercase tracking-tight text-white leading-none">Share Case Study</h3>
+                  <p className="text-[10px] text-text-muted mt-1.5 font-mono">Verified Case Study</p>
                 </div>
               </div>
 
               {/* Clipboard copy widget */}
               <div className="mb-6">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-[#8e8f99] block mb-2">Secure Dossier URL</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-[#8e8f99] block mb-2">Case Study Link</label>
                 <div className="flex items-center gap-2 p-1.5 bg-[#18191c] border border-white/10 rounded-xl">
                   <input 
                     type="text" 

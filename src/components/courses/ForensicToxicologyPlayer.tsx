@@ -736,12 +736,12 @@ export function ForensicToxicologyPlayer() {
 
             if (isJustEnrolled || hasPurchased || defaultName) {
               const autoEnrollment = createInitialToxEnrollment(
-                defaultName || 'Investigator',
+                defaultName || 'Student',
                 user?.email || '',
                 defaultInst
               );
               setEnrollment(autoEnrollment);
-              setRegNameInput(defaultName || 'Investigator');
+              setRegNameInput(defaultName || 'Student');
               setRegInstInput(defaultInst);
               localStorage.setItem(LOCAL_ENROLLMENT_KEY, JSON.stringify(autoEnrollment));
               if (user) {
@@ -839,7 +839,7 @@ export function ForensicToxicologyPlayer() {
   // Enroll handler
   const handleEnrollSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmedName = regNameInput.trim() || userProfile?.displayName || user?.displayName || 'Investigator';
+    const trimmedName = regNameInput.trim() || userProfile?.displayName || user?.displayName || 'Student';
 
     const newEnrollment = createInitialToxEnrollment(
       trimmedName,

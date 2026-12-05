@@ -4,7 +4,6 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { formatPolicySafeCaseTitle } from '../src/data/caseSources.ts';
-import { FORENSIC_ARTICLES } from '../src/data/forensicArticles.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -80,26 +79,6 @@ async function generateRssFeed() {
       const app = initializeApp(config);
       db = getFirestore(app, config.firestoreDatabaseId);
     }
-
-    // 0. Editorial Forensic Articles
-    FORENSIC_ARTICLES.forEach((article) => {
-      totalItems++;
-      const link = `${baseUrl}/articles/${article.slug}`;
-      const pubDate = formatDate(article.updatedDate || article.publishedDate);
-      const imageUrl = normalizePublicImageUrl(article.heroImage, baseUrl);
-
-      itemsXml += `    <item>\n`;
-      itemsXml += `      <title><![CDATA[${escapeCdata(article.title)}]]></title>\n`;
-      itemsXml += `      <link>${link}</link>\n`;
-      itemsXml += `      <guid isPermaLink="true">${link}</guid>\n`;
-      itemsXml += `      <pubDate>${pubDate}</pubDate>\n`;
-      itemsXml += `      <description><![CDATA[${escapeCdata(article.abstract)}]]></description>\n`;
-      itemsXml += `      <category><![CDATA[${escapeCdata(article.category)}]]></category>\n`;
-      if (imageUrl) {
-        itemsXml += `      <enclosure url="${imageUrl.replace(/&/g, '&amp;')}" length="0" type="image/png" />\n`;
-      }
-      itemsXml += `    </item>\n`;
-    });
 
     // 1. Fetch Cases
     if (db) {
@@ -233,7 +212,7 @@ async function generateRssFeed() {
   <channel>
     <title>ForenClue | Forensic Science EdTech &amp; Investigation Intelligence</title>
     <link>${baseUrl}</link>
-    <description>India's premier forensic science and cybersecurity publication and learning platform based in Pune. Peer-reviewed forensic guides, documented case studies, virtual laboratories, and research e-books.</description>
+    <description>India's premier forensic science and cybersecurity learning platform based in Pune. Documented case studies, virtual laboratories, courses, and research e-books.</description>
     <language>en-in</language>
     <lastBuildDate>${nowUtc}</lastBuildDate>
     <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />

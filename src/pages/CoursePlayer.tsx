@@ -54,6 +54,7 @@ import { handleFirestoreError, OperationType } from "@/lib/firestoreUtils";
 import { LessonQuiz } from '@/components/Quiz';
 import { LectureQna } from '@/components/ui/LectureQna';
 import { ForensicToxicologyPlayer } from '@/components/courses/ForensicToxicologyPlayer';
+import { CourseNumericLockGate } from '@/components/courses/CourseNumericLockGate';
 import { FORENSIC_TOXICOLOGY_COURSE_ID } from '@/services/forensicToxicologyCourse';
 import { 
   PieChart, 
@@ -606,7 +607,7 @@ function ForenclueVideoPlayer({ videoUrl, title, isAdmin, onEditVideoLink }: { v
                   setShowSettingsMenu(!showSettingsMenu);
                 }}
                 className={`text-text-main hover:text-warning transition-colors focus:outline-none p-1.5 rounded-lg cursor-pointer ${showSettingsMenu ? 'bg-neutral-900 text-warning border border-neutral-800' : ''}`}
-                title="Configure Transmission"
+                title="Playback Settings"
               >
                 <Settings size={16} className={showSettingsMenu ? 'animate-spin-slow' : ''} />
               </button>
@@ -629,13 +630,39 @@ function ForenclueVideoPlayer({ videoUrl, title, isAdmin, onEditVideoLink }: { v
 
 export default function CoursePlayer() {
   const { courseId } = useParams();
-  if (parseInt(courseId || '0', 10) === FORENSIC_TOXICOLOGY_COURSE_ID) {
+  const [unlockedCourseId, setUnlockedCourseId] = useState<string | null>(null);
+  const parsedCourseId = parseInt(courseId || '0', 10);
+  const isUnlocked = Boolean(courseId && unlockedCourseId === courseId);
+
+  if (parsedCourseId === FORENSIC_TOXICOLOGY_COURSE_ID) {
+    if (!isUnlocked) {
+      const runningCourse = COURSES.find((c) => c.id === FORENSIC_TOXICOLOGY_COURSE_ID);
+      return (
+        <CourseNumericLockGate
+          courseTitle={runningCourse?.title || 'Certificate Course in Forensic Toxicology'}
+          courseSubtitle={runningCourse?.duration ? `FT2601 • ${runningCourse.duration}` : undefined}
+          onUnlock={() => setUnlockedCourseId(courseId || String(FORENSIC_TOXICOLOGY_COURSE_ID))}
+        />
+      );
+    }
     return <ForensicToxicologyPlayer />;
   }
-  return <StandardCoursePlayer />;
+
+  return (
+    <StandardCoursePlayer
+      isUnlocked={isUnlocked}
+      onUnlock={() => setUnlockedCourseId(courseId || null)}
+    />
+  );
 }
 
-function StandardCoursePlayer() {
+function StandardCoursePlayer({
+  isUnlocked,
+  onUnlock,
+}: {
+  isUnlocked: boolean;
+  onUnlock: () => void;
+}) {
   const { courseId } = useParams();
   const navigate = useNavigate();
   const { user, userProfile, isAdmin, loading } = useAuth();
@@ -900,12 +927,22 @@ function StandardCoursePlayer() {
       window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
     } else {
       navigator.clipboard.writeText(url);
-      alert("Investigation link copied to clipboard.");
+      alert("Course link copied to clipboard.");
     }
     setActiveShareMenu(false);
   };
 
   if (!course) return null;
+
+  if (course.publicationStatus === 'published' && !isUnlocked) {
+    return (
+      <CourseNumericLockGate
+        courseTitle={course.title}
+        courseSubtitle={`${course.category} • ${course.duration}`}
+        onUnlock={onUnlock}
+      />
+    );
+  }
 
   const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
   const progressPercent = Math.round((completedLessons.length / totalLessons) * 100);

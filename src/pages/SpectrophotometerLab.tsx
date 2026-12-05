@@ -379,12 +379,6 @@ export default function SpectrophotometerLab() {
           </ol>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              to="/articles/uv-vis-spectrophotometry-beer-lambert-law-forensic-chemistry"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-warning/15 border border-warning/30 text-xs font-bold text-warning hover:bg-warning hover:text-crust transition-colors"
-            >
-              <span>Read Full UV-Vis Spectrophotometry Editorial Guide</span>
-            </Link>
-            <Link
               to="/simulations/microscope"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-black/10 dark:border-white/10 text-xs font-bold text-text-main hover:border-info hover:text-info transition-colors"
             >

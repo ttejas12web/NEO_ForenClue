@@ -8,7 +8,6 @@ import {
   hasValidCaseSources,
   formatPolicySafeCaseTitle,
 } from '../src/data/caseSources.ts';
-import { FORENSIC_ARTICLES } from '../src/data/forensicArticles.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -109,12 +108,6 @@ async function generateSitemap() {
     // Canonical static pages (NO parameterized /colleges?... URLs)
     const staticPages = [
       { path: '/', priority: '1.0', changefreq: 'daily' },
-      { path: '/articles', priority: '0.95', changefreq: 'daily' },
-      ...FORENSIC_ARTICLES.map((article) => ({
-        path: `/articles/${article.slug}`,
-        priority: '0.9',
-        changefreq: 'weekly',
-      })),
       {
         path: '/about',
         priority: '0.9',

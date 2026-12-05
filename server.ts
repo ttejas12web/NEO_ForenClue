@@ -13,7 +13,6 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 import { COURSES } from './src/constants';
 import { formatPolicySafeCaseTitle } from './src/data/caseSources';
-import { FORENSIC_ARTICLES, getForensicArticleBySlug } from './src/data/forensicArticles';
 
 const __filename = typeof process !== 'undefined' && process.argv[1] ? process.argv[1] : '';
 const currentDir = typeof __dirname !== 'undefined' ? __dirname : (typeof process !== 'undefined' ? process.cwd() : '');
@@ -1601,32 +1600,17 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     try {
       let html = fs.readFileSync(indexPath, 'utf-8');
       
-      let title = "ForenClue | Forensic Science & Cybersecurity Educational Publication & Virtual Lab";
-      let summary = "India's peer-reviewed forensic science and cybersecurity learning platform. Explore long-form forensic guides, documented case studies, 3D laboratory simulations, and verified university directories.";
+      let title = "ForenClue | Forensic Science & Cybersecurity Learning Platform & Virtual Lab";
+      let summary = "India's dedicated forensic science and cybersecurity learning platform. Explore documented case studies, 3D laboratory simulations, e-books, and verified university directories.";
       let image = 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0';
       
       const cleanPath = req.path.replace(/\/+$/, '') || '/';
-      let matchedArticle = null as ReturnType<typeof getForensicArticleBySlug>;
 
       try {
         if (cleanPath === '/' || cleanPath === '') {
-          title = "ForenClue | Forensic Science & Cybersecurity Educational Publication & Virtual Lab";
-          summary = "India's peer-reviewed forensic science and cybersecurity learning platform. Explore long-form forensic guides, documented case studies, 3D laboratory simulations, and verified university directories.";
+          title = "ForenClue | Forensic Science & Cybersecurity Learning Platform & Virtual Lab";
+          summary = "India's dedicated forensic science and cybersecurity learning platform. Explore documented case studies, 3D laboratory simulations, e-books, and verified university directories.";
           image = 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0';
-        }
-        else if (cleanPath === '/articles' || cleanPath === '/guides') {
-          title = 'Forensic Science & Cybersecurity Editorial Guides & Monograph Archive | ForenClue';
-          summary = 'Peer-reviewed long-form articles on crime scene protocol, GC-MS toxicology, trace microscopy, UV-Vis spectrophotometry, forensic odontology, and digital incident response.';
-        }
-        else if (cleanPath.startsWith('/articles/') || cleanPath.startsWith('/guides/')) {
-          const slug = cleanPath.split('/')[2] || '';
-          const article = getForensicArticleBySlug(slug);
-          if (article) {
-            matchedArticle = article;
-            title = `${article.title} | ForenClue Forensic Guides`;
-            summary = article.metaDescription || article.abstract;
-            image = article.heroImage || image;
-          }
         }
         else if (cleanPath === '/cases' || cleanPath === '/case-studies' || cleanPath.startsWith('/cases/') || cleanPath.startsWith('/case-studies/')) {
           image = '/images/og/case-studies.png';
@@ -2002,7 +1986,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           // Check if this is a single top-level permalink route like /FC-EBOOK-102
           const seg = cleanPath.slice(1);
           const reservedRoutes = [
-            'about', 'articles', 'guides', 'courses', 'cases', 'case-studies', 'careers', 'community', 'services', 
+            'about', 'courses', 'cases', 'case-studies', 'careers', 'community', 'services', 
             'ebooks', 'files', 'contact', 'privacy', 'terms', 'profile', 'dashboard', 
             'login', 'admin', 'podcast', 'certificate', 'webinar', 'webinars', 'employees', 
             'volunteers', 'ambassadors', 'campus-ambassadors', 'forms', 'simulations', 'quizzes',
@@ -2036,14 +2020,9 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       
       // Enforce clean canonical URLs:
       // - /colleges and /college ALWAYS canonicalize to https://forenclue.in/colleges (stripping ?q=, ?country=, ?degree=, ?fee=, etc.)
-      // - /guides and /guides/:slug canonicalize to /articles and /articles/:slug
       let canonicalPath = cleanPath;
       if (cleanPath === '/college' || cleanPath === '/colleges') {
         canonicalPath = '/colleges';
-      } else if (cleanPath === '/guides') {
-        canonicalPath = '/articles';
-      } else if (cleanPath.startsWith('/guides/')) {
-        canonicalPath = `/articles/${cleanPath.split('/')[2] || ''}`;
       } else if (cleanPath === '/cases' && req.query.case) {
         canonicalPath = `/cases?case=${encodeURIComponent(String(req.query.case))}`;
       } else if (cleanPath === '/ebooks' && req.query.id) {
@@ -2126,7 +2105,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           ]
         },
         {
-          '@type': cleanPath.startsWith('/articles') || cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'Article' : 'WebPage',
+          '@type': cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'Article' : 'WebPage',
           '@id': `${absoluteUrl}#webpage`,
           'url': absoluteUrl,
           'name': title,
@@ -2200,7 +2179,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="${absoluteUrl}" />
-    <meta property="og:type" content="${cleanPath.startsWith('/articles') || cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'article' : 'website'}" />
+    <meta property="og:type" content="${cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'article' : 'website'}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ForenClue" />
     <meta name="twitter:creator" content="@ForenClue" />
@@ -2225,21 +2204,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       html = html.replace('<head>', `<head>\n${metaTags}`);
 
       // Inject semantic HTML fallback inside #root so Googlebot and AdSense crawlers always see full semantic <article>, <h1>, <p>, and navigation links on initial HTML response
-      const articleBodyHtml = matchedArticle
-        ? matchedArticle.sections
-            .map(
-              (sec) =>
-                `<section><h2>${escapeHTML(sec.heading)}</h2>${sec.paragraphs
-                  .map((p) => `<p>${escapeHTML(p)}</p>`)
-                  .join('')}</section>`
-            )
-            .join('')
-        : `<p>${escapeHTML(summary)}</p><section><h2>ForenClue Editorial Forensic Science Guides</h2><ul>${FORENSIC_ARTICLES.map(
-            (a) =>
-              `<li><a href="/articles/${escapeHTML(a.slug)}">${escapeHTML(a.title)}</a> — ${escapeHTML(a.metaDescription)}</li>`
-          ).join('')}</ul></section>`;
-
-      const ssrSemanticContent = `<div data-progressive-content="true"><header><nav aria-label="Primary Navigation"><a href="/">ForenClue</a> · <a href="/articles">Articles</a> · <a href="/cases">Cases</a> · <a href="/simulations">Simulations</a> · <a href="/colleges">Colleges</a> · <a href="/ebooks">Ebooks</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></nav></header><main><article><h1>${escapeHTML(title.replace(/\s*\|\s*ForenClue.*$/i, ''))}</h1>${articleBodyHtml}</article></main></div>`;
+      const ssrSemanticContent = `<div data-progressive-content="true"><header><nav aria-label="Primary Navigation"><a href="/">ForenClue</a> · <a href="/courses">Courses</a> · <a href="/cases">Cases</a> · <a href="/simulations">Simulations</a> · <a href="/colleges">Colleges</a> · <a href="/ebooks">Ebooks</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></nav></header><main><article><h1>${escapeHTML(title.replace(/\s*\|\s*ForenClue.*$/i, ''))}</h1><p>${escapeHTML(summary)}</p></article></main></div>`;
 
       html = html.replace('<div id="root"></div>', `<div id="root">${ssrSemanticContent}</div>`);
 

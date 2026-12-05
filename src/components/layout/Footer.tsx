@@ -67,9 +67,6 @@ export function Footer() {
             </h4>
             <ul className="space-y-3.5 text-sm text-text-muted">
               <li>
-                <Link to="/articles" className="hover:text-warning transition-colors duration-200">Forensic Articles</Link>
-              </li>
-              <li>
                 <Link to="/cases" className="hover:text-warning transition-colors duration-200">Case Studies</Link>
               </li>
               <li>

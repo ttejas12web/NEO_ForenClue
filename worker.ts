@@ -8,10 +8,6 @@ import {
   hasValidCaseSources,
   formatPolicySafeCaseTitle,
 } from './src/data/caseSources';
-import {
-  FORENSIC_ARTICLES,
-  getForensicArticleBySlug,
-} from './src/data/forensicArticles';
 
 interface Env {
   ASSETS: {
@@ -88,23 +84,9 @@ const COLLEGES_OG_IMAGE =
 
 const ROUTE_DEFAULTS: Record<string, Omit<SocialMetadata, 'canonicalUrl' | 'dynamic'>> = {
   '/': {
-    title: 'ForenClue | Forensic Science & Cybersecurity Educational Publication & Virtual Lab',
+    title: 'ForenClue | Forensic Science & Cybersecurity Learning Platform & Virtual Lab',
     description:
-      "India's peer-reviewed forensic science and cybersecurity learning platform. Explore long-form forensic guides, documented case studies, 3D laboratory simulations, and verified university directories.",
-    image: DEFAULT_IMAGE,
-    type: 'website',
-  },
-  '/articles': {
-    title: 'Forensic Science & Cybersecurity Editorial Guides & Monograph Archive | ForenClue',
-    description:
-      'Peer-reviewed long-form articles on crime scene protocol, GC-MS toxicology, trace microscopy, UV-Vis spectrophotometry, forensic odontology, and digital incident response.',
-    image: DEFAULT_IMAGE,
-    type: 'website',
-  },
-  '/guides': {
-    title: 'Forensic Science & Cybersecurity Editorial Guides & Monograph Archive | ForenClue',
-    description:
-      'Peer-reviewed long-form articles on crime scene protocol, GC-MS toxicology, trace microscopy, UV-Vis spectrophotometry, forensic odontology, and digital incident response.',
+      "India's dedicated forensic science and cybersecurity learning platform. Explore documented case studies, 3D laboratory simulations, e-books, and verified university directories.",
     image: DEFAULT_IMAGE,
     type: 'website',
   },
@@ -231,8 +213,6 @@ const ROUTE_DEFAULTS: Record<string, Omit<SocialMetadata, 'canonicalUrl' | 'dyna
 
 const STATIC_PAGE_PATHS = new Set([
   '/',
-  '/articles',
-  '/guides',
   '/about',
   '/courses',
   '/cases',
@@ -273,7 +253,6 @@ const STATIC_PAGE_PATHS = new Set([
 ]);
 
 const DYNAMIC_PAGE_PATTERNS = [
-  /^\/(?:articles|guides)\/[^/]+$/,
   /^\/(?:cases|case-studies)\/[^/]+$/,
   /^\/player\/[^/]+$/,
   /^\/quizzes\/[^/]+(?:\/leaderboard)?$/,
@@ -764,31 +743,6 @@ function baseMetadata(url: URL): SocialMetadata {
   const path = url.pathname.replace(/\/$/, '') || '/';
   const defaults = ROUTE_DEFAULTS[path] || ROUTE_DEFAULTS[routeRoot(path)] || ROUTE_DEFAULTS['/'];
 
-  const articleMatch = path.match(/^\/(?:articles|guides)\/([^/]+)$/);
-  if (articleMatch) {
-    const article = getForensicArticleBySlug(articleMatch[1]);
-    if (article) {
-      return {
-        title: `${article.title} | ForenClue Forensic Guides`,
-        description: article.metaDescription || article.abstract,
-        image: article.heroImage || DEFAULT_IMAGE,
-        canonicalUrl: `${SITE_ORIGIN}/articles/${article.slug}`,
-        ogUrl: `${SITE_ORIGIN}/articles/${article.slug}`,
-        type: 'article',
-        dynamic: false,
-      };
-    }
-  }
-
-  if (path === '/guides') {
-    return {
-      ...defaults,
-      canonicalUrl: `${SITE_ORIGIN}/articles`,
-      ogUrl: `${SITE_ORIGIN}/articles`,
-      dynamic: false,
-    };
-  }
-
   if (path === '/webinar') {
     const eventId = url.searchParams.get('id') || url.searchParams.get('event');
     if (eventId) {
@@ -1029,10 +983,8 @@ function metadataMarkup(metadata: SocialMetadata): string {
 }
 
 const PUBLIC_ROUTE_CONTEXT: Record<string, string> = {
-  '/': 'ForenClue is a peer-reviewed forensic science and cybersecurity educational publication and virtual laboratory headquartered in Pune, Maharashtra, India. Explore long-form forensic guides, documented criminalistics case studies, interactive 3D microscopy and UV-Vis spectrophotometry simulators, UGC-NET (Code 82) and NFAT diagnostic assessments, and a verified directory of 120+ forensic science universities.',
-  '/articles': 'The ForenClue Editorial Monograph & Forensic Guides Archive publishes peer-reviewed educational articles on crime-scene chain of custody (BNSS/BSA Section 63), GC-MS postmortem toxicology, compound & comparison light microscopy, UV-Vis spectrophotometry (Beer-Lambert Law), forensic odontology evidentiary standards, and volatile memory incident response.',
-  '/guides': 'The ForenClue Editorial Monograph & Forensic Guides Archive publishes peer-reviewed educational articles on crime-scene chain of custody, GC-MS postmortem toxicology, compound & comparison light microscopy, UV-Vis spectrophotometry, forensic odontology evidentiary standards, and volatile memory incident response.',
-  '/about': 'Founded in 2025 and headquartered in Pune, Maharashtra, India, ForenClue (ForenClue Ventures) is an MSME Udyam registered Forensic Science and Cybersecurity EdTech platform led by Founder & CEO Tejas Tapse, Co-Founder Ayush Gaikwad, MD Pranav Kale Patil, CTO Punam Gadade, Academic Mentor Rajat Pithadia, and Advisory Board Member Dr. Riya Mariya.',
+  '/': 'ForenClue is a dedicated forensic science and cybersecurity educational platform and virtual laboratory headquartered in Pune, Maharashtra, India. Explore documented criminalistics case studies, interactive 3D microscopy and UV-Vis spectrophotometry simulators, UGC-NET (Code 82) and NFAT diagnostic assessments, and a verified directory of 120+ forensic science universities.',
+  '/about': 'Founded in 2025 and headquartered in Pune, Maharashtra, India, ForenClue (ForenClue Ventures) is an MSME Udyam registered Forensic Science and Cybersecurity EdTech platform led by Founder & CEO Tejas Tapse, Co-Founder Ayush Gaikwad, MD Pranav Kale Patil, CTO Punam Gadade, and Academic Mentor Rajat Pithadia.',
   '/cases': 'The Academic Forensic Case Studies Archive examines how crime-scene documentation, medico-legal autopsy, STR DNA profiling, latent fingerprint development, Section 65B/63 electronic evidence certification, firearm toolmark comparison, and forensic toxicology contribute to judicial findings.',
   '/courses': 'Browse published forensic science learning paths. Course pages explain the syllabus, intended academic level, estimated duration, instructor credentials, and learning objectives.',
   '/ebooks': 'The ForenClue Open Forensic Reference E-Library organizes forensic science reference textbooks, laboratory SOP manuals, UGC-NET study notes, and peer-reviewed research papers across Forensic Chemistry, Questioned Documents, Forensic Biology, and Digital Forensics.',
@@ -1056,47 +1008,12 @@ function progressiveContentMarkup(metadata: SocialMetadata): string {
   const description = escapeHtml(metadata.description);
   const body = escapeHtml(context);
 
-  const articleMatch = path.match(/^\/(?:articles|guides)\/([^/]+)$/);
-  if (articleMatch) {
-    const article = getForensicArticleBySlug(articleMatch[1]);
-    if (article) {
-      const sectionsHtml = article.sections
-        .map(
-          (sec) =>
-            `<section><h2>${escapeHtml(sec.heading)}</h2>${sec.paragraphs
-              .map((p) => `<p>${escapeHtml(p)}</p>`)
-              .join('')}</section>`,
-        )
-        .join('');
-      const refsHtml = article.references
-        .map((r) => `<li>${escapeHtml(`${r.authors} (${r.year}). ${r.title}. ${r.publication}`)}</li>`)
-        .join('');
-      return [
-        '<div data-progressive-content="true">',
-        '<header><a href="/">ForenClue — Your Partner in Forensic Precision</a></header>',
-        `<main><article><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.abstract)}</p><p>By ${escapeHtml(article.author.name)} (${escapeHtml(article.author.role)}) · Published ${escapeHtml(article.publishedDate)} · ${article.readingTimeMinutes} min read</p>${sectionsHtml}<section><h2>References &amp; Citations</h2><ol>${refsHtml}</ol></section></article></main>`,
-        '<nav aria-label="Public learning sections">',
-        '<a href="/articles">Forensic Articles</a> · <a href="/cases">Case Studies</a> · <a href="/simulations">Virtual Labs</a> · <a href="/colleges">Colleges Directory</a> · <a href="/ebooks">E-Library</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a>',
-        '</nav>',
-        '</div>',
-      ].join('');
-    }
-  }
-
-  const articlesListHtml =
-    path === '/' || path === '/articles' || path === '/guides'
-      ? `<section><h2>Peer-Reviewed Forensic Science &amp; Cybersecurity Articles</h2><ul>${FORENSIC_ARTICLES.map(
-          (a) =>
-            `<li><a href="/articles/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> — ${escapeHtml(a.metaDescription)}</li>`,
-        ).join('')}</ul></section>`
-      : '';
-
   return [
     '<div data-progressive-content="true">',
     '<header><a href="/">ForenClue — Your Partner in Forensic Precision</a></header>',
-    `<main><article><h1>${title}</h1><p>${description}</p><p>${body}</p>${articlesListHtml}</article></main>`,
+    `<main><article><h1>${title}</h1><p>${description}</p><p>${body}</p></article></main>`,
     '<nav aria-label="Public learning sections">',
-    '<a href="/articles">Forensic Articles</a> · <a href="/cases">Case Studies</a> · <a href="/simulations">Virtual Labs</a> · <a href="/colleges">Forensic Science Colleges Directory</a> · <a href="/courses">Courses</a> · <a href="/ebooks">E-Library</a> · <a href="/quizzes">Quizzes</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a>',
+    '<a href="/cases">Case Studies</a> · <a href="/simulations">Virtual Labs</a> · <a href="/colleges">Forensic Science Colleges Directory</a> · <a href="/courses">Courses</a> · <a href="/ebooks">E-Library</a> · <a href="/quizzes">Quizzes</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a>',
     '</nav>',
     '</div>',
   ].join('');

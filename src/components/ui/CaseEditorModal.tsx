@@ -266,7 +266,7 @@ export function CaseEditorModal({ onClose, caseToEdit, userEmail }: CaseEditorMo
     setLoading(true);
     setErrorMessage(null);
     setSuccessMessage(null);
-    setStatusMessage('Analyzing and preparing dossier files...');
+    setStatusMessage('Preparing case study files...');
 
     try {
       let mainImageUrl = convertGDriveUrl(existingImage);
@@ -305,7 +305,7 @@ export function CaseEditorModal({ onClose, caseToEdit, userEmail }: CaseEditorMo
       }
 
       // 4. Sanitize and prepare case payload
-      setStatusMessage('Sanitizing links and formatting dossier...');
+      setStatusMessage('Formatting case study content...');
       const convertedDetails = convertGDriveUrlsInText(formData.details);
 
       const effectiveUserEmail = (userEmail && userEmail.trim()) || 'forenclue@gmail.com';
@@ -343,7 +343,7 @@ export function CaseEditorModal({ onClose, caseToEdit, userEmail }: CaseEditorMo
         savedResult = { id: caseToEdit.id, ...caseData };
       } else {
         // Create new document
-        setStatusMessage('Enrolling new case dossier in database...');
+        setStatusMessage('Saving new case study...');
         const newDocRef = await addDoc(collection(db, 'cases'), {
           ...caseData,
           createdAt: serverTimestamp()
@@ -647,7 +647,7 @@ export function CaseEditorModal({ onClose, caseToEdit, userEmail }: CaseEditorMo
                       <label className="block text-[9px] font-mono uppercase tracking-wider text-text-muted mb-1">Image Address / Link</label>
                       <span className="text-[10px] font-mono text-text-main block truncate pr-8">{img.url}</span>
                       
-                      <label className="block text-[9px] font-mono uppercase tracking-wider text-text-muted mt-2 mb-1 font-bold">Dossier Caption</label>
+                      <label className="block text-[9px] font-mono uppercase tracking-wider text-text-muted mt-2 mb-1 font-bold">Image Caption</label>
                       <input 
                         type="text" 
                         value={img.caption || ''} 

@@ -272,8 +272,8 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-base py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden flex items-center justify-center">
       <SEO 
-        title="Sign In / Sign Up | Investigator Portal" 
-        description="Access the ForenClue Investigator Dashboard to view courses, certifications, case studies, and join the community." 
+        title="Sign In / Sign Up | Member Portal" 
+        description="Sign in to your ForenClue account to access courses, certificates, case studies, and the community." 
         noindex={true} 
       />
       {/* Dynamic scan line forensic grid background */}
@@ -497,7 +497,7 @@ export default function Login() {
                         required
                         value={simulatedEmail}
                         onChange={(e) => setSimulatedEmail(e.target.value)}
-                        placeholder="investigator@forenclue.in"
+                        placeholder="name@example.com"
                         className="w-full bg-base/50 text-text-main placeholder-text-muted/40 text-xs rounded-xl border border-black/15 dark:border-white/5 pl-10 pr-4 h-11 focus:outline-none focus:border-warning/50 transition-all font-mono"
                       />
                     </div>
@@ -506,7 +506,7 @@ export default function Login() {
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
                       <label className="block text-[10px] font-bold text-text-muted uppercase tracking-widest">
-                        Password Key
+                        Password
                       </label>
                       {activeTab === 'signin' && (
                         <button
@@ -611,7 +611,7 @@ export default function Login() {
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="block text-[10px] font-bold text-text-muted uppercase tracking-widest">
-                          Confirm Password Key
+                          Confirm Password
                         </label>
                         {confirmPassword.length > 0 && (
                           <span className={`text-[10px] font-mono font-bold ${
@@ -734,13 +734,13 @@ export default function Login() {
                     Reset Credentials
                   </h3>
                   <p className="text-[11px] font-mono text-text-muted">
-                    Expiring Token & Verified Email Dispatch
+                    Email Password Reset
                   </p>
                 </div>
               </div>
 
               <p className="text-xs text-text-muted leading-relaxed mb-4">
-                Enter your registered account email address. Firebase will generate a secure, expiring, single-use password reset token and dispatch it to your inbox.
+                Enter your registered email address and we will send a password reset link to your inbox.
               </p>
 
               {resetErrorMsg && (
@@ -771,7 +771,7 @@ export default function Login() {
                       required
                       value={resetEmail}
                       onChange={(e) => setResetEmail(e.target.value)}
-                      placeholder="investigator@forenclue.in"
+                      placeholder="name@example.com"
                       className="w-full bg-base/80 text-text-main text-xs font-mono rounded-xl border border-warning/40 pl-10 pr-4 h-11 focus:outline-none focus:border-warning focus:ring-1 focus:ring-warning transition-all"
                     />
                   </div>

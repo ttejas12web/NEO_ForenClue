@@ -4202,7 +4202,7 @@ export default function Admin() {
                           onClick={() => setActiveTab('courses')}
                           className="p-4 bg-base hover:bg-black/10 dark:hover:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl cursor-pointer transition-colors"
                         >
-                          <h3 className="font-bold text-sm text-warning mb-2 uppercase">Create Course Dossier</h3>
+                          <h3 className="font-bold text-sm text-warning mb-2 uppercase">Create Course</h3>
                           <p className="text-xs text-text-muted leading-relaxed">Submit syllabus, lectures, pricing tags, and noticeboards dynamically into Firestore.</p>
                         </div>
                         <div 
@@ -4229,7 +4229,7 @@ export default function Admin() {
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
                     {/* Add Course form container */}
                     <div className="bg-surface border border-black/10 dark:border-white/5 rounded-2xl p-6">
-                      <h2 className="text-xl font-heading font-black uppercase tracking-tight mb-6">Build New Course Dossier</h2>
+                      <h2 className="text-xl font-heading font-black uppercase tracking-tight mb-6">Create New Course</h2>
                       <form onSubmit={handleCreateCourse} className="space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
@@ -5620,7 +5620,7 @@ export default function Admin() {
                             </select>
                           </div>
                           <div>
-                            <label className="block text-[10px] font-mono text-text-muted uppercase mb-1">Security Clearance Level</label>
+                            <label className="block text-[10px] font-mono text-text-muted uppercase mb-1">Role / Access Level</label>
                             <select 
                               value={employeeFormData.clearanceLevel} 
                               onChange={e => setEmployeeFormData({...employeeFormData, clearanceLevel: e.target.value})} 
@@ -5815,7 +5815,7 @@ export default function Admin() {
                                     <span className="text-warning">{emp.employeeId}</span> • {emp.position}
                                   </p>
                                   <p className="text-[10px] text-text-muted/60 flex items-center gap-1 mt-1 font-mono uppercase">
-                                    <Fingerprint size={10} /> clearance: {emp.clearanceLevel.split(' - ')[0]}
+                                    <Fingerprint size={10} /> Level: {emp.clearanceLevel.split(' - ')[0]}
                                   </p>
                                 </div>
                               </div>

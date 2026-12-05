@@ -156,7 +156,7 @@ export default function Profile() {
         {/* Left Column: Personal Info Editing */}
         <div className="lg:w-1/3">
           <h1 className="text-3xl font-heading font-black mb-8 uppercase tracking-tight">
-            {isOwnProfile ? 'My' : 'Investigator'} <span className="text-warning">Profile</span>
+            {isOwnProfile ? 'My' : 'Member'} <span className="text-warning">Profile</span>
           </h1>
           
           <div className="bg-surface border border-black/10 dark:border-white/5 p-6 rounded-lg shadow-2xl relative overflow-hidden group">
@@ -179,7 +179,7 @@ export default function Profile() {
                   </div>
                 )}
               </div>
-              <h2 className="text-xl font-heading font-bold text-text-main mb-1 text-center">{currentProfile?.displayName || user?.displayName || 'Anonymous Investigator'}</h2>
+              <h2 className="text-xl font-heading font-bold text-text-main mb-1 text-center">{currentProfile?.displayName || user?.displayName || 'ForenClue Member'}</h2>
               {isOwnProfile && <p className="text-xs text-text-muted uppercase tracking-widest mb-4">{currentProfile?.email || user?.email}</p>}
               
               <UserBadge 
@@ -207,7 +207,7 @@ export default function Profile() {
               
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-base/50 p-4 rounded-lg border border-black/10 dark:border-white/5">
-                  <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Cases Filed</p>
+                  <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Questions Posted</p>
                   <p className="text-xl font-black text-warning mt-1">{currentProfile?.doubtsCount || 0}</p>
                 </div>
                 <div className="bg-base/50 p-4 rounded-lg border border-black/10 dark:border-white/5">
@@ -432,7 +432,7 @@ export default function Profile() {
                    )}
                     <p className="text-[10px] font-bold uppercase tracking-widest text-text-muted text-center mt-2">Member Since</p>
                     <p className="text-sm font-medium text-text-main mt-1 text-center">
-                      {currentProfile?.createdAt ? new Date(currentProfile.createdAt.toDate ? currentProfile.createdAt.toDate() : currentProfile.createdAt).toLocaleDateString() : 'Detective Early Days'}
+                      {currentProfile?.createdAt ? new Date(currentProfile.createdAt.toDate ? currentProfile.createdAt.toDate() : currentProfile.createdAt).toLocaleDateString() : 'Early Member'}
                     </p>
                  </div>
                  <Link to="/contact" className="w-full bg-black/5 dark:bg-white/5 text-text-main font-black uppercase tracking-widest py-3 rounded-md hover:bg-warning hover:text-crust transition-all flex items-center justify-center gap-2">
@@ -519,13 +519,13 @@ export default function Profile() {
             ) : (
               <div className="bg-surface/50 border border-dashed border-black/10 dark:border-white/10 p-12 rounded-lg text-center">
                 <BookOpen size={48} className="mx-auto text-text-main/10 mb-4" />
-                <h3 className="text-xl font-heading font-bold text-text-muted mb-2">No Active Cases Yet</h3>
-                <p className="text-sm text-text-muted max-w-xs mx-auto mb-6">You haven't activated any case studies. Explore our database to start your forensic journey.</p>
+                <h3 className="text-xl font-heading font-bold text-text-muted mb-2">No Enrolled Courses Yet</h3>
+                <p className="text-sm text-text-muted max-w-xs mx-auto mb-6">You have not enrolled in any courses yet. Browse our courses to start learning.</p>
                 <a 
-                  href="/cases" 
+                  href="/courses" 
                   className="inline-flex items-center gap-2 bg-black/5 dark:bg-white/5 px-6 py-3 border border-black/10 dark:border-white/10 rounded-md text-sm font-bold uppercase tracking-widest hover:bg-warning hover:text-crust transition-all duration-300"
                 >
-                  Browse Cases
+                  Browse Courses
                 </a>
               </div>
             )}
@@ -556,7 +556,7 @@ export default function Profile() {
                         </span>
                         {doubt.imageUrl && (
                           <span className="text-[10px] font-black uppercase tracking-widest text-text-muted flex items-center gap-1">
-                            <ImageIcon size={12} /> Evidence attached
+                            <ImageIcon size={12} /> Image attached
                           </span>
                         )}
                       </div>
@@ -566,7 +566,7 @@ export default function Profile() {
               ) : (
                 <div className="bg-surface/30 border border-dashed border-black/10 dark:border-white/10 p-12 rounded-xl text-center">
                   <MessageSquare size={32} className="mx-auto text-text-main/5 mb-4" />
-                  <p className="text-sm text-text-muted uppercase tracking-widest">No inquiries filed yet.</p>
+                  <p className="text-sm text-text-muted uppercase tracking-widest">No questions posted yet.</p>
                 </div>
               )}
             </div>

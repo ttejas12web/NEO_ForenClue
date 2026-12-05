@@ -197,7 +197,7 @@ export default function EBooks() {
         collectionName="ebooks"
         docId={selectedResource?.id}
         initialData={selectedResource}
-        fallbackTitle={selectedResource ? `${selectedResource.title} | ForenClue eLibrary` : "Academic eLibrary - Reference Textbook Vault"}
+        fallbackTitle={selectedResource ? `${selectedResource.title} | ForenClue eLibrary` : "Academic eLibrary - Reference Textbooks & Study Materials"}
         fallbackDescription={selectedResource ? (selectedResource.desc || "Academic eLibrary resource") : "Browse forensic science books, academic notes, research papers, and learning resources in the ForenClue eLibrary."}
         keywords="forensic library, forenclue, forensic textbooks, toxicological revision keys, research papers"
         canonicalPath={selectedResource ? `/ebooks?id=${selectedResource.id}` : "/ebooks"}

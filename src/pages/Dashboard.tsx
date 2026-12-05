@@ -88,11 +88,11 @@ export default function Dashboard() {
     <div className="py-12 px-4 max-w-7xl mx-auto">
       <div className="flex items-center gap-4 mb-2">
         <h1 className="text-4xl md:text-5xl font-heading font-black uppercase tracking-tight">
-          Investigator <span className="text-warning">Dashboard</span>
+          My <span className="text-warning">Dashboard</span>
         </h1>
       </div>
       <p className="text-text-muted text-sm uppercase tracking-widest mb-12">
-        Welcome back, {userProfile?.displayName || 'Detective'}. Here is your case file summary.
+        Welcome back, {userProfile?.displayName || 'Member'}. Here is your learning summary.
       </p>
 
       {/* Stats Summary */}
@@ -105,7 +105,7 @@ export default function Dashboard() {
           <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
             <BookOpen size={64} />
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-2">Active Cases</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-2">Enrolled Courses</p>
           <p className="text-4xl font-heading font-black text-text-main">{purchasedCourses.length}</p>
         </motion.div>
 
@@ -150,7 +150,7 @@ export default function Dashboard() {
           <section>
             <h2 className="text-2xl font-heading font-black mb-6 uppercase tracking-tight flex items-center gap-3 border-b border-black/10 dark:border-white/5 pb-4">
                <Play size={20} className="text-warning" />
-               Current Investigations
+               My Courses
             </h2>
             <div className="space-y-4">
               {purchasedCourses.length > 0 ? (
@@ -184,9 +184,9 @@ export default function Dashboard() {
                 })
               ) : (
                 <div className="text-center py-8 bg-surface/30 border border-dashed border-black/10 dark:border-white/10 rounded-lg">
-                  <p className="text-sm text-text-muted mb-4 uppercase tracking-widest">No active cases</p>
-                  <Link to="/cases" className="text-warning text-sm font-bold uppercase tracking-wide hover:underline">
-                    Browse Case Studies
+                  <p className="text-sm text-text-muted mb-4 uppercase tracking-widest">No enrolled courses yet</p>
+                  <Link to="/courses" className="text-warning text-sm font-bold uppercase tracking-wide hover:underline">
+                    Browse Courses
                   </Link>
                 </div>
               )}

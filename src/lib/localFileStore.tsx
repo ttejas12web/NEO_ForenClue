@@ -540,7 +540,7 @@ export async function uploadFileResilient(
 
   // Primary Storage Target: Direct Server Upload via FormData (Fastest, handles up to 50MB in one clean request)
   try {
-    if (onStatusChange) onStatusChange('Uploading dossier asset to secure cloud storage...');
+    if (onStatusChange) onStatusChange('Uploading file to cloud storage...');
     const serverUrl = await uploadToServerDisk(fileToUpload, cloudPath, onStatusChange);
     return { url: serverUrl, isFallback: false };
   } catch (serverErr: any) {
@@ -800,7 +800,7 @@ export function ResilientImage({
     return (
       <img
         src="https://images.unsplash.com/photo-1542382257-80dedb725088?auto=format&fit=crop&q=80&w=1000"
-        alt={alt || 'Investigation forensic dossier visual'}
+        alt={alt || 'Case study image'}
         className={className}
       />
     );

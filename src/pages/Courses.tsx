@@ -257,7 +257,7 @@ export default function Courses() {
           await setDoc(userRef, {
             uid: activeUser.uid,
             email: activeUser.email || '',
-            displayName: activeUser.displayName || 'Investigator',
+            displayName: activeUser.displayName || 'Student',
             photoURL: activeUser.photoURL || '',
             createdAt: serverTimestamp(),
             purchasedCourses: [courseId],
@@ -386,7 +386,7 @@ export default function Courses() {
                   await setDoc(userRef, {
                     uid: user.uid,
                     email: user.email || '',
-                    displayName: user.displayName || 'Investigator',
+                    displayName: user.displayName || 'Student',
                     photoURL: user.photoURL || '',
                     createdAt: serverTimestamp(),
                     purchasedCourses: [courseId],
@@ -524,17 +524,17 @@ export default function Courses() {
       { id: course.id },
       [course.id, course.thumbnail],
     );
-    const text = `Join the investigation: ${course.title} at Forensic Insights Lab!`;
+    const text = `Explore this course: ${course.title} on ForenClue!`;
     
     if (platform === 'instagram') {
       navigator.clipboard.writeText(url);
-      alert("Investigation link copied! Open Instagram to paste and share.");
+      alert("Course link copied! Open Instagram to paste and share.");
       window.open(`https://www.instagram.com/`, '_blank');
     } else if (platform === 'whatsapp') {
       window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
     } else {
       navigator.clipboard.writeText(url);
-      alert("Investigation link copied to clipboard.");
+      alert("Course link copied to clipboard.");
     }
     setActiveShareMenu(null);
   };
@@ -1105,7 +1105,7 @@ export default function Courses() {
                         >
                           <div className="flex items-center gap-2 mb-4">
                             <Users size={18} className="text-warning" />
-                            <h3 className="text-base sm:text-lg font-heading font-black uppercase tracking-wide">Enrolled Investigators ({enrolledStudents.length})</h3>
+                            <h3 className="text-base sm:text-lg font-heading font-black uppercase tracking-wide">Enrolled Students ({enrolledStudents.length})</h3>
                           </div>
 
                           {enrolledStudents.length > 0 ? (
@@ -1115,17 +1115,17 @@ export default function Courses() {
                                   {student.photoURL ? (
                                     <img 
                                       src={student.photoURL} 
-                                      alt={student.displayName || "Investigator"} 
+                                      alt={student.displayName || "Student"} 
                                       className="w-7 h-7 rounded-full border border-warning/20 object-cover"
                                       referrerPolicy="no-referrer"
                                     />
                                   ) : (
                                     <div className="w-7 h-7 rounded-full bg-warning/10 border border-warning/20 flex items-center justify-center text-[10px] font-bold text-warning uppercase">
-                                      {(student.displayName || student.email || "I").substring(0, 2)}
+                                      {(student.displayName || student.email || "S").substring(0, 2)}
                                     </div>
                                   )}
                                   <div className="min-w-0">
-                                    <p className="text-[11px] font-bold text-text-main truncate uppercase tracking-wider">{student.displayName || 'Anonymous Agent'}</p>
+                                    <p className="text-[11px] font-bold text-text-main truncate uppercase tracking-wider">{student.displayName || 'Student'}</p>
                                     <p className="text-[9px] text-text-muted truncate">
                                       {student.universityName || student.email || 'Verified student'}
                                     </p>
@@ -1136,7 +1136,7 @@ export default function Courses() {
                           ) : (
                             <div className="p-6 border border-black/10 dark:border-white/5 border-dashed rounded-xl flex flex-col items-center justify-center text-center">
                               <Users size={24} className="text-text-main/15 mb-1.5" />
-                              <p className="text-[10px] text-text-muted italic">Be the first investigator to enroll in this course!</p>
+                              <p className="text-[10px] text-text-muted italic">Be the first student to enroll in this course!</p>
                             </div>
                           )}
                         </motion.div>
@@ -1144,7 +1144,7 @@ export default function Courses() {
 
                       <div className="p-3 bg-base/50 border border-black/10 dark:border-white/5 rounded-xl border-dashed">
                         <p className="text-[10px] text-text-muted italic leading-relaxed">
-                          <span className="text-warning font-bold uppercase tracking-widest mr-1">Note:</span> Real-time forensic updates and agent registers are pushed directly to this console.
+                          <span className="text-warning font-bold uppercase tracking-widest mr-1">Note:</span> Course updates and announcements are updated here automatically.
                         </p>
                       </div>
                     </div>
@@ -1204,7 +1204,7 @@ export default function Courses() {
                         className="w-full min-h-[48px] py-3.5 sm:py-4 bg-warning text-crust font-black uppercase tracking-[0.18em] text-xs sm:text-sm rounded-xl hover:bg-warning/90 shadow-lg transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
                       >
                         {purchasing === selectedCourse.id ? (
-                          <><Loader2 size={19} className="animate-spin" /> {selectedCourse.price === 0 ? "Enrolling Investigator..." : "Analyzing Payment..."}</>
+                          <><Loader2 size={19} className="animate-spin" /> {selectedCourse.price === 0 ? "Enrolling..." : "Processing Payment..."}</>
                         ) : success === selectedCourse.id ? (
                           <><CheckCircle size={19} /> Access Granted!</>
                         ) : (

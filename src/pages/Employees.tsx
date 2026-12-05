@@ -138,8 +138,8 @@ export default function Employees() {
       <SEO 
         title={employee ? `Verify Employee: ${employee.fullName}` : "Official Employee Verification"}
         description={employee 
-          ? `Official corporate verification profile for ${employee.fullName} (${employee.position}) at ForenClue. Security clearance verified.`
-          : "ForenClue secure Employee Verification Portal. Search active duty badges, credentials, and digital cryptographic ID cards."
+          ? `Official team verification profile for ${employee.fullName} (${employee.position}) at ForenClue.`
+          : "ForenClue Official Employee Verification Portal. Verify team member IDs, roles, and active status."
         }
         keywords="employee verification, verify identity, cyber forensics credentials, forenclue, active badges, MSME registered forensic experts"
         image={employee?.imageUrl || "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKXJQb5UkVJcbG4a0rTFiNdhEa1wfFDfbew92r5tR1XXbYUkW7AbdMR_MSFwgCJg1zsDwpJX3jVns0as8FzPWrcK_SqiR9c-ah5jHmHksFm2AmiHtC46umM02LTfmeBBoxOjTRJnAzl6gW1dLY0AmDpDdQw2tl1L2D0R_hFonlFjnoNf22TNpbh9Hz9Kw/s1884/Screenshot%202026-07-20%20at%2012.06.52%E2%80%AFAM.png"}
@@ -215,7 +215,7 @@ export default function Employees() {
                   ) : (
                     <>
                       <ShieldCheck size={14} />
-                      <span>Authenticate ID</span>
+                      <span>Verify ID</span>
                     </>
                   )}
                 </button>
@@ -236,7 +236,7 @@ export default function Employees() {
                     className="flex flex-col items-center justify-center py-12 gap-3"
                   >
                     <RefreshCw size={32} className="animate-spin text-warning" />
-                    <span className="text-xs font-mono uppercase tracking-widest text-text-muted animate-pulse">Running Cryptographic Handshake...</span>
+                    <span className="text-xs font-mono uppercase tracking-widest text-text-muted animate-pulse">Verifying Employee ID...</span>
                   </motion.div>
                 )}
 
@@ -251,7 +251,7 @@ export default function Employees() {
                     <div className="w-12 h-12 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center mx-auto mb-4">
                       <AlertTriangle size={24} />
                     </div>
-                    <h3 className="text-lg font-bold text-text-main mb-2">Access Denied / Verification Failed</h3>
+                    <h3 className="text-lg font-bold text-text-main mb-2">Verification Failed</h3>
                     <p className="text-xs text-text-muted leading-relaxed max-w-md mx-auto mb-6">
                       {error}
                     </p>
@@ -265,13 +265,13 @@ export default function Employees() {
                         }}
                         className="px-4 py-2 border border-black/10 dark:border-white/10 rounded-lg text-xs font-bold hover:bg-surface transition-colors text-text-muted hover:text-text-main"
                       >
-                        Reset Portal
+                        Reset Search
                       </button>
                       <a 
-                        href="mailto:support@forenclue.com"
+                        href="mailto:support@forenclue.in"
                         className="px-4 py-2 bg-red-500/20 text-red-400 border border-red-500/30 rounded-lg font-bold hover:bg-red-500/30 transition-colors text-center"
                       >
-                        Contact Cyber Command Support
+                        Contact Support
                       </a>
                     </div>
                   </motion.div>
@@ -426,12 +426,12 @@ export default function Employees() {
                                   FOREN<span className="text-warning">CLUE</span>
                                 </span>
                                 <span className="block text-[8px] text-text-muted uppercase tracking-widest font-mono font-bold mt-0.5">
-                                  Forensic Intelligence Command
+                                  Official Team ID
                                 </span>
                               </div>
                               <div className="flex flex-col items-end">
                                 <span className="text-[7px] font-bold font-mono text-emerald-400 border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 rounded uppercase tracking-wider">
-                                  SECURE ID
+                                  OFFICIAL ID
                                 </span>
                                 <span className="text-[6px] text-text-muted font-mono uppercase tracking-widest mt-1">
                                   Govt. MSME Regd.
@@ -500,7 +500,7 @@ export default function Employees() {
                                     </svg>
                                   )}
                                   <div className="text-left">
-                                    <span className="block text-[6px] text-text-muted font-mono uppercase">SECURITY LEVEL</span>
+                                    <span className="block text-[6px] text-text-muted font-mono uppercase">ROLE LEVEL</span>
                                     <span className="text-[9px] font-mono font-black text-text-main uppercase">
                                       {employee.clearanceLevel || 'Level 1 - Employee'}
                                     </span>
@@ -624,7 +624,7 @@ export default function Employees() {
                             <div className="absolute left-[60%] bottom-28 -translate-x-1/2 w-32 h-32 border-2 border-warning/5 rounded-full pointer-events-none flex items-center justify-center opacity-10 z-0">
                               <div className="w-28 h-28 border border-dashed border-warning/5 rounded-full flex items-center justify-center">
                                 <span className="text-[5px] font-mono font-bold text-warning text-center uppercase tracking-widest rotate-12">
-                                  FORENCLUE INTEL COMMAND • SECURE DEPT • AUTHENTIC
+                                  FORENCLUE OFFICIAL TEAM • VERIFIED ID
                                 </span>
                               </div>
                             </div>
@@ -636,10 +636,10 @@ export default function Employees() {
                             <div className="border-b border-warning/20 pb-3 flex justify-between items-center relative z-40 mt-1">
                               <div>
                                 <span className="text-[10px] font-heading font-black tracking-widest text-warning uppercase">
-                                  SYSTEM VERIFICATION CLAUSE
+                                  OFFICIAL VERIFICATION DETAILS
                                 </span>
                                 <span className="block text-[6px] text-text-muted uppercase tracking-widest font-mono mt-0.5">
-                                  SECURE ENCRYPTED MICRO-ASSET
+                                  VERIFIED DIGITAL ID CARD
                                 </span>
                               </div>
                               <Fingerprint size={18} className="text-warning" />
@@ -650,30 +650,30 @@ export default function Employees() {
                               {/* Metadata list */}
                               <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                                 <div className="bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">HOLDER ID CODE</span>
+                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">EMPLOYEE ID</span>
                                   <span className="font-bold text-text-main text-[11px] font-mono">{employee.employeeId}</span>
                                 </div>
                                 <div className="bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">CLEARANCE LEVEL</span>
+                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">ROLE LEVEL</span>
                                   <span className="font-bold text-warning text-[10px] font-mono">{employee.clearanceLevel || 'Level 1 - Employee'}</span>
                                 </div>
                                 <div className="bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider font-mono">COMMISSIONED ON</span>
+                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider font-mono">JOINED ON</span>
                                   <span className="font-bold text-text-main text-[10px]">{employee.joiningDate}</span>
                                 </div>
                                 <div className="bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider font-mono">EXPIRY THRESHOLD</span>
+                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider font-mono">VALID UNTIL</span>
                                   <span className="font-bold text-text-main text-[10px]">
                                     {['tejas tapse', 'ayush gaikwad'].includes(employee.fullName.toLowerCase()) ? 'N/A' : employee.expiryDate}
                                   </span>
                                 </div>
                                 <div className="col-span-2 bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">OFFICIAL COMMUNICATIONS NODE</span>
+                                  <span className="block text-[6px] text-text-muted uppercase tracking-wider">OFFICIAL EMAIL</span>
                                   <span className="font-bold text-text-main text-[11px] truncate block">{employee.email || 'contact@forenclue.com'}</span>
                                 </div>
                                 {employee.phone && (
                                   <div className="col-span-2 bg-neutral-950/50 border border-white/5 rounded-lg p-2 flex flex-col justify-between">
-                                    <span className="block text-[6px] text-text-muted uppercase tracking-wider">SECURE TRANSMISSION PHONE</span>
+                                    <span className="block text-[6px] text-text-muted uppercase tracking-wider">OFFICIAL PHONE</span>
                                     <span className="font-bold text-text-main text-[11px]">{employee.phone}</span>
                                   </div>
                                 )}
@@ -682,11 +682,10 @@ export default function Employees() {
                               {/* Specialization skills block */}
                               {employee.skills && employee.skills.length > 0 && (
                                 <div className="space-y-1 bg-neutral-950/30 border border-white/5 rounded-lg p-2">
-                                  <span className="block text-[6px] font-mono text-text-muted uppercase tracking-wider">SYSTEM SPECIALIZATION TAGS</span>
+                                  <span className="block text-[6px] font-mono text-text-muted uppercase tracking-wider">AREAS OF EXPERTISE</span>
                                   <div className="flex flex-wrap gap-1">
                                     {employee.skills.map((skill, index) => (
                                       <span key={index} className="text-[8px] font-mono font-bold bg-warning/10 border border-warning/20 text-warning px-2 py-0.5 rounded-md flex items-center gap-1">
-                                        <span className="w-1 h-1 rounded-full bg-warning animate-pulse"></span>
                                         {skill}
                                       </span>
                                     ))}
@@ -694,10 +693,10 @@ export default function Employees() {
                                 </div>
                               )}
 
-                              {/* Secure reflective holographic sticker */}
+                              {/* Official badge watermark */}
                               <div className="absolute right-4 bottom-24 w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-400 via-pink-400 to-yellow-300 opacity-[0.15] mix-blend-screen pointer-events-none flex items-center justify-center border border-white/20 shadow-lg">
                                 <div className="text-[6px] font-mono font-black text-white uppercase tracking-widest text-center leading-none rotate-12">
-                                  SECURE<br />PASS
+                                  OFFICIAL<br />ID
                                 </div>
                               </div>
 
@@ -705,13 +704,13 @@ export default function Employees() {
                               <div className="text-[7px] text-text-muted leading-relaxed font-mono border-t border-white/5 pt-3 space-y-1">
                                 <div className="flex items-center gap-1 text-warning/50">
                                   <Lock size={8} />
-                                  <span className="text-[6px] font-bold uppercase tracking-wider">RESTRICTED GOVERNMENTAL/ENTERPRISE PROPERTY</span>
+                                  <span className="text-[6px] font-bold uppercase tracking-wider">OFFICIAL COMPANY PROPERTY</span>
                                 </div>
                                 <p>
-                                  1. This cryptographic identity card is the exclusive property of ForenClue.
+                                  1. This official ID card is the property of ForenClue.
                                 </p>
                                 <p>
-                                  2. Bearer is subject under penal law to forensic nondisclosure parameters. Altering, duplicating, or mimicking this pass constitutes direct cyber-treason under federal security protocols.
+                                  2. Unauthorized alteration, duplication, or misuse of this ID card is strictly prohibited.
                                 </p>
                               </div>
                             </div>
@@ -790,9 +789,9 @@ export default function Employees() {
                       <div className="w-12 h-12 bg-warning/10 text-warning rounded-full flex items-center justify-center mx-auto mb-4">
                         <ShieldCheck size={22} />
                       </div>
-                      <h3 className="font-bold text-sm mb-1.5 uppercase tracking-wider text-text-main">Official Check</h3>
+                      <h3 className="font-bold text-sm mb-1.5 uppercase tracking-wider text-text-main">Official Verification</h3>
                       <p className="text-xs text-text-muted leading-relaxed">
-                        Securely authenticate any investigator's digital badge, credentials, and organizational level within ForenClue.
+                        Verify any ForenClue team member's official ID card, role, and employment status.
                       </p>
                     </div>
 
@@ -800,9 +799,9 @@ export default function Employees() {
                       <div className="w-12 h-12 bg-warning/10 text-warning rounded-full flex items-center justify-center mx-auto mb-4">
                         <Fingerprint size={22} />
                       </div>
-                      <h3 className="font-bold text-sm mb-1.5 uppercase tracking-wider text-text-main">3D Digital Badge</h3>
+                      <h3 className="font-bold text-sm mb-1.5 uppercase tracking-wider text-text-main">Digital ID Card</h3>
                       <p className="text-xs text-text-muted leading-relaxed">
-                        Flippable dynamic digital smart ID contains barcode encryption, custom specialized expertise tags, and cryptographically secure validation keys.
+                        Interactive digital ID card showing employee ID, department details, expertise areas, and live verification status.
                       </p>
                     </div>
 

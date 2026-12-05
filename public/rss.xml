@@ -3,9 +3,9 @@
   <channel>
     <title>ForenClue | Forensic Science EdTech &amp; Investigation Intelligence</title>
     <link>https://forenclue.in</link>
-    <description>India's premier forensic science and cybersecurity publication and learning platform based in Pune. Peer-reviewed forensic guides, documented case studies, virtual laboratories, and research e-books.</description>
+    <description>India's premier forensic science and cybersecurity learning platform based in Pune. Documented case studies, virtual laboratories, courses, and research e-books.</description>
     <language>en-in</language>
-    <lastBuildDate>Wed, 18 Nov 2026 06:23:33 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:22:33 GMT</lastBuildDate>
     <atom:link href="https://forenclue.in/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://forenclue.in/og/home.png</url>
@@ -13,64 +13,10 @@
       <link>https://forenclue.in</link>
     </image>
     <item>
-      <title><![CDATA[Chain of Custody in Physical and Digital Forensics: Protocols, Hash Verification, and Admissibility Under Indian Law]]></title>
-      <link>https://forenclue.in/articles/chain-of-custody-digital-and-physical-evidence-india</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/chain-of-custody-digital-and-physical-evidence-india</guid>
-      <pubDate>Wed, 18 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[In criminalistics and digital investigations, the probative value of any scientific finding depends entirely on the integrity of the sample from the moment of seizure to courtroom presentation. This guide examines standardized physical packaging protocols, cryptographic hash verification for electronic records, and statutory admissibility requirements under the Bharatiya Sakshya Adhiniyam (BSA), 2023.]]></description>
-      <category><![CDATA[Legal & Evidence Procedure]]></category>
-      <enclosure url="https://forenclue.in/images/og/case-studies.png" length="0" type="image/png" />
-    </item>
-    <item>
-      <title><![CDATA[Analytical Forensic Toxicology: Postmortem Viscera Preservation, Stas-Otto Extraction, and GC-MS Confirmation]]></title>
-      <link>https://forenclue.in/articles/forensic-toxicology-postmortem-viscera-extraction-gc-ms</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/forensic-toxicology-postmortem-viscera-extraction-gc-ms</guid>
-      <pubDate>Thu, 19 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Postmortem forensic toxicology requires isolating trace quantities of xenobiotics, alkaloids, pesticides, and metabolic breakdown products from complex, autolyzed biological matrices. This study guide covers medico-legal viscera selection, systematic solvent extraction based on pKa and partitioning behavior, and hyphenated mass spectrometric confirmation.]]></description>
-      <category><![CDATA[Forensic Toxicology]]></category>
-      <enclosure url="https://forenclue.in/images/og/library.png" length="0" type="image/png" />
-    </item>
-    <item>
-      <title><![CDATA[Optical Microscopy in Criminalistics: Compound, Stereoscopic, and Comparison Microscopy for Trace Evidence]]></title>
-      <link>https://forenclue.in/articles/compound-and-comparison-microscopy-trace-evidence-analysis</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/compound-and-comparison-microscopy-trace-evidence-analysis</guid>
-      <pubDate>Sat, 21 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Despite advances in molecular biology and spectroscopy, optical microscopy remains the primary, non-destructive screening and comparison instrument in trace evidence and firearms laboratories. This guide details optical resolution physics, Köhler illumination, trichological hair examination, diatom limnology, and split-field ballistic comparison.]]></description>
-      <category><![CDATA[Trace & Optical Analysis]]></category>
-      <enclosure url="https://forenclue.in/images/og/simulations.png" length="0" type="image/png" />
-    </item>
-    <item>
-      <title><![CDATA[UV-Visible Spectrophotometry in Forensic Science: Beer-Lambert Law, Wavelength Calibration, and Quantitative Drug Profiling]]></title>
-      <link>https://forenclue.in/articles/uv-vis-spectrophotometry-beer-lambert-law-forensic-chemistry</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/uv-vis-spectrophotometry-beer-lambert-law-forensic-chemistry</guid>
-      <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Ultraviolet-Visible (UV-Vis) spectrophotometry is a cornerstone quantitative and qualitative analytical technique in forensic chemistry, toxicology, and questioned document examination. This guide explains molecular electronic transitions, the Beer-Lambert mathematical relationship, instrumental optics, and forensic calibration standards.]]></description>
-      <category><![CDATA[Analytical Chemistry]]></category>
-      <enclosure url="https://forenclue.in/images/og/simulations.png" length="0" type="image/png" />
-    </item>
-    <item>
-      <title><![CDATA[Forensic Odontology and Bite Mark Analysis: Morphological Classification, ABFO Guidelines, and Evidentiary Limitations]]></title>
-      <link>https://forenclue.in/articles/bite-mark-analysis-and-forensic-odontology-evidentiary-standards</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/bite-mark-analysis-and-forensic-odontology-evidentiary-standards</guid>
-      <pubDate>Tue, 24 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Forensic odontology applies dental science to human identification, age estimation, and the recognition and documentation of patterned cutaneous injuries. This academic review examines human dental arch morphology, standardized ABFO evidence collection protocols, the Sweet double-swab salivary DNA recovery method, and contemporary scientific consensus on the biomechanical limitations of skin as an impression substrate.]]></description>
-      <category><![CDATA[Forensic Odontology]]></category>
-      <enclosure url="https://forenclue.in/assets/webinars/upcoming_webinar_poster.png" length="0" type="image/png" />
-    </item>
-    <item>
-      <title><![CDATA[Digital Forensics & Incident Response (DFIR): Volatile RAM Acquisition, Disk Imaging, and Log Correlation]]></title>
-      <link>https://forenclue.in/articles/network-intrusion-forensics-volatile-memory-triage-incident-response</link>
-      <guid isPermaLink="true">https://forenclue.in/articles/network-intrusion-forensics-volatile-memory-triage-incident-response</guid>
-      <pubDate>Wed, 25 Mar 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Modern cybercrime—ranging from ransomware extortion and business email compromise to insider data exfiltration—Increasingly relies on fileless malware and encrypted storage that defeat traditional dead-box disk imaging. This technical guide examines live volatile memory acquisition, NTFS Master File Table ($MFT) artifact analysis, and multi-source timeline reconstruction.]]></description>
-      <category><![CDATA[Digital Forensics & Cyber]]></category>
-      <enclosure url="https://forenclue.in/images/og/case-studies.png" length="0" type="image/png" />
-    </item>
-    <item>
       <title><![CDATA[Amravati Digital Evidence Case: Electronic Device Seizure Protocols & Cyber Forensics]]></title>
       <link>https://forenclue.in/cases?case=2HSnMuas2grUhmSPZq0d</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=2HSnMuas2grUhmSPZq0d</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Amravati case involves allegations that minor girls were sexually exploited, their intimate activities were secretly recorded, and the recordings were circulated online. Police investigated an apartment in Amravati and seized several electronic devices. These devices became important evidence because investigators needed to find the original videos, deleted files, messages and other digital information. The case shows how sexual crimes can be connected with cybercrime and digital evidence.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1786965473394_300rpmi" length="0" type="image/jpeg" />
@@ -79,7 +25,7 @@
       <title><![CDATA[The Golden State killer]]></title>
       <link>https://forenclue.in/cases?case=2ql6yN9NiKPZkiYNVu3H</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=2ql6yN9NiKPZkiYNVu3H</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Joseph James DeAngelo, a former police officer, committed approximately 120 burglaries, over 50 rapes and 13 murders across California over more than a decade, using his lawenforcement knowledge to evade identification for nearly 40 years. DNA recovered from crime scenes linked the offences to the same unidentified offender, but traditional DNA database searches failed to identify him. In 2018, investigators used Investigative Genetic Genealogy (IGG) to match the crime-scene DNA with distant relatives through GEDmatch and construct a family tree that led to DeAngelo. Covert DNA collection from discarded material confirmed the match, resulting in his arrest in 2018. He pleaded guilty in 2020 and received multiple consecutive life sentences without the possibility of parole. The case became a landmark example of using forensic genetics and genetic genealogy to solve a long-standing cold case.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1793993355182_uxwnlkp" length="0" type="image/jpeg" />
@@ -88,7 +34,7 @@
       <title><![CDATA[Mysuru–Bengaluru Highway Case: Vehicular Forensics & Collision Kinematics]]></title>
       <link>https://forenclue.in/cases?case=76ogD9b0mZcPB5Hc2dUc</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=76ogD9b0mZcPB5Hc2dUc</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[This case involved a fatal collision on the Mysuru–Bengaluru Highway in which a minor allegedly drove a car and lost control near Dandi Maramma Temple. The car crossed the road divider and struck a motorcycle carrying a family. Three family members died and one child was injured. Police documented the scene through a mahazar, seized the involved car and conducted post-mortem examinations. The case later developed into a criminal proceeding involving the minor's father, including a charge of culpable homicide not amounting to murder. In August 2026, the Karnataka High Court was considering the father's challenge to the Section 304 Part II charge, while the criminal trial remained pending.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787771783690_zg6cc88" length="0" type="image/jpeg" />
@@ -97,7 +43,7 @@
       <title><![CDATA[Meerut Forensic Case Study: Postmortem Reconstruction & Physical Evidence Chain of Custody]]></title>
       <link>https://forenclue.in/cases?case=7zginSRdYquhC2LMcLt4</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=7zginSRdYquhC2LMcLt4</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Saurabh Rajput returned home from sea duty to celebrate his wife's and daughter's birthdays. While home, his wife Muskan and her lover Sahil conspired to eliminate him. On March 3, after eating sedated food, Saurabh was killed and dismembered in his home. To obscure the timeline, the accused purchased a 250 kg capacity blue plastic drum and sacks of cement from local markets, sealed Saurabh's remains inside, and fled on a vacation trip to Himachal Pradesh using Saurabh's phone to post updates and deceive family members. Following growing suspicion and police questioning upon their return, Muskan eventually confessed to her parents and police, leading to the recovery of the drum.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_UKZNii29eAa-uQaYMtM_7fOi0_0zuCydMZlgGXOgiWdxelMRpv90X51FRCgdEfX0EZphJ3x_L_r17OEM7LdQ9z-J9eRi2nd3EnWv9Gi3mtbAOlLPJZMKL-1Atd5_gqnPLrppUbtNdWN7TSENz3KtvlsflA6JU73kRdnVFY0Gb8KAFJfXsZeuCQS3FEI/s1411/1000135835.png" length="0" type="image/jpeg" />
@@ -106,7 +52,7 @@
       <title><![CDATA[Satyam Computer Services Case: Forensic Accounting & Digital Audit Trail Reconstruction]]></title>
       <link>https://forenclue.in/cases?case=BM8hzVrzEb42MLk7FWTq</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=BM8hzVrzEb42MLk7FWTq</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Often referred to as “India’s Enron,” the 2009 Satyam Computer Services scandal stands as one of the most notorious corporate frauds in Indian history. The deception unraveled on January 7, 2009, when the company’s founder and chairman, Byrraju Ramalinga Raju, confessed to systematically manipulating financial records for years, inflating revenues, profits, and cash balances to make the Hyderabad-based IT giant appear robust. To sustain the illusion, management forged bank statements, created fake invoices, and even invented roughly 10,000 "ghost" employees to siphoning off salary funds into real estate investments. The fraud, estimated at over ₹7,000 crore, finally collapsed after investors revolted against a desperate, conflicted bid to acquire two Raju-linked companies Maytas Infrastructure and Maytas Properties to plug the financial deficit. Following extensive investigations by the CBI, SEBI, and SFIO, a special court on April 9, 2015, convicted Raju and nine others, sentencing them to seven years of rigorous imprisonment for criminal conspiracy and falsification of accounts. To preserve business continuity and protect over 40,000 jobs, the Indian government swiftly dissolved the compromised board and facilitated the acquisition of Satyam by Tech Mahindra, while simultaneously enacting historic regulatory overhauls through the Companies Act of 2013 to enforce mandatory auditor rotation, strengthen independent director oversight, and tighten corporate governance frameworks nationwide.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWelQtifJ-d70lPq3DQgUvSVLwfdswdAYwRZf7KS4oSQv6U2rANcHoBljIr5Aqmy3CHzUSE0mIa8fPqpJVRAl2WOJnmBjzpaozfxv6wf_pZBZFP6DqYs9j9evLPK2LnLR_yWU3Gsro0X7IuyIYIhvrDCWfXkcrekpTJAxzo7EmctjLXvIwJj0HgAkRdME/s1536/1000120798.png" length="0" type="image/jpeg" />
@@ -115,7 +61,7 @@
       <title><![CDATA[State v. Sushil Sharma (1995): DNA Paternity Identification & Forensic Pathology]]></title>
       <link>https://forenclue.in/cases?case=BprgCwTwfXk8V4vK6mga</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=BprgCwTwfXk8V4vK6mga</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Tandoor Murder Case (1995) involved Naina Sahni, who was murdered by her husband Sushil Sharma due to suspicion of an affair. Sharma shot her and, with the help of Keshav Kumar, tried to destroy the evidence by burning her body in a tandoor. Forensic investigation, DNA profiling, ballistic examination, and a second autopsy proved that Naina had died from gunshot injuries before being burned. The case highlighted the importance of forensic science in criminal investigations and became one of India's most famous murder cases.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdGpWJMlQbii8bXCJ-0cf4-cUu9LaK8jhwChlXfjlY_UIHuZkfkE4UrBajAk57FbOikP7YIUpPxULm2mzvIsOr0vqaehV8EcYhq0GuDfwAwYxto2DK3ZbZL_KL3WLI6Lnp3hXsXZ0tTXOUzdcp2_Sld1tdgbdqHer1wJwUSTCYKwYRhcbrTQPvEmghSfA/s1254/1000120009.png" length="0" type="image/jpeg" />
@@ -124,7 +70,7 @@
       <title><![CDATA[Nirbhaya case]]></title>
       <link>https://forenclue.in/cases?case=RN5J2LBf9zvdoddhGmpt</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=RN5J2LBf9zvdoddhGmpt</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The case began when the victim and her male friend boarded a private bus in Delhi. The bus subsequently moved away from its normal route and the two victims were assaulted. Following the incident, the victims were found near Mahipalpur and taken for medical treatment. The police investigation focused heavily on the bus and other connected locations. Investigators collected bloodstained material, biological samples, hair, fingerprints, clothing and other physical exhibits. DNA profiling was particularly significant because biological material recovered from various exhibits was compared with reference samples. The investigation demonstrates how crime-scene evidence, DNA analysis, medical evidence, witness testimony and other evidence can be combined to reconstruct a crime and establish associations between individuals, objects and locations.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1791751489846_j5gltnn" length="0" type="image/jpeg" />
@@ -133,7 +79,7 @@
       <title><![CDATA[Citibank–MphasiS Call Center Case: Cyber Forensics & IT Act Section 43/66 Investigation]]></title>
       <link>https://forenclue.in/cases?case=SPMLg5HRkEBpGjBVoEsm</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=SPMLg5HRkEBpGjBVoEsm</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Citibank–MphasiS Call Center Fraud Case (2005) was one of India’s earliest major cybercrime cases. It occurred in Pune, where employees of the MphasiS call center misused confidential customer information of Citibank clients. Using social engineering and voice phishing techniques, they obtained customers’ PINs and transferred about US$300,000–350,000 into fake bank accounts in India. The fraud was discovered after customers reported unauthorized transactions. Police arrested several accused and collected digital evidence such as login records, transaction logs, and forged documents. The case became a landmark example of insider cybercrime, banking fraud, and digital forensic investigation in India.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1786969890077_lggbee0" length="0" type="image/jpeg" />
@@ -142,7 +88,7 @@
       <title><![CDATA[Jessica Lal Case (1999): Firearms Ballistics & Cartridge Breechface Comparison]]></title>
       <link>https://forenclue.in/cases?case=i2gmRajRUStlCWFvYEIT</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=i2gmRajRUStlCWFvYEIT</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[On the night of April 29–30, 1999, Indian model Jessica Lal was shot and killed while working as a celebrity barmaid at an unlicensed party in Mehrauli, Delhi, after refusing to serve alcohol past closing time to Manu Sharma, the son of a prominent politician. The subsequent police investigation faced severe hurdles, most notably when several key eyewitnesses turned hostile and the murder weapon went missing, forcing the prosecution to rely on circumstantial evidence and forensics. Due to these setbacks, a trial court initially acquitted Sharma in February 2006; however, intense public outrage and media pressure prompted an appeal in the Delhi High Court, which overturned the decision and sentenced him to life imprisonment later that year a verdict subsequently upheld by the Supreme Court. After serving nearly 17 years of his sentence in Tihar Jail, Manu Sharma was officially released in June 2020 on the grounds of good behavior.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1786968511071_lfr1yrv" length="0" type="image/jpeg" />
@@ -151,7 +97,7 @@
       <title><![CDATA[R.G. Kar Medical College Case: Biological Trace Evidence & Digital Timeline Verification]]></title>
       <link>https://forenclue.in/cases?case=i3JCSwq6PaEkjR5MjRTb</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=i3JCSwq6PaEkjR5MjRTb</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[A postgraduate trainee doctor was found dead in the seminar room at R.G. Kar Medical College and Hospital on 9th August 2024. Initially investigated by the Kolkata Police, the case was transferred to the Central Bureau of Investigation for trials. The crime scene investigation included examination of biological, DNA, and physical evidence, as well as digital evidence. As part of investigations, biological, DNA, hair, clothing, footwear, and bluetooth evidence were analyzed. In relation to digital evidence, CCTV footage, mobile phone data, and call detail record analysis were conducted. Finally, a chargesheet by the CBI against the accused, Sanjay Roy, resulted in his conviction and life imprisonment by the trial court in January 2025. Notably, this case is of significance to forensic science due to the aspects of the crime scene investigation, including presenting evidence to the court to ensure the offender’s conviction.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787484676997_dneedf8" length="0" type="image/jpeg" />
@@ -160,7 +106,7 @@
       <title><![CDATA[Nithari Case Study: Forensic Anthropology, Skeletal Recovery & Evidentiary Standards]]></title>
       <link>https://forenclue.in/cases?case=iH7ZokACR9M7qdS0FllY</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=iH7ZokACR9M7qdS0FllY</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Nithari Serial Murders were a series of disappearances and killings of children and young women that occurred between 2005 and 2006 in Nithari village, Noida, Uttar Pradesh. The case was exposed on 29 December 2006 when human skeletal remains were discovered near House D-5, leading to the arrest of Moninder Singh Pandher and his servant Surinder Koli. The investigation, later handled by the Central Bureau of Investigation (CBI), alleged that Koli lured victims into the house, murdered them, and disposed of their bodies. Although both men were initially convicted and sentenced to death in several cases, higher courts later found major flaws in the investigation and evidence. In 2023, the Allahabad High Court acquitted both accused, and in 2025 the Supreme Court of India overturned Koli’s last remaining conviction, leaving the case as a significant example of investigative and forensic failures in Indian criminal justice history.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1786967196158_i4y9vv2" length="0" type="image/jpeg" />
@@ -169,7 +115,7 @@
       <title><![CDATA[Priyadarshini Mattoo Case: Autosomal DNA Profiling & Appellate Evidentiary Review]]></title>
       <link>https://forenclue.in/cases?case=jF0yO8XA0UYD1h4I0nRn</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=jF0yO8XA0UYD1h4I0nRn</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Priyadarshini Mattoo, a Delhi University law student, was raped and murdered at her Vasant Kunj residence on 23 January 1996. The investigation established a strong chain of circumstantial and forensic evidence against Santosh Kumar Singh. Important evidence included DNA testing, injuries on the victim, a broken helmet visor, blood-stained material, and a fresh fracture on the accused's hand. The trial court initially acquitted him, but the Delhi High Court convicted him in 2006. In 2010, the Supreme Court upheld the conviction and reduced the death sentence to life imprisonment.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1788080881898_v2cxve0" length="0" type="image/jpeg" />
@@ -178,7 +124,7 @@
       <title><![CDATA[Sheena Bora Case: Skeletal Identification, Craniofacial Superimposition & DNA Profiling]]></title>
       <link>https://forenclue.in/cases?case=q4VuU446EOPQzNDeBxHc</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=q4VuU446EOPQzNDeBxHc</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Sheena Bora murder case is a high-profile legal battle centered around identity deception, domestic conflict, and financial motives. To protect her status in elite society after marrying media tycoon Peter Mukerjea, Indrani Mukerjea hid that Sheena was her biological daughter, publicly presenting her as a younger sister. When Sheena became romantically involved with Peter's son, Rahul Mukerjea, Indrani vehemently opposed the relationship, driven by fears of social exposure and inheritance disputes. According to the CBI, on April 24, 2012, Indrani, her ex-husband Sanjeev Khanna, and driver Shyamvar Rai allegedly lured, sedated, and strangled Sheena in a rented car, later burning her remains in the Raigad district. Indrani covered up the crime for three years by sending fake emails and texts claiming Sheena had moved to the United States. The plot unraveled in August 2015 when the driver was arrested on an unrelated charge and confessed, leading to the arrests of all key suspects. Today, the trial is in its final stages in a special Mumbai court under a strict timeline to conclude, with all primary accused individuals currently out on bail]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqetZ4mflA-C6-nyvY8ps99JXuVqZSv3TvY52kPRV8RhbzkM5vB4veqRqdEiAyIR0g4thDabck84wXVoSRau4dso_zYGW08FUBWFp2_esNfmEAI23zM-UBZVXjrrjinGOi4EnlksCiCZhfwP8sGFyrcZQmXn0RmiWW7xBazzh_3wikDnwQYJ1WbSEt3p4/s1448/1000120378.png" length="0" type="image/jpeg" />
@@ -187,7 +133,7 @@
       <title><![CDATA[State v. Jason Rohde Case: Staged Scene Reconstruction & Medico-Legal Pathology]]></title>
       <link>https://forenclue.in/cases?case=rQgAnVKpqe8Rhv1kKrGA</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=rQgAnVKpqe8Rhv1kKrGA</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Jason Rohde was convicted of murdering his wife and staging her suicide following a weekend of marital conflict fuelled by his infidelity. While the defence argued Susan was a suicide risk who suffered from a "narcissistic wound" after failing to triumph over Jason’s mistress, the court relied on unassailable forensic evidence. Pathologists determined the cause of death was asphyxia resulting from manual strangulation. Key findings included a horizontal, incomplete ligature mark (inconsistent with vertical hanging), deep tissue neck haemorrhages unrelated to the cord, and a "facial imprint" of mascara and blood on a pillow (B13) on Jason's side of the bed, indicating smothering. The court rejected Jason's version as logically impossible, finding he had ample time to stage the scene before calling hotel maintenance]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1788078070389_u355c45" length="0" type="image/jpeg" />
@@ -196,7 +142,7 @@
       <title><![CDATA[Geeta Chopra and Sanjay Chopra Case (1978): Forensic Trace, Fingerprint & Medical Evidence Analysis]]></title>
       <link>https://forenclue.in/cases?case=xdyplA4oCn2t2JxqTHRv</link>
       <guid isPermaLink="true">https://forenclue.in/cases?case=xdyplA4oCn2t2JxqTHRv</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:33 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[The Geeta Chopra and Sanjay Chopra murder case, popularly known as the Ranga-Billa case, was one of the most notorious kidnapping and murder cases in India. It occurred in New Delhi on 26 August 1978 and involved the kidnapping and killing of siblings Geeta Chopra and Sanjay Chopra by Kuljeet Singh alias Ranga Khus and Jasbir Singh alias Billa. The kidnappers, Kuljeet Singh alias Ranga and Jasbir Singh alias Billa, abducted the children and later murdered them. Their bodies were recovered from the Delhi Ridge on 28 August 1978. Forensic and medical evidence, including injuries, fingerprints, and hospital records, played an important role in connecting the accused to the crime.]]></description>
       <category><![CDATA[Case Study]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787772931339_jwyxa0j" length="0" type="image/jpeg" />
@@ -205,7 +151,7 @@
       <title><![CDATA[AI In Cybersecurity And Digital Forensics]]></title>
       <link>https://forenclue.in/ebooks?id=9E1V24bJd73US4UonOLu</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=9E1V24bJd73US4UonOLu</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Digital Forensics]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787217560511_ifeml6t" length="0" type="image/jpeg" />
@@ -214,7 +160,7 @@
       <title><![CDATA[DNA Polymorphism In Forensic Science]]></title>
       <link>https://forenclue.in/ebooks?id=H5x1WQVI3aGu8w4JZSZx</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=H5x1WQVI3aGu8w4JZSZx</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Polymorphism]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787552058412_y78wywu" length="0" type="image/jpeg" />
@@ -223,7 +169,7 @@
       <title><![CDATA[OFFENDER MODUS OPERANDI AND SIGNATURE BEHAVIOUR: INVESTIGATING THEIR SIGNIFICANCE IN CRIMINAL INVESTIGATIONS]]></title>
       <link>https://forenclue.in/ebooks?id=LyxCkPcEMBDm1IFFpLf9</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=LyxCkPcEMBDm1IFFpLf9</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1790141809582_j52khrm" length="0" type="image/jpeg" />
@@ -232,7 +178,7 @@
       <title><![CDATA[CYBER SECURITY AND PRIVACY]]></title>
       <link>https://forenclue.in/ebooks?id=R8bBvmo569lIkcvNFVvr</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=R8bBvmo569lIkcvNFVvr</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1787197057968_wfab0ao" length="0" type="image/jpeg" />
@@ -241,7 +187,7 @@
       <title><![CDATA[GENDER DETERMINATION FROM FOOTPRINT RIDGE DENSITY IN ADULT PHILLIPE TAGALOGS FOR CRIME SCENE APPLICATION]]></title>
       <link>https://forenclue.in/ebooks?id=TMEfWqKWCDO199cbqBh1</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=TMEfWqKWCDO199cbqBh1</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1790094264876_t3dcb5h" length="0" type="image/jpeg" />
@@ -250,7 +196,7 @@
       <title><![CDATA[Forensic DNA Profiling : Applications, Challenges And Future Innovation]]></title>
       <link>https://forenclue.in/ebooks?id=Wsx34DfurPaJZkZJNpSm</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=Wsx34DfurPaJZkZJNpSm</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Forensic Biology]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1788357566273_f6ua4ww" length="0" type="image/jpeg" />
@@ -259,7 +205,7 @@
       <title><![CDATA[Computer Networks Pocket Notes]]></title>
       <link>https://forenclue.in/ebooks?id=YNHc7NLocwz2so8qhjbC</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=YNHc7NLocwz2so8qhjbC</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
     </item>
@@ -267,7 +213,7 @@
       <title><![CDATA[SPECIES IDENTIFICATION FROM EVIDENCE USING MOLECULAR TECHNIQUES]]></title>
       <link>https://forenclue.in/ebooks?id=aVoSVfRIsqI5jYvw5ZMR</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=aVoSVfRIsqI5jYvw5ZMR</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1790177793339_xsalaa1" length="0" type="image/jpeg" />
@@ -276,7 +222,7 @@
       <title><![CDATA[Forensic Toxicological Detection of Pesticide Poisoning in Biological Samples]]></title>
       <link>https://forenclue.in/ebooks?id=pJJWMdmgu2kcMQcvsEAf</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=pJJWMdmgu2kcMQcvsEAf</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Fundamentals]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1790140083310_5opyqzj" length="0" type="image/jpeg" />
@@ -285,7 +231,7 @@
       <title><![CDATA[The Essentials of FORENSIC MEDICINE and Toxicology]]></title>
       <link>https://forenclue.in/ebooks?id=pLjrjLHpUXw4N4hBRe3K</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=pLjrjLHpUXw4N4hBRe3K</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Essentials]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1786869048890_rkp2504" length="0" type="image/jpeg" />
@@ -294,7 +240,7 @@
       <title><![CDATA[Juvenile Delinquency and Emerging Internal Security Challenges]]></title>
       <link>https://forenclue.in/ebooks?id=xYyokCRT8VsfNEK4n9Wr</link>
       <guid isPermaLink="true">https://forenclue.in/ebooks?id=xYyokCRT8VsfNEK4n9Wr</guid>
-      <pubDate>Wed, 18 Nov 2026 06:23:34 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 06:22:34 GMT</pubDate>
       <description><![CDATA[Forensic science literature and research e-books on ForenClue.]]></description>
       <category><![CDATA[Criminology]]></category>
       <enclosure url="https://forenclue.in/api/social-image/blob_1788581721829_b1il8jh" length="0" type="image/jpeg" />

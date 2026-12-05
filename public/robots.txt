@@ -6,8 +6,6 @@ Allow: /
 
 User-agent: *
 Allow: /
-Allow: /articles
-Allow: /guides
 Allow: /about
 Allow: /courses
 Allow: /cases

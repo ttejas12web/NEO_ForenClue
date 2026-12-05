@@ -438,7 +438,7 @@ export default function QuizPlayer() {
     const attemptPayload: QuizAttempt = {
       quizId: quiz.id,
       userId: user.uid,
-      userName: user.displayName || user.email?.split('@')[0] || 'Investigator',
+      userName: user.displayName || user.email?.split('@')[0] || 'Student',
       userEmail: user.email || '',
       userPhoto: user.photoURL || '',
       score,
@@ -2129,8 +2129,8 @@ export default function QuizPlayer() {
             <span className="text-xs font-mono uppercase tracking-wider text-warning font-bold">
               ForenClue Academic Assessment Module • {quiz?.category || 'Forensic Science'}
             </span>
-            <Link to="/articles" className="text-xs font-bold text-warning hover:underline">
-              Review Companion Forensic Editorial Guides →
+            <Link to="/ebooks" className="text-xs font-bold text-warning hover:underline">
+              Explore Companion E-Library Resources →
             </Link>
           </div>
           <h2 className="text-xl sm:text-2xl font-heading font-bold text-text-main">

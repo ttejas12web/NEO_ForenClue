@@ -49,7 +49,7 @@ export function EditorialAuthorCard({
   reviewer = DEFAULT_EDITORIAL_REVIEWER,
   publishedDate = 'January 15, 2026',
   updatedDate = 'March 20, 2026',
-  contextLabel = 'Academic & Editorial Review Dossier',
+  contextLabel = 'Editorial Review & Verification',
 }: EditorialAuthorCardProps) {
   return (
     <aside

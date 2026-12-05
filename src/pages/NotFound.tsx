@@ -204,13 +204,13 @@ export default function NotFound() {
         {/* 404 Status Block */}
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 bg-warning/10 border border-warning/20 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-warning">
-            System Alert: 404 Not Found
+            Error 404
           </div>
           <h1 className="text-4xl md:text-5xl font-black font-heading tracking-tight mt-2 text-text-main">
-            Evidence Not Found
+            Page Not Found
           </h1>
           <p className="text-text-muted text-sm md:text-base max-w-md mx-auto leading-relaxed">
-            Our diagnostic systems successfully parsed your request for <code className="px-1.5 py-0.5 bg-surface-hover border border-black/10 dark:border-white/5 rounded text-warning font-mono text-xs">{location.pathname}</code>, but found absolutely no case files.
+            We could not find the page at <code className="px-1.5 py-0.5 bg-surface-hover border border-black/10 dark:border-white/5 rounded text-warning font-mono text-xs">{location.pathname}</code>. It may have been moved or removed.
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export default function NotFound() {
             className="flex items-center justify-center gap-2 px-6 py-3 bg-surface hover:bg-surface-hover text-text-main border border-black/10 dark:border-white/5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95"
           >
             <ChevronLeft size={16} />
-            Retrace Steps
+            Go Back
           </button>
           <button
             onClick={() => navigate('/')}
@@ -230,7 +230,7 @@ export default function NotFound() {
             className="flex items-center justify-center gap-2 px-6 py-3 bg-warning hover:bg-warning-hover text-black rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-warning/20 transition-all duration-200 active:scale-95"
           >
             <Home size={16} />
-            Forensic Home
+            Back to Home
           </button>
         </div>
 

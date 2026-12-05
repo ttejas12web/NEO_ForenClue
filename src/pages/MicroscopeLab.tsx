@@ -519,12 +519,6 @@ export default function MicroscopeLab() {
           </ol>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              to="/articles/compound-and-comparison-microscopy-trace-evidence-analysis"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-info/10 border border-info/30 text-xs font-bold text-info hover:bg-info hover:text-black transition-colors"
-            >
-              <span>Read Full Optical Microscopy Editorial Guide</span>
-            </Link>
-            <Link
               to="/simulations/spectrophotometer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-black/10 dark:border-white/10 text-xs font-bold text-text-main hover:border-warning hover:text-warning transition-colors"
             >
