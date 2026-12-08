@@ -68,7 +68,7 @@ export default function RefundPolicy() {
               <div>
                 <h3 className="font-bold text-text-main mb-1">Cancellation Request Window</h3>
                 <p>
-                  Cancellations will only be considered if the request is made within <strong>4 days</strong> of placing the order. However, cancellation requests may not be entertained if the orders have been communicated to such sellers / merchant(s) listed on the Platform and they have initiated the process of shipping them, or the product is out for delivery. In such an event, you may choose to reject the product at the doorstep.
+                  Cancellation requests for paid enrollments, workshops, or study material orders are considered if submitted within <strong>4 days</strong> of placing the order. For physical study materials or forensic kits, once a shipment has been dispatched via our courier partner, the order cannot be cancelled in transit; however, eligible return requests may still be initiated upon delivery.
                 </p>
               </div>
             </div>
@@ -76,9 +76,9 @@ export default function RefundPolicy() {
             <div className="flex items-start gap-4 p-4 bg-base/50 rounded-lg border border-black/5 dark:border-white/5">
               <span className="w-6 h-6 rounded-full bg-warning/20 text-warning font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
               <div>
-                <h3 className="font-bold text-text-main mb-1">Perishable & Consumable Items</h3>
+                <h3 className="font-bold text-text-main mb-1">Digital Courses, Webinars &amp; Downloadable Study Materials</h3>
                 <p>
-                  <strong>ForenClue Ventures</strong> does not accept cancellation requests for perishable items like flowers, eatables, etc. However, the refund / replacement can be made if the user establishes that the quality of the product delivered is not good.
+                  Because digital courses, recorded masterclasses, downloadable e-books, and live workshop seats provide immediate access to proprietary academic material, cancellations are accepted only if the learner has not substantially accessed the course modules, downloaded the study pack, or generated a completion certificate. If you experience a technical defect or duplicate payment, <strong>ForenClue Ventures</strong> will promptly verify and process a full refund or access restoration.
                 </p>
               </div>
             </div>
@@ -86,9 +86,9 @@ export default function RefundPolicy() {
             <div className="flex items-start gap-4 p-4 bg-base/50 rounded-lg border border-black/5 dark:border-white/5">
               <span className="w-6 h-6 rounded-full bg-warning/20 text-warning font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
               <div>
-                <h3 className="font-bold text-text-main mb-1">Damaged or Defective Items Reporting</h3>
+                <h3 className="font-bold text-text-main mb-1">Damaged, Defective, or Incorrect Study Kits Reporting</h3>
                 <p>
-                  In case of receipt of damaged or defective items, please report to our customer service team. The request would be entertained once the seller/merchant listed on the Platform has checked and determined the same at its own end. This should be reported within <strong>4 days</strong> of receipt of products. In case you feel that the product received is not as shown on the site or as per your expectations, you must bring it to the notice of our customer service within <strong>4 days</strong> of receiving the product. The customer service team after looking into your complaint will take an appropriate decision.
+                  In case of receipt of a damaged, misprinted, or defective physical book or forensic practice kit, please report the issue to our support desk within <strong>4 days</strong> of delivery along with your order ID and supporting photographs. Our quality review team will inspect the claim and arrange a replacement or refund accordingly.
                 </p>
               </div>
             </div>
@@ -96,9 +96,9 @@ export default function RefundPolicy() {
             <div className="flex items-start gap-4 p-4 bg-base/50 rounded-lg border border-black/5 dark:border-white/5">
               <span className="w-6 h-6 rounded-full bg-warning/20 text-warning font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
               <div>
-                <h3 className="font-bold text-text-main mb-1">Manufacturer Warranty</h3>
+                <h3 className="font-bold text-text-main mb-1">Live Workshop &amp; Event Rescheduling</h3>
                 <p>
-                  In case of complaints regarding the products that come with a warranty from the manufacturers, please refer the issue to them directly.
+                  If a scheduled live forensic webinar or training workshop is cancelled or rescheduled by ForenClue Ventures and you are unable to attend the revised date, you are entitled to either a complimentary transfer to the next cohort or a 100% refund of your registration fee.
                 </p>
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function RefundPolicy() {
               <div>
                 <h3 className="font-bold text-text-main mb-1">Refund Processing Timeline</h3>
                 <p>
-                  In case of any refunds approved by ForenClue Ventures, it will take <strong>2 days</strong> for the refund to be processed to you.
+                  Once a refund is approved by ForenClue Ventures, it is initiated within <strong>2 business days</strong> back to your original payment method. Bank or payment gateway settlement timelines may take an additional 3–5 business days depending on your issuing bank.
                 </p>
               </div>
             </div>
@@ -120,28 +120,28 @@ export default function RefundPolicy() {
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-warning/5 rounded-full blur-[50px] -z-10"></div>
           <div className="flex items-center gap-3 mb-6">
             <span className="px-3 py-1 bg-warning/15 text-warning font-bold text-xs rounded-full uppercase tracking-wider">Part 2</span>
-            <h2 className="text-2xl font-heading font-bold text-text-main uppercase tracking-wide">Return Policy</h2>
+            <h2 className="text-2xl font-heading font-bold text-text-main uppercase tracking-wide">Return &amp; Replacement Policy (Physical Materials)</h2>
           </div>
 
           <div className="space-y-4 text-sm">
             <p>
-              We offer refund / exchange within the first <strong>2 days</strong> from the date of your purchase. If 2 days have passed since your purchase, you will not be offered a return, exchange or refund of any kind.
+              For physical printed study guides, workbooks, or forensic demonstration kits shipped by ForenClue Ventures, return or replacement requests must be raised within <strong>2 days</strong> of delivery. Requests submitted after this window cannot be accommodated for exchange or refund.
             </p>
             
             <h3 className="font-bold text-text-main pt-2">Eligibility for Return or Exchange:</h3>
             <ul className="list-disc pl-6 space-y-2 text-text-main">
-              <li>The purchased item should be unused and in the same condition as you received it.</li>
-              <li>The item must have original packaging intact.</li>
-              <li>If the item was purchased on a sale, then the item may not be eligible for a return / exchange.</li>
-              <li>Further, only such items are replaced by us (based on an exchange request), if such items are found defective or damaged.</li>
+              <li>The physical study material or kit must be unused and in the same condition as received.</li>
+              <li>Original packaging, seals, and enclosed educational accessories must remain intact.</li>
+              <li>Promotional or discounted bundle items are eligible for replacement only if received damaged or defective.</li>
+              <li>Replacements are dispatched at no extra shipping cost once a damage or defect claim is verified.</li>
             </ul>
 
-            <h3 className="font-bold text-text-main pt-2">Exempted Categories & Inspection Process:</h3>
+            <h3 className="font-bold text-text-main pt-2">Exempted Items &amp; Verification Process:</h3>
             <p>
-              You agree that there may be a certain category of products / items that are exempted from returns or refunds. Such categories of the products would be identified to you at the time of purchase.
+              Issued digital certificates, completed live workshop seats, and fully accessed digital course downloads are exempt from returns once consumed, as clearly indicated at checkout.
             </p>
             <p>
-              For exchange / return accepted request(s) (as applicable), once your returned product / item is received and inspected by us, we will send you an email to notify you about receipt of the returned / exchanged product. Further, if the same has been approved after the quality check at our end, your request (i.e. return / exchange) will be processed in accordance with our policies.
+              For approved physical returns, once your returned parcel is received and verified by our Pune office, we will notify you by email and process your replacement or refund within 2 business days.
             </p>
           </div>
         </section>

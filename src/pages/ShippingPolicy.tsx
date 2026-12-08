@@ -94,10 +94,10 @@ export default function ShippingPolicy() {
             <div className="p-4 bg-base/50 rounded-lg border border-black/5 dark:border-white/5 space-y-2">
               <h3 className="font-bold text-text-main flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-warning"></span>
-                4. Buyer Address & Delivery Confirmation
+                4. Digital Access &amp; Physical Delivery Confirmation
               </h3>
               <p className="text-text-muted leading-relaxed pl-4">
-                Delivery of all orders will be made to the address provided by the buyer at the time of purchase. Delivery of our services will be confirmed on your email ID as specified at the time of registration.
+                Digital courses, virtual lab access, e-books, and webinar credentials are delivered electronically to your ForenClue account and confirmed via your registered email address. Physical study guides or forensic kits are shipped to the delivery address provided at checkout.
               </p>
             </div>
 
@@ -107,7 +107,7 @@ export default function ShippingPolicy() {
                 5. Shipping Cost Policy
               </h3>
               <p className="text-text-muted leading-relaxed pl-4">
-                If there are any shipping cost(s) levied by the seller or the Platform Owner (as the case be), the same is <strong>non-refundable</strong>.
+                Any shipping charges applicable to physical study materials levied by ForenClue Ventures are clearly displayed at checkout and are <strong>non-refundable</strong> once dispatched.
               </p>
             </div>
           </div>

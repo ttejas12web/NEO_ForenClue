@@ -636,6 +636,30 @@ async function startServer() {
     }
   });
 
+  // Explicit ads.txt Endpoint for Google AdSense Verification
+  app.get("/ads.txt", (req, res) => {
+    const adsFile = path.join(process.cwd(), "public", "ads.txt");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    if (fs.existsSync(adsFile)) {
+      res.sendFile(adsFile);
+    } else {
+      res.send("google.com, pub-7640121183781874, DIRECT, f08c47fec0942fa0\n");
+    }
+  });
+
+  // Explicit robots.txt Endpoint for Search & AdSense Crawlers
+  app.get("/robots.txt", (req, res) => {
+    const robotsFile = path.join(process.cwd(), "public", "robots.txt");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    if (fs.existsSync(robotsFile)) {
+      res.sendFile(robotsFile);
+    } else {
+      res.send("User-agent: *\nAllow: /\nSitemap: https://forenclue.in/sitemap.xml\n");
+    }
+  });
+
   // RESTORE AND SEED VERIFICATION DATABASES
   app.post("/api/restore-verification-database", async (req, res) => {
     try {
@@ -1709,6 +1733,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       let image = 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0';
       
       const cleanPath = req.path.replace(/\/+$/, '') || '/';
+      let isNotFoundRoute = false;
 
       try {
         if (cleanPath === '/' || cleanPath === '') {
@@ -2106,21 +2131,29 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
             } catch(e) { /* ignore preview fetch errors */ }
           }
         }
+        else if (cleanPath === '/admin' || cleanPath === '/forms' || cleanPath === '/maintenance' || cleanPath.startsWith('/player/') || cleanPath === '/api/auth/linkedin/callback') {
+          title = cleanPath === '/admin'
+            ? 'Admin Control Center | ForenClue'
+            : cleanPath === '/forms'
+              ? 'Official ForenClue Forms & Registrations | ForenClue'
+              : cleanPath === '/maintenance'
+                ? 'Scheduled Maintenance | ForenClue'
+                : cleanPath.startsWith('/player/')
+                  ? 'Course Player | ForenClue'
+                  : 'Authentication Callback | ForenClue';
+          summary = 'ForenClue Ventures secure portal and workspace.';
+        }
         else {
-          // Check if this is a single top-level permalink route like /FC-EBOOK-102
+          // Check if this is an explicit short e-book permalink like /FC-EBOOK-102 or a valid Firestore ebook document ID
           const seg = cleanPath.slice(1);
-          const reservedRoutes = [
-            'about', 'courses', 'cases', 'case-studies', 'careers', 'community', 'services', 
-            'ebooks', 'files', 'contact', 'privacy', 'terms', 'profile', 'dashboard', 
-            'login', 'admin', 'podcast', 'certificate', 'webinar', 'webinars', 'employees', 
-            'volunteers', 'ambassadors', 'campus-ambassadors', 'forms', 'simulations', 'quizzes',
-            'colleges', 'idcard', 'team', 'library', 'resources'
-          ];
-          if (seg && !seg.includes('/') && !reservedRoutes.includes(seg.toLowerCase())) {
+          const isExplicitEbookShortlink = /^FC-EBOOK-[a-zA-Z0-9_-]+$/i.test(seg);
+          let matchedEbook = isExplicitEbookShortlink;
+          if (seg && !seg.includes('/')) {
             try {
               const dbAdmin = getDbAdmin();
               const ebookDoc = await dbAdmin.collection('ebooks').doc(seg).get();
               if (ebookDoc.exists) {
+                matchedEbook = true;
                 const data = ebookDoc.data();
                 if (data) {
                   title = data.title ? `${data.title} | ForenClue E-Library` : title;
@@ -2131,6 +2164,11 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
             } catch(e) {
               // Ignore preview fetch errors if server admin SDK credentials are missing
             }
+          }
+          if (!matchedEbook) {
+            isNotFoundRoute = true;
+            title = 'Page Not Found (404) | ForenClue';
+            summary = 'The requested page could not be found on ForenClue. Explore our forensic science courses, case studies, 3D virtual labs, e-library, and Indian colleges directory.';
           }
         }
       } catch (dbError) {
@@ -2316,7 +2354,8 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
         '@graph': jsonLdGraph
       };
 
-      const isDisallowRoute = ['/dashboard', '/admin', '/profile', '/login', '/player', '/maintenance', '/my-doubts'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'));
+      const isDisallowRoute = isNotFoundRoute || ['/dashboard', '/admin', '/profile', '/login', '/player', '/maintenance', '/my-doubts', '/forms', '/api/auth/linkedin/callback'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'));
+      const isAdSenseExcludedRoute = isDisallowRoute || ['/certificate', '/employees', '/idcard'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'));
       const robotsDirective = isDisallowRoute ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
       // Dynamic meta tags injection
@@ -2362,21 +2401,91 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       html = html.replace(/<meta name="robots".*?>/gi, '');
       html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
 
+      // Enforce Google AdSense policy: never load AdSense on 404 error pages, login/auth, admin, private workspaces, or pure utility lookup screens
+      if (isAdSenseExcludedRoute) {
+        html = html.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>/gi, '');
+      }
+
       html = html.replace('<head>', `<head>\n${metaTags}`);
 
-      // Inject semantic HTML fallback inside #root so Googlebot and AdSense crawlers always see full semantic <article>, <h1>, <p>, and navigation links on initial HTML response
-      const ssrSemanticContent = `<div data-progressive-content="true"><header><nav aria-label="Primary Navigation"><a href="/">ForenClue</a> · <a href="/courses">Courses</a> · <a href="/cases">Cases</a> · <a href="/simulations">Simulations</a> · <a href="/colleges">Colleges</a> · <a href="/ebooks">Ebooks</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></nav></header><main><article><h1>${escapeHTML(title.replace(/\s*\|\s*ForenClue.*$/i, ''))}</h1><p>${escapeHTML(summary)}</p></article></main></div>`;
+      // Build rich, route-specific semantic HTML fallback inside #root so Googlebot and AdSense crawlers receive substantial original publisher content on initial HTML response
+      const buildSsrBodySections = (routePath: string, headingText: string, leadSummary: string): string => {
+        if (isNotFoundRoute) {
+          return `<h1>404 — Page Not Found</h1><p>${escapeHTML(leadSummary)}</p><p>Return to the <a href="/">ForenClue Home Page</a> or explore our <a href="/courses">Forensic Courses</a>, <a href="/cases">Forensic Case Studies</a>, <a href="/simulations">3D Virtual Forensic Labs</a>, <a href="/colleges">Indian Forensic Colleges Directory</a>, and <a href="/ebooks">Academic E-Library</a>.</p>`;
+        }
+        if (routePath === '/' || routePath === '') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>3D Virtual Forensic Science Laboratories</h2><p>ForenClue provides interactive browser-based 3D laboratory simulations engineered for B.Sc. and M.Sc. Forensic Science learners. Practice Köhler illumination, parfocal objective transitions, oil-immersion microscopy, striated bullet comparison, and UV-Visible spectrophotometry using our <a href="/simulations/microscope">Compound Microscope Lab</a>, <a href="/simulations/stereo-microscope">Stereo Zoom Microscope Lab</a>, <a href="/simulations/comparison-microscope">Comparison Microscope Lab</a>, and <a href="/simulations/spectrophotometer">UV-Vis Spectrophotometer Lab</a>.</p></section>
+<section><h2>Documented Forensic Case Studies &amp; Academic E-Library</h2><p>Explore structured, peer-reviewed <a href="/cases">forensic case studies</a> analyzing crime scene reconstruction, forensic toxicology, DNA profiling, odontology, ballistics, and courtroom evidentiary admissibility under Indian criminal procedure. Complement practical training with curated reference textbooks and study manuals in the <a href="/ebooks">ForenClue Academic E-Library</a>.</p></section>
+<section><h2>Indian Forensic Science Colleges, UGC-NET &amp; NFAT Preparation</h2><p>Compare over 120 verified government and private universities offering B.Sc. and M.Sc. Forensic Science degrees in our <a href="/colleges">India Forensic Colleges Directory</a>, including NFSU campuses, state institutes, and fee comparisons. Evaluate your readiness with <a href="/quizzes">UGC-NET (Code 82) and NFAT diagnostic quizzes</a>, instructor-led <a href="/courses">Forensic Courses</a>, and expert <a href="/webinar">Forensic Webinars</a>.</p></section>`;
+        }
+        if (routePath.startsWith('/cases') || routePath.startsWith('/case-studies')) {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Methodology &amp; Evidentiary Focus</h2><p>Each case study in the ForenClue archive is written for forensic science students, educators, and researchers. Analyses focus on physical evidence collection, chain-of-custody integrity, analytical instrumentation, forensic pathology, toxicology, digital forensics, and judicial interpretation rather than sensational reporting.</p></section>
+<section><h2>Core Forensic Disciplines Covered</h2><ul><li>Crime Scene Documentation, Sketching, and Locard Exchange Trace Analysis</li><li>Forensic Biology, Serology, DNA Profiling, and Hair/Fiber Microscopy</li><li>Forensic Toxicology, Poisons, Postmortem Redistribution, and Instrumental Chemistry</li><li>Questioned Documents, Friction Ridge Analysis, Forensic Odontology, and Ballistics</li></ul></section>`;
+        }
+        if (routePath.startsWith('/simulations')) {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Hands-On Optical &amp; Analytical Instrumentation Training</h2><p>ForenClue’s 3D virtual laboratory suite bridges the gap between classroom forensic theory and practical benchwork. Students inspect real mechanical components, perform standard operating procedures (SOPs), calibrate optical paths, and interpret authentic forensic specimens including pollen grains, human vs. animal hair medullae, diatoms, fired projectiles, and chromophore absorption spectra.</p></section>
+<section><h2>Available Virtual Labs</h2><ul><li><a href="/simulations/microscope">3D Compound Brightfield Microscope Lab</a> — Abbe resolution, Numerical Aperture, Köhler illumination, and palynology/trichology practicals.</li><li><a href="/simulations/stereo-microscope">3D Stereo Zoom Microscope Lab</a> — Incident oblique lighting and low-power trace evidence inspection.</li><li><a href="/simulations/comparison-microscope">3D Comparison Microscope Lab</a> — Split-field ballistics striations and breechface comparison.</li><li><a href="/simulations/spectrophotometer">3D UV-Vis Spectrophotometer Lab</a> — Beer-Lambert Law, cuvette blanking, and forensic chemistry quantification.</li></ul></section>`;
+        }
+        if (routePath.startsWith('/colleges') || routePath.startsWith('/college')) {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Comprehensive Directory of B.Sc. &amp; M.Sc. Forensic Science Institutions in India</h2><p>Compare central universities, National Forensic Sciences University (NFSU) campuses, state government institutes of forensic science, and NAAC-accredited private universities across Delhi NCR, Maharashtra, Karnataka, Gujarat, Punjab, Uttar Pradesh, Tamil Nadu, and Telangana. Filter institutions by annual tuition fees, entrance exam (NFAT, CUET-UG, CUET-PG), ownership type, and specialization tracks.</p></section>
+<section><h2>Admissions &amp; Career Planning Guidance</h2><p>Review typical eligibility criteria, laboratory infrastructure benchmarks, government FSL recruitment pathways, and budget-friendly M.Sc. Forensic Science programs under ₹50,000 per year.</p></section>`;
+        }
+        if (routePath === '/courses') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Structured Forensic Curriculum Led by Academic Faculty</h2><p>ForenClue courses combine modular video lectures, syllabus breakdowns, downloadable reference notes, and verifiable completion certificates. Programs cover Forensic Toxicology (FT2601), Criminalistics, Digital Forensics, and Crime Scene Investigation protocols aligned with Indian university syllabi and UGC-NET Forensic Science standards.</p></section>`;
+        }
+        if (routePath === '/ebooks' || routePath === '/library' || routePath === '/files' || routePath === '/resources') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Curated Forensic Science Reference Vault</h2><p>Access categorized forensic textbooks, semester notes, laboratory standard operating procedures, and exam preparation guides across Forensic Chemistry, Toxicology, Biology, Ballistics, Cyber Forensics, and Jurisprudence.</p></section>`;
+        }
+        if (routePath.startsWith('/quizzes')) {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>UGC-NET (Code 82) &amp; NFAT Forensic Science Practice Assessments</h2><p>Test conceptual accuracy across criminalistics, instrumental methods of analysis, forensic serology, questioned documents, and cybercrime statutes through timed quizzes, explanatory feedback, and weekly forensic challenges.</p></section>`;
+        }
+        if (routePath === '/webinar' || routePath === '/webinars' || routePath === '/podcast') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Expert-Led Forensic Sessions &amp; Career Conversations</h2><p>Watch recorded forensic science masterclasses, bite-mark and odontology seminars, cyber forensics workshops, and practitioner interviews hosted by ForenClue Ventures with faculty members and forensic specialists across India.</p></section>`;
+        }
+        if (routePath === '/about') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>About ForenClue Ventures</h2><p>Founded in 2025 and headquartered in Pune, Maharashtra, ForenClue Ventures is an MSME Udyam-registered forensic science and cybersecurity educational technology platform. Our mission is to make rigorous forensic education, 3D instrumentation training, verified university data, and original case-study analysis accessible to students and educators across India.</p></section>
+<section><h2>Editorial Integrity &amp; Academic Review</h2><p>All educational guides, diagnostic assessments, and virtual laboratory manuals published on forenclue.in are authored and reviewed in collaboration with forensic science faculty, university researchers, and subject-matter mentors.</p></section>`;
+        }
+        if (routePath === '/contact') {
+          return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>Reach ForenClue Ventures</h2><p>For academic inquiries, editorial corrections, institutional partnerships, webinar collaborations, or student support, contact ForenClue Ventures in Pune, Maharashtra, India via email at forenclue@gmail.com or support@forenclue.in (Monday to Friday, 09:00–18:00 IST).</p></section>`;
+        }
+        return `<h1>${escapeHTML(headingText)}</h1>
+<p>${escapeHTML(leadSummary)}</p>
+<section><h2>ForenClue Ventures — Forensic Science &amp; Cybersecurity Education</h2><p>Explore original forensic science educational content, virtual 3D laboratory simulations, documented case studies, verified Indian forensic college comparisons, and exam preparation resources published by ForenClue Ventures (Pune, Maharashtra, India).</p></section>`;
+      };
+
+      const cleanHeading = title.replace(/\s*\|\s*ForenClue.*$/i, '');
+      const ssrSemanticContent = `<div data-progressive-content="true"><header><nav aria-label="Primary Navigation"><a href="/">ForenClue</a> · <a href="/courses">Courses</a> · <a href="/cases">Cases</a> · <a href="/simulations">3D Virtual Labs</a> · <a href="/colleges">Colleges</a> · <a href="/ebooks">E-Library</a> · <a href="/quizzes">Quizzes</a> · <a href="/webinar">Webinars</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></nav></header><main><article>${buildSsrBodySections(cleanPath, cleanHeading, summary)}</article></main><footer><p>&copy; ${new Date().getFullYear()} ForenClue Ventures, Pune, Maharashtra, India. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a> · <a href="/refund-policy">Refund Policy</a> · <a href="/shipping-policy">Shipping Policy</a> · <a href="/contact">Contact Us</a></p></footer></div>`;
 
       html = html.replace('<div id="root"></div>', `<div id="root">${ssrSemanticContent}</div>`);
 
-
-
-      res.setHeader('Content-Type', 'text/html');
+      const httpStatus = isNotFoundRoute ? 404 : 200;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
       if (req.method === 'HEAD') {
-        res.status(200).end();
+        res.status(httpStatus).end();
         return;
       }
-      res.send(html);
+      res.status(httpStatus).send(html);
       return;
     } catch (err) {
       console.error("Error processing preview server-side:", err);

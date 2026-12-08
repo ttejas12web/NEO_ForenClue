@@ -186,7 +186,7 @@ export function Footer() {
         {/* Centered Copyright & Fading Oversized ForenClue Wordmark */}
         <div className="border-t border-black/10 dark:border-white/[0.07] pt-8 sm:pt-10 flex flex-col items-center text-center">
           <p className="text-xs sm:text-sm md:text-[15px] font-medium text-slate-500 dark:text-slate-400/80 tracking-tight">
-            &copy; {new Date().getFullYear()} ForenClue EdTech Pvt. Ltd. All rights reserved.
+            &copy; {new Date().getFullYear()} ForenClue Ventures. All rights reserved.
           </p>
 
           {/* Oversized Vertically Fading ForenClue Watermark Text (Mobile & Desktop Optimised) */}

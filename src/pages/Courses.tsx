@@ -9,7 +9,7 @@ import { handleFirestoreError, OperationType } from "@/lib/firestoreUtils";
 import { db, auth } from "@/lib/firebase";
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useMemo } from "react";
-import { Loader2, CheckCircle, X, BookOpen, User, Users, Clock, ShieldCheck, ChevronRight, Bell, Lock, Unlock, CreditCard, Share2, Heart, Instagram, MessageCircle, Copy, Play, Map, TrendingUp, Search } from "lucide-react";
+import { Loader2, CheckCircle, X, BookOpen, User, Users, Clock, ShieldCheck, ChevronRight, Bell, Unlock, CreditCard, Share2, Heart, Instagram, MessageCircle, Copy, Play, Map, TrendingUp, Search } from "lucide-react";
 import { COURSES, Course } from "@/constants";
 import { buildSocialShareUrl } from '@/lib/socialShare';
 import { normalizePublicBlobUrl } from '@/lib/localFileStore';
@@ -641,34 +641,30 @@ export default function Courses() {
       {filteredCourses.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 relative z-10">
           {filteredCourses.map((course, idx) => {
-            const isComingSoon = course.price > 0;
+            const isPaid = course.price > 0;
             const enrolled = isPurchased(course.id);
             return (
               <motion.div
                 key={`course-grid-${course.id}-${idx}`}
                 whileHover={{ y: -4 }}
                 onClick={() => setSelectedCourse(course)}
-                className={`bg-surface border border-black/10 dark:border-white/10 overflow-hidden group hover:border-warning/40 transition-all duration-300 flex flex-col shadow-lg rounded-2xl cursor-pointer ${
-                  isComingSoon ? 'opacity-90 hover:opacity-100' : ''
-                }`}
+                className="bg-surface border border-black/10 dark:border-white/10 overflow-hidden group hover:border-warning/40 transition-all duration-300 flex flex-col shadow-lg rounded-2xl cursor-pointer"
               >
                 {/* Course Visual Header */}
                 <div className="relative overflow-hidden bg-black/10 dark:bg-white/5 w-full aspect-[16/10]">
                   <img
                     src={course.thumbnail}
                     alt={course.title}
-                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
-                      isComingSoon ? 'filter saturate-75 contrast-95 group-hover:saturate-100 group-hover:contrast-100' : ''
-                    }`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 
                   {/* Top Left Status Badges */}
                   <div className="absolute top-3 left-3 right-14 z-10 flex flex-wrap gap-1.5 sm:gap-2">
-                    {isComingSoon ? (
-                      <span className="bg-amber-500 text-black text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg border border-amber-400">
-                        Coming Soon
+                    {isPaid ? (
+                      <span className="bg-warning text-crust text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg border border-warning/60">
+                        Live • ₹{course.price}
                       </span>
                     ) : (
                       <>
@@ -793,31 +789,21 @@ export default function Courses() {
                       >
                         View Syllabus
                       </button>
-                      {isComingSoon ? (
-                        <button
-                          type="button"
-                          disabled
-                          className="min-h-[44px] py-2.5 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[11px] font-black uppercase tracking-wider cursor-not-allowed"
-                        >
-                          Coming Soon
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (enrolled || course.id === 7) {
-                              navigate(`/player/${course.id}?enrolled=true`);
-                            } else {
-                              handlePurchase(course.id, e);
-                            }
-                          }}
-                          className="min-h-[44px] py-2.5 px-3 rounded-xl bg-warning text-crust hover:bg-warning/90 text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
-                        >
-                          <span>{enrolled ? 'Enter Course' : 'Enroll Free'}</span>
-                          <ChevronRight size={14} className="shrink-0" />
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (enrolled || course.id === 7) {
+                            navigate(`/player/${course.id}?enrolled=true`);
+                          } else {
+                            handlePurchase(course.id, e);
+                          }
+                        }}
+                        className="min-h-[44px] py-2.5 px-3 rounded-xl bg-warning text-crust hover:bg-warning/90 text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
+                      >
+                        <span>{enrolled ? 'Enter Course' : isPaid ? `Enroll • ₹${course.price}` : 'Enroll Free'}</span>
+                        <ChevronRight size={14} className="shrink-0" />
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1155,15 +1141,15 @@ export default function Courses() {
                     <div className="flex items-center justify-between mb-3.5 sm:mb-6">
                       <div>
                          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-text-muted mb-0.5 sm:mb-1">Pricing Status</p>
-                         {selectedCourse.price === 0 ? (
+                          {selectedCourse.price === 0 ? (
                            <div className="flex items-baseline gap-2 sm:flex-col sm:items-start sm:gap-0">
                              <span className="text-2xl sm:text-3xl font-heading font-black text-emerald-500 tracking-[0.1em]">FREE</span>
                              <span className="text-[9px] uppercase tracking-widest font-black text-emerald-400 sm:mt-1">Operational & Live</span>
                            </div>
                          ) : (
                            <div className="flex items-baseline gap-2 sm:flex-col sm:items-start sm:gap-0">
-                             <span className="text-xl sm:text-2xl font-heading font-black text-amber-500 uppercase tracking-wider">COMING SOON</span>
-                             <span className="text-[9px] uppercase tracking-widest font-black text-amber-400 sm:mt-1">Under Development</span>
+                             <span className="text-2xl sm:text-3xl font-heading font-black text-warning tracking-wider">₹{selectedCourse.price}</span>
+                             <span className="text-[9px] uppercase tracking-widest font-black text-emerald-400 sm:mt-1">Enrollment Open</span>
                            </div>
                          )}
                       </div>
@@ -1181,15 +1167,7 @@ export default function Courses() {
                       )}
                     </div>
 
-                    {selectedCourse.price > 0 ? (
-                      <button 
-                        disabled
-                        className="w-full min-h-[48px] py-3.5 sm:py-4 bg-amber-500/10 text-amber-500 border border-amber-500/20 font-black uppercase tracking-[0.15em] text-xs rounded-xl flex items-center justify-center gap-2.5 cursor-not-allowed"
-                      >
-                        <Lock size={16} />
-                        <span>Under Development • Coming Soon</span>
-                      </button>
-                    ) : isPurchased(selectedCourse.id) ? (
+                    {isPurchased(selectedCourse.id) ? (
                       <button 
                         onClick={() => navigate(`/player/${selectedCourse.id}`)}
                         className="w-full min-h-[48px] py-3.5 sm:py-4 bg-success text-text-main font-black uppercase tracking-[0.18em] text-xs sm:text-sm rounded-xl hover:bg-success/90 transition-colors flex items-center justify-center gap-2.5 cursor-pointer"

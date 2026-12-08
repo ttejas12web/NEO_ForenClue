@@ -808,7 +808,7 @@ export default function Webinar() {
                           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 w-full px-2 pt-1">
                             <div className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-red-950/80 border border-red-500/40 text-red-100 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-red-950/50">
                               <Youtube size={15} className="text-red-500 animate-pulse shrink-0" />
-                              <span>YouTube Link: <span className="text-amber-400 font-mono font-black ml-1">Coming Soon</span></span>
+                              <span>YouTube Stream: <span className="text-amber-400 font-mono font-black ml-1">Opens at Broadcast</span></span>
                             </div>
                             <a
                               href="https://www.youtube.com/@forenclue"
@@ -853,7 +853,7 @@ export default function Webinar() {
                       <span className={`w-2 h-2 rounded-full animate-pulse shrink-0 ${currentEvent.isUpcoming ? 'bg-amber-500' : 'bg-emerald-600 dark:bg-emerald-500'}`}></span>
                       <span className="truncate font-bold text-slate-800 dark:text-text-muted">
                         {currentEvent.isUpcoming 
-                          ? 'Status: Live Stream Scheduled • YouTube Link: Coming Soon' 
+                          ? 'Status: Live Stream Scheduled • Broadcast Opens Before Session' 
                           : 'Status: High Definition Playback Enabled'}
                       </span>
                     </span>
@@ -1454,7 +1454,7 @@ export default function Webinar() {
                         {item.isUpcoming && (
                           <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-400/10 border border-amber-200 dark:border-amber-400/20 px-2 py-0.5 rounded flex items-center gap-1">
                             <Youtube size={10} className="text-red-500" />
-                            Coming Soon
+                            Scheduled
                           </span>
                         )}
                         <span className="text-[10px] font-black uppercase tracking-wider text-sky-700 group-hover:text-white bg-sky-50 group-hover:bg-sky-700 dark:bg-transparent dark:group-hover:bg-transparent dark:text-warning dark:group-hover:text-warning border border-sky-200 group-hover:border-sky-700 dark:border-transparent px-2.5 py-1 dark:p-0 rounded-lg flex items-center gap-1 transition-all">

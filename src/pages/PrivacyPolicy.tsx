@@ -50,13 +50,13 @@ export default function PrivacyPolicy() {
           </p>
           <div className="space-y-3 text-sm">
             <p>
-              <strong>Data Provided During Registration:</strong> Some of the information that we may collect includes but is not limited to personal data / information provided to us during sign-up/registering or using our Platform such as name, date of birth, address, telephone/mobile number, email ID and/or any such information shared as proof of identity or address.
+              <strong>Data Provided During Registration:</strong> Some of the information that we may collect includes personal data provided during sign-up, course enrollment, webinar registration, or certification requests on our Platform—such as your full name, email address, phone number, academic institution, degree program, and shipping address (only when ordering physical study materials or kits).
             </p>
             <p>
-              <strong>Sensitive Personal Data:</strong> Some of the sensitive personal data may be collected with your consent, such as your bank account or credit or debit card or other payment instrument information or biometric information such as your facial features or physiological information (in order to enable use of certain features when opted for, available on the Platform) etc., all of the above being in accordance with applicable law(s). You always have the option to not provide information, by choosing not to use a particular service or feature on the Platform.
+              <strong>Payment &amp; Billing Data:</strong> When you enroll in paid courses, workshops, or educational products, payment processing is securely handled by RBI-compliant payment gateways (such as Razorpay). ForenClue Ventures does not store your full credit/debit card numbers, CVV, UPI PINs, or net-banking credentials on its servers.
             </p>
             <p>
-              <strong>Usage & Analytical Data:</strong> We may track your behaviour, preferences, and other information that you choose to provide on our Platform. This information is compiled and analysed on an aggregated basis. We will also collect your information related to your transactions on Platform and such third-party business partner platforms. When such a third-party business partner collects your personal data directly from you, you will be governed by their privacy policies. We shall not be responsible for the third-party business partner&apos;s privacy practices or the content of their privacy policies, and we request you to read their privacy policies prior to disclosing any information.
+              <strong>Usage, Learning Progress &amp; Analytical Data:</strong> We collect non-intrusive learning progress metrics (such as completed course modules, quiz scores, virtual laboratory progress, and saved e-books) along with aggregated analytics data (browser type, pages visited, and session diagnostics) to improve our forensic learning platform. When you interact with integrated third-party services (such as Google Authentication or payment gateways), their respective privacy policies govern the data they process directly.
             </p>
           </div>
 
@@ -80,14 +80,14 @@ export default function PrivacyPolicy() {
             We use personal data to provide the services you request. To the extent we use your personal data to market to you, we will provide you the ability to opt-out of such uses. We use your personal data to:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-sm text-text-main">
-            <li>Assist sellers and business partners in handling and fulfilling orders.</li>
-            <li>Enhance customer experience and resolve disputes.</li>
-            <li>Troubleshoot problems and provide technical support.</li>
-            <li>Inform you about online and offline offers, products, services, and updates.</li>
-            <li>Customise your experience and tailor educational recommendations.</li>
-            <li>Detect and protect us against error, fraud and other criminal activity.</li>
-            <li>Enforce our terms and conditions.</li>
-            <li>Conduct marketing research, analysis, and surveys, and as otherwise described to you at the time of collection of information.</li>
+            <li>Deliver enrolled courses, virtual 3D laboratory simulations, diagnostic quizzes, webinars, and e-library access.</li>
+            <li>Issue and publicly verify digital course completion certificates and campus ambassador credentials.</li>
+            <li>Enhance learner experience, provide academic support, and resolve user inquiries.</li>
+            <li>Troubleshoot technical issues and maintain Platform reliability and security.</li>
+            <li>Inform you about new forensic workshops, academic resources, webinar schedules, and platform updates (with opt-out control).</li>
+            <li>Personalise learning recommendations and track quiz or course progress.</li>
+            <li>Detect and protect against unauthorized access, academic credential forgery, fraud, or abuse.</li>
+            <li>Enforce our Terms of Use and conduct anonymised educational quality analysis.</li>
           </ul>
           <p className="text-xs text-text-muted">
             You understand that your access to these products/services may be affected in the event permission is not provided to us.
@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
             We may share your personal data internally within our group entities, our other corporate entities, and affiliates to provide you access to the services and products offered by them. These entities and affiliates may market to you as a result of such sharing unless you explicitly opt-out.
           </p>
           <p className="text-sm">
-            We may disclose personal data to third parties such as sellers, business partners, third party service providers including logistics partners, prepaid payment instrument issuers, third-party reward programs and other payment opted by you. These disclosures may be required for us to provide you access to our services and products offered to you, to comply with our legal obligations, to enforce our user agreement, to facilitate our marketing and advertising activities, to prevent, detect, mitigate, and investigate fraudulent or illegal activities related to our services.
+            We do not sell or rent your personal data to third parties. We may share limited personal data only with trusted infrastructure and educational service providers—such as cloud hosting and authentication providers (Firebase / Google Cloud), payment gateway processors (Razorpay), email delivery services, and courier partners (strictly when dispatching physical forensic study kits)—solely to deliver the services you requested, comply with legal obligations, enforce our Terms of Use, or prevent fraudulent activity.
           </p>
           <p className="text-sm">
             We may disclose personal and sensitive personal data to government agencies or other authorised law enforcement agencies if required to do so by law or in the good faith belief that such disclosure is reasonably necessary to respond to subpoenas, court orders, or other legal process. We may disclose personal data to law enforcement offices, third party rights owners, or others in the good faith belief that such disclosure is reasonably necessary to: enforce our Terms of Use or Privacy Policy; respond to claims that an advertisement, posting or other content violates the rights of a third party; or protect the rights, property or personal safety of our users or the general public.
@@ -132,7 +132,7 @@ export default function PrivacyPolicy() {
             You have an option to delete your account by visiting your profile and settings on our Platform; this action would result in you losing all information related to your account. You may also write to us at the contact information provided below to assist you with these requests.
           </p>
           <p className="text-sm">
-            We may in event of any pending grievance, claims, pending shipments or any other services refuse or delay deletion of the account. Once the account is deleted, you will lose access to the account. We retain your personal data information for a period no longer than is required for the purpose for which it was collected or as required under any applicable law. However, we may retain data related to you if we believe it may be necessary to prevent fraud or future abuse or for other legitimate purposes. We may continue to retain your data in anonymised form for analytical and research purposes.
+            We may temporarily delay account deletion only where necessary to resolve an active grievance, verify a pending payment dispute, or comply with mandatory statutory record-keeping under Indian law. Once deleted, your personal account data is removed from active systems, while anonymised analytical data and publicly issued credential verification logs (where legally required) may be retained. We retain personal data only for as long as necessary to provide our educational services or as required under applicable law.
           </p>
         </section>
 
@@ -148,7 +148,7 @@ export default function PrivacyPolicy() {
             <strong>Consent:</strong> By visiting our Platform or by providing your information, you consent to the collection, use, storage, disclosure and otherwise processing of your information on the Platform in accordance with this Privacy Policy. If you disclose to us any personal data relating to other people, you represent that you have the authority to do so and permit us to use the information in accordance with this Privacy Policy.
           </p>
           <p className="text-sm">
-            You, while providing your personal data over the Platform or any partner platforms or establishments, consent to us (including our other corporate entities, affiliates, lending partners, technology partners, marketing channels, business partners and other third parties) to contact you through SMS, instant messaging apps, call and/or e-mail for the purposes specified in this Privacy Policy.
+            When you register on the Platform or opt in to academic notifications, you consent to ForenClue Ventures contacting you via email, WhatsApp, or SMS strictly for course access updates, webinar reminders, certificate issuance, and support responses specified in this Privacy Policy. You may unsubscribe from non-essential communications at any time.
           </p>
           <div className="p-4 bg-base/50 rounded-lg border border-black/5 dark:border-white/5 text-sm space-y-2">
             <h3 className="font-bold text-text-main">Consent Withdrawal Process:</h3>

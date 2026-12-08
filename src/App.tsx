@@ -33,6 +33,7 @@ const NOINDEX_ROUTE_PREFIXES = [
   '/player',
   '/maintenance',
   '/my-doubts',
+  '/forms',
   '/api/auth/linkedin/callback',
 ];
 
@@ -138,14 +139,12 @@ function PageLoader() {
 
 function RootShareResolver() {
   const { id } = useParams();
-  const reserved = [
-    'about', 'courses', 'cases', 'careers', 'services', 
-    'ebooks', 'files', 'contact', 'privacy', 'terms', 'refund', 'refund-policy', 'cancellation-refund', 'return-policy', 'shipping', 'shipping-policy', 'profile', 'dashboard', 'login', 'admin', 'podcast', 'certificate', 'webinar', 'employees', 'volunteers', 'ambassadors', 'forms', 'simulations', 'colleges', 'college', 'api'
-  ];
-  if (id && reserved.includes(id.toLowerCase())) {
-    return <Navigate to={`/${id}`} replace />;
+  // Only resolve explicit ForenClue e-book short share links (e.g. /FC-EBOOK-102).
+  // All other unknown single-segment paths render a true 404 NotFound page to prevent Soft 404s.
+  if (id && /^FC-EBOOK-[a-zA-Z0-9_-]+$/i.test(id)) {
+    return <Navigate to={`/ebooks?id=${encodeURIComponent(id)}`} replace />;
   }
-  return <Navigate to={`/ebooks?id=${id}`} replace />;
+  return <NotFound />;
 }
 
 function AppMain() {

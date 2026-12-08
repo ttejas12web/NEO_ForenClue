@@ -38,6 +38,7 @@ Disallow: /player/
 Disallow: /login
 Disallow: /my-doubts
 Disallow: /maintenance
+Disallow: /forms
 
 # Sitemaps
 Sitemap: https://forenclue.in/sitemap.xml

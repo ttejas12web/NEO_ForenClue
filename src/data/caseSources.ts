@@ -176,6 +176,10 @@ const ACADEMIC_CASE_TITLE_MAP: Record<string, string> = {
     'Satyam Computer Services Case: Forensic Accounting & Digital Audit Trail Reconstruction',
   'tandoor murder case':
     'State v. Sushil Sharma (1995): DNA Paternity Identification & Forensic Pathology',
+  'the golden state killer':
+    'Golden State Case (California): Investigative Genetic Genealogy & STR DNA Profiling',
+  'golden state killer':
+    'Golden State Case (California): Investigative Genetic Genealogy & STR DNA Profiling',
 };
 
 export function normalizeCaseTitle(value: unknown): string {
@@ -197,6 +201,8 @@ export function formatPolicySafeCaseTitle(rawTitle: unknown): string {
     .replace(/\bdouble murder kidnapping\b/gi, 'Forensic Investigation')
     .replace(/\brape and murder\b/gi, 'Medico-Legal & Forensic')
     .replace(/\bserial murders\b/gi, 'Forensic Anthropology Case')
+    .replace(/\bserial killer\b/gi, 'Investigative Case Study')
+    .replace(/\bkiller\b/gi, 'Forensic Case')
     .replace(/\bsex scandal\b/gi, 'Digital Evidence Case')
     .replace(/\bmurder case\b/gi, 'Forensic Case Study')
     .replace(/\bmurder\b/gi, 'Forensic Case Study');
