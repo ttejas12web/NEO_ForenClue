@@ -60,7 +60,8 @@ const WEBINARS_DATA: WebinarEvent[] = [
     time: "07:00 – 08:00 PM IST",
     description: "Forensic Odontology Session exploring bite mark evidence recognition, morphological classification, examination methods, and evidentiary value with Dr. Riya Mariya.",
     fullDetails: "ForenClue Webinar | Forensic Odontology Session: Marks of Truth : Bite Mark Analysis Uncovered with speaker Dr. Riya Mariya (Assistant Professor, Aurora University).\n\nA forensic exploration of bite marks — from evidence recognition to analysis and interpretation.\n\nKey Highlights:\n• Expert insights from Forensic Odontology\n• Scientific approach to bite mark analysis\n• Real-world forensic applications\n• Live Q&A with the expert\n\nWhat Will Be Covered?\n• Basics of bite marks and their significance\n• Morphological features and classification\n• Methods of bite mark examination and comparison\n• Interpretation, limitations, and evidentiary value\n• Case examples and practical insights\n\nPlatform: Online on Google Meet (G-Meet) & YouTube Live\nSchedule: Nov 21, 2026 (Saturday) | 7:00 – 8:00 PM (IST)\nPerks: Free & Open to All | E-Certificates To All Active Participants",
-    isUpcoming: true,
+    youtubeId: "RpA9K4t1hb4",
+    isUpcoming: false,
     isFeedbackClosed: false,
     speaker: {
       name: "Dr. Riya Mariya",
@@ -70,7 +71,7 @@ const WEBINARS_DATA: WebinarEvent[] = [
       bio: "Forensic Odontologist | Dentist | Assistant Professor | UGC NET Qualified | FACT 2026 Qualified | PG Professional Diploma in Forensic Archaeology | Advisory Board Member"
     },
     poster: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVITsqxqtKyBt2VQymU4ZI1jKD02DzT2MFM8_YuZEaJ2BC_JCJ61JVgtm8go7aXdL2xKMzsVzO-A8_enkL--1sVayipF-Ekj7ObYnNJuLcoH4JXM0C6rdi7f8nLpHWL99k7lA6lHxKXozCctbTHkiIsb3-bRuSasUPkxZKmUDpPa_KeS5HAP0DKp2kfvo/s1600/image.png",
-    tags: ["Forensic Odontology", "Bite Mark Analysis", "Upcoming Session", "Aurora University", "Patterned Evidence"],
+    tags: ["Forensic Odontology", "Bite Mark Analysis", "Recent Event", "Aurora University", "Patterned Evidence"],
     feedbacks: []
   },
   {

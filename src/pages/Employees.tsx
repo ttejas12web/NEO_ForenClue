@@ -135,14 +135,19 @@ export default function Employees() {
 
   return (
     <div className="min-h-[85vh] bg-base pb-24 relative overflow-hidden text-text-main print:bg-white print:pb-0">
-      <SEO 
-        title={employee ? `Verify Employee: ${employee.fullName}` : "Official Employee Verification"}
-        description={employee 
+      <SEO
+        title={employee ? `Verify Employee: ${employee.fullName}` : "Official Employee & Staff Verification"}
+        description={employee
           ? `Official team verification profile for ${employee.fullName} (${employee.position}) at ForenClue.`
-          : "ForenClue Official Employee Verification Portal. Verify team member IDs, roles, and active status."
+          : "Verify ForenClue staff, volunteer, and ambassador credentials through the official ForenClue employee verification directory."
         }
-        keywords="employee verification, verify identity, cyber forensics credentials, forenclue, active badges, MSME registered forensic experts"
-        image={employee?.imageUrl || "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKXJQb5UkVJcbG4a0rTFiNdhEa1wfFDfbew92r5tR1XXbYUkW7AbdMR_MSFwgCJg1zsDwpJX3jVns0as8FzPWrcK_SqiR9c-ah5jHmHksFm2AmiHtC46umM02LTfmeBBoxOjTRJnAzl6gW1dLY0AmDpDdQw2tl1L2D0R_hFonlFjnoNf22TNpbh9Hz9Kw/s1884/Screenshot%202026-07-20%20at%2012.06.52%E2%80%AFAM.png"}
+        keywords="employee verification, staff verification, forenclue team directory, verify forenclue id card, MSME registered forensic education"
+        canonicalPath="/employees"
+        image={employee?.imageUrl || "https://forenclue.in/og/employees.png"}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Employee Verification', path: '/employees' },
+        ]}
       />
 
       {/* Decorative cyber ambient circles */}

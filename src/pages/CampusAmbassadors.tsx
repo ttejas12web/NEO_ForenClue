@@ -274,11 +274,16 @@ export default function CampusAmbassadors() {
 
   return (
     <div className="min-h-screen bg-base relative overflow-hidden">
-      <SEO 
-        title="Campus Ambassadors | ForenClue University Leadership"
-        description="Meet the official ForenClue Campus Ambassadors representing leading universities across India. Driving forensic science innovation, campus workshops, and academic excellence."
+      <SEO
+        title="Campus Ambassador Program & University Leaders"
+        description="Meet the official ForenClue Campus Ambassadors representing leading universities across India and organizing forensic science workshops and student initiatives."
         keywords="campus ambassador, forensic science ambassador, Vivekananda Global University, Parul University, Mangalayatan University, Usha Martin University, Sanskruti University, Holkar Science College, MGM University, Guru Ghasidas Vishwavidyalaya, ICFAI University Jaipur, Amity University Delhi, NFSU Chennai, Harsha Institute of Management Studies Bangalore, People's College of Forensic Science and Cyber Security, Sri Sri University, ForenClue student leadership, forensic workshops"
-        image="https://blogger.googleusercontent.com/img/a/AVvXsEjnb4ZUOiND0rAIo-I8g9lVtlxNdiwc-uPrdSpWW2sPFQq4kPhDpOFRhEQmH1pnrHnNSRPuwWr0NdkrBka_MjU02zK15VK5-4DHQ01DUzJzLwx-M7-rUs9VEIp1RCYyV-6et12jaC5fleoimYUm1qwRQ-rMtZFH4a4-a_CyDhHsNo414RksWoPwo6cyfjI"
+        canonicalPath="/ambassadors"
+        image="https://forenclue.in/og/ambassadors.png"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Campus Ambassadors', path: '/ambassadors' },
+        ]}
         customSchema={ambassadorSchemas}
       />
 

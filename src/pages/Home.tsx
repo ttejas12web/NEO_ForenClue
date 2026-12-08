@@ -136,11 +136,12 @@ The ForenClue Curriculum Board
 
   return (
     <div className="flex flex-col min-h-screen">
-      <SEO 
-        title="Forensic Science & Cybersecurity Case Studies, Courses & Virtual Labs"
-        description="ForenClue is India's dedicated forensic science and cybersecurity educational platform based in Pune. Explore documented case studies, virtual microscope and spectrophotometer labs, e-books, courses, and accredited colleges."
-        keywords="forensic science, crime scene investigation, fingerprint analysis, digital forensics, ballistics, forensic toxicology, forensic training india, forenclue"
-        canonicalPath=""
+      <SEO
+        title="ForenClue – Forensic Science Courses, Cases & Colleges"
+        description="Master forensic science on ForenClue with structured courses, real case studies, 3D virtual labs, e-books, quizzes, and 120+ verified Indian colleges."
+        keywords="forensic science, forensic courses india, forensic case studies, forensic colleges india, virtual forensic lab, digital forensics, forensic toxicology, forenclue"
+        canonicalPath="/"
+        image="https://forenclue.in/og/home.png"
         breadcrumbs={[
           { name: 'Home', path: '/' }
         ]}
@@ -250,8 +251,8 @@ The ForenClue Curriculum Board
               {/* Creative Exclusive Event Text */}
               <div className="flex justify-center">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-warning/15 border border-warning/30 rounded-full text-[10px] font-mono uppercase tracking-[0.2em] text-warning font-black shadow-sm">
-                  <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
-                  Upcoming Live Webinar &bull; Nov 21, 2026 (7:00 PM IST)
+                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                  Featured Recorded Webinar &bull; Nov 21, 2026 (7:00 PM IST)
                 </span>
               </div>
 
@@ -262,7 +263,7 @@ The ForenClue Curriculum Board
               >
                 <img 
                   src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVITsqxqtKyBt2VQymU4ZI1jKD02DzT2MFM8_YuZEaJ2BC_JCJ61JVgtm8go7aXdL2xKMzsVzO-A8_enkL--1sVayipF-Ekj7ObYnNJuLcoH4JXM0C6rdi7f8nLpHWL99k7lA6lHxKXozCctbTHkiIsb3-bRuSasUPkxZKmUDpPa_KeS5HAP0DKp2kfvo/s1600/image.png"
-                  alt="Official Upcoming Webinar Poster: Marks of Truth - Bite Mark Analysis Uncovered"
+                  alt="Official Webinar Poster: Marks of Truth - Bite Mark Analysis Uncovered"
                   className="w-full h-auto block object-cover"
                   referrerPolicy="no-referrer"
                   loading="eager"
@@ -293,7 +294,7 @@ The ForenClue Curriculum Board
                   className="group relative w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-warning hover:bg-warning-dark text-crust font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-[0_6px_0_0_#9a3412] hover:shadow-[0_4px_0_0_#9a3412] active:shadow-[0_0px_0_0_#9a3412] active:translate-y-[6px] border border-amber-500/20 transition-all text-center cursor-pointer font-sans"
                 >
                   <Video size={16} className="text-crust" />
-                  <span>Explore Upcoming Webinar Session</span>
+                  <span>Watch Webinar Session</span>
                 </Link>
               </div>
 

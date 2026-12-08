@@ -25,12 +25,47 @@ import {
 import { WebsiteTextProvider } from './contexts/WebsiteTextContext';
 import { AdminLiveEditor } from './components/admin/AdminLiveEditor';
 
+const NOINDEX_ROUTE_PREFIXES = [
+  '/dashboard',
+  '/admin',
+  '/login',
+  '/profile',
+  '/player',
+  '/maintenance',
+  '/my-doubts',
+  '/api/auth/linkedin/callback',
+];
+
 function GlobalSEO() {
   const location = useLocation();
-  const seoConfig = getSEOForRoute(location.pathname);
-  
-  // Render SEO fallback for all routes. Explicit route SEO components will override this due to Helmet async.
-  return <SEO {...seoConfig} canonicalPath={location.pathname} />;
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const seoConfig = getSEOForRoute(normalizedPath);
+  const isPrivateRoute = NOINDEX_ROUTE_PREFIXES.some(
+    (prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`)
+  );
+
+  // Normalize alias canonical paths (e.g. /college/:id -> /colleges/:id, /refund -> /refund-policy)
+  let resolvedCanonical = seoConfig.canonicalPath || normalizedPath;
+  if (normalizedPath.startsWith('/college/')) {
+    resolvedCanonical = normalizedPath.replace(/^\/college\//, '/colleges/');
+  } else if (normalizedPath.startsWith('/case-studies/')) {
+    resolvedCanonical = normalizedPath.replace(/^\/case-studies\//, '/cases/');
+  } else if (
+    normalizedPath.startsWith('/colleges/') ||
+    normalizedPath.startsWith('/quizzes/') ||
+    normalizedPath.startsWith('/cases/')
+  ) {
+    resolvedCanonical = normalizedPath;
+  }
+
+  // Render SEO fallback for all routes. Explicit route SEO components override this via react-helmet-async.
+  return (
+    <SEO
+      {...seoConfig}
+      canonicalPath={resolvedCanonical}
+      noindex={seoConfig.noindex || isPrivateRoute}
+    />
+  );
 }
 
 function lazyWithRetry<T extends React.ComponentType<any>>(

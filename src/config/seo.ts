@@ -3,292 +3,512 @@ export interface RouteSEOConfig {
   description: string;
   keywords?: string;
   image: string;
-  type?: 'website' | 'article' | 'book' | 'course' | 'service';
+  type?: 'website' | 'article' | 'book' | 'course' | 'service' | 'software' | 'collection';
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  canonicalPath?: string;
+  noindex?: boolean;
   badge?: string;
   tag?: string;
 }
 
 export const DEFAULT_SEO: RouteSEOConfig = {
-  title: 'ForenClue | Your Partner In Forensic Precision',
-  description: "India's premier forensic science edtech platform. Master forensic analysis, cybersecurity, crime scene investigation, and digital forensics with expert masterclasses.",
-  keywords: 'forensic science, forensic courses, crime scene investigation, forenclue, digital forensics, forensic career, learn finger print lifting, india forensics',
-  image: 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0',
+  title: 'ForenClue – Forensic Science Courses, Cases & Colleges',
+  description:
+    'Master forensic science on ForenClue with structured courses, real case studies, 3D virtual labs, e-books, quizzes, and 120+ verified Indian colleges.',
+  keywords:
+    'forensic science, forensic courses india, forensic case studies, forensic colleges india, virtual forensic lab, digital forensics, forenclue',
+  image: 'https://forenclue.in/og/home.png',
   type: 'website',
-  badge: 'Certified Learning & Investigations',
-  tag: 'FORENSIC EDTECH PLATFORM'
+  badge: 'Certified Forensic Education',
+  tag: 'FORENSIC EDTECH PLATFORM',
 };
 
 export const ROUTE_SEO_CONFIG: Record<string, RouteSEOConfig> = {
   '/': DEFAULT_SEO,
   '/courses': {
-    title: 'Forensic Science Courses & Training | ForenClue',
-    description: 'Browse expert-led masterclasses in criminalistics, digital forensics, DNA profiling, cybercrime investigation, and crime scene documentation.',
-    keywords: 'forensic science courses, digital forensics certification, criminalistics training, forensic online masterclass',
+    title: 'Forensic Science Courses & Certification | ForenClue',
+    description:
+      'Enroll in structured forensic science courses covering toxicology, digital forensics, DNA analysis, and crime scene documentation with official certificates.',
+    keywords:
+      'forensic science courses, online forensic certification, forensic toxicology course, digital forensics training india, forenclue courses',
     image: 'https://forenclue.in/og/courses.png',
-    type: 'course',
-    badge: 'Industry Recognized Certificates',
-    tag: 'COURSES & MASTERCLASSES'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/courses',
+    badge: 'Recognized Certificates',
+    tag: 'COURSES & TRAINING',
   },
   '/cases': {
-    title: 'Forensic Case Studies & Investigations | ForenClue',
-    description: 'Explore real-world criminal case breakdowns, forensic evidence logs, pathology reports, digital footprints, and crime scene reconstructions.',
-    keywords: 'forensic case studies, criminal case breakdown, crime scene reconstruction, digital evidence logs',
+    title: 'Forensic Case Studies & Analysis Archive | ForenClue',
+    description:
+      'Review documented forensic case studies covering evidence analysis, toxicology, pathology, ballistics, and digital forensics with verified academic references.',
+    keywords:
+      'forensic case studies, criminal case analysis, forensic evidence studies, crime scene reconstruction, digital forensics cases',
     image: 'https://forenclue.in/og/cases.png',
-    type: 'article',
-    badge: 'Real-World Investigation Logs',
-    tag: 'CASE STUDIES ARCHIVE'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/cases',
+    badge: 'Documented Case Archive',
+    tag: 'CASE STUDIES',
+  },
+  '/case-studies': {
+    title: 'Forensic Case Studies & Analysis Archive | ForenClue',
+    description:
+      'Review documented forensic case studies covering evidence analysis, toxicology, pathology, ballistics, and digital forensics with verified academic references.',
+    keywords:
+      'forensic case studies, criminal case analysis, forensic evidence studies, crime scene reconstruction, digital forensics cases',
+    image: 'https://forenclue.in/og/cases.png',
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/cases',
+    badge: 'Documented Case Archive',
+    tag: 'CASE STUDIES',
   },
   '/ebooks': {
-    title: 'ForenClue E-Library & Study Reference Handbooks',
-    description: 'Access verified scientific forensic handbooks, physical crime scene protocols, laboratory reference manuals, and digital investigation guidebooks.',
-    keywords: 'forensic e-library, forensic books, crime scene manuals, digital forensics guidebooks',
+    title: 'Forensic E-Books & Reference E-Library | ForenClue',
+    description:
+      'Access forensic science reference textbooks, laboratory manuals, study notes, and research handbooks in the ForenClue academic E-Library.',
+    keywords:
+      'forensic ebooks, forensic science textbooks pdf, forensic reference manuals, ugc net forensic notes, forenclue library',
     image: 'https://forenclue.in/og/ebooks.png',
-    type: 'book',
-    badge: 'Verified Scientific Handbooks',
-    tag: 'E-LIBRARY & HANDBOOKS'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/ebooks',
+    badge: 'Academic Reference Library',
+    tag: 'E-LIBRARY & BOOKS',
   },
   '/podcast': {
-    title: 'Forensic Talk | Expert Podcast | ForenClue',
-    description: 'Listen to in-depth discussions with veteran crime scene investigators, cyber forensic experts, pathologists, and legal scholars.',
-    keywords: 'forensic talk podcast, crime scene podcast, forensic expert interviews, forensic science audio',
+    title: 'Forensic Science Podcast & Expert Talks | ForenClue',
+    description:
+      'Listen to conversations with forensic scientists, educators, legal experts, and cybersecurity professionals on real-world methods and career guidance.',
+    keywords:
+      'forensic science podcast, forensic expert interviews, forensic audio lessons, ugc net forensic revision, forenclue podcast',
     image: 'https://forenclue.in/og/podcast.png',
-    type: 'website',
-    badge: 'Audio Episodes & Key Insights',
-    tag: 'FORENSIC TALK PODCAST'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/podcast',
+    badge: 'Audio Sessions & Talks',
+    tag: 'FORENSIC PODCAST',
   },
   '/webinar': {
-    title: 'Live Forensic Science Masterclasses & Webinars | ForenClue',
-    description: 'Register for upcoming high-impact live webinars hosted by top forensic experts. Learn digital investigations, trace evidence analytics, and earn certification.',
-    keywords: 'forensic live webinar, forensic workshops, interactive forensic masterclass, live cybersecurity training',
+    title: 'Forensic Science Webinars & Workshops | ForenClue',
+    description:
+      'Register for live forensic science webinars and workshops led by academic faculty and industry practitioners, complete with participation certificates.',
+    keywords:
+      'forensic science webinar, forensic online workshop, live forensic training, cybersecurity webinar india, forenclue events',
     image: 'https://forenclue.in/og/webinar.png',
-    type: 'website',
-    badge: 'Live Interactive Masterclasses',
-    tag: 'LIVE MASTERCLASSES'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/webinar',
+    badge: 'Live Expert Sessions',
+    tag: 'WEBINARS & WORKSHOPS',
   },
   '/services': {
-    title: 'Professional Forensic Services & Consultancy | ForenClue',
-    description: 'Corporate and private forensic consultancy, cyber incident response, document authentication, digital evidence analysis, and expert witness support.',
-    keywords: 'forensic consultancy, cyber incident response, document authentication, digital evidence analysis, expert witness',
+    title: 'Forensic Workshops & Academic Services | ForenClue',
+    description:
+      'Explore ForenClue institutional workshops, university collaborations, certification programs, and professional forensic education consultancy.',
+    keywords:
+      'forensic workshops india, college forensic seminars, forensic education consultancy, university collaboration, forenclue services',
     image: 'https://forenclue.in/og/services.png',
     type: 'service',
-    badge: 'Confidential & Expert Consultancy',
-    tag: 'FORENSIC CONSULTANCY'
+    canonicalPath: '/services',
+    badge: 'Institutional Programs',
+    tag: 'ACADEMIC SERVICES',
   },
   '/about': {
-    title: 'About Our Mission & Team | ForenClue',
-    description: 'Meet the expert founders, academic counselors, and advisory board behind ForenClue. Transforming forensic science education and cyber research.',
-    keywords: 'about forenclue, forensic founders, forensic edtech vision, cybersecurity researchers',
+    title: 'About ForenClue – Mission, Team & Mentors',
+    description:
+      'Learn about ForenClue, an MSME Udyam registered forensic science education platform in Pune, India. Meet our founders, leadership team, and academic mentor.',
+    keywords:
+      'about forenclue, forenclue pune, forenclue team, forensic science platform india, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia',
     image: 'https://forenclue.in/og/about.png',
     type: 'website',
-    badge: 'Vision & Expert Leadership',
-    tag: 'ABOUT FORENCLUE'
+    pageType: 'AboutPage',
+    canonicalPath: '/about',
+    badge: 'Mission & Leadership',
+    tag: 'ABOUT FORENCLUE',
   },
   '/careers': {
-    title: 'Careers, Research Roles & Internships | ForenClue',
-    description: 'Join the ForenClue team. Explore career opportunities, hands-on forensic science internships, research roles, and advisory board positions.',
-    keywords: 'forensic internships, forensic science jobs, cybersecurity research roles, forenclue careers',
+    title: 'Forensic Science Careers & Internships | ForenClue',
+    description:
+      'Explore forensic science career roadmaps, salary insights in India, research internships, and academic opportunities with ForenClue.',
+    keywords:
+      'forensic science careers india, forensic internships, forensic jobs india, forensic career roadmap, forenclue careers',
     image: 'https://forenclue.in/og/careers.png',
     type: 'website',
-    badge: 'Open Roles & Fellowships',
-    tag: 'CAREERS & INTERNSHIPS'
+    canonicalPath: '/careers',
+    badge: 'Roadmaps & Internships',
+    tag: 'CAREERS',
   },
   '/contact': {
-    title: 'Contact ForenClue Support & Inquiries',
-    description: 'Get in touch with administrative directors, student support coordinators, or corporate partnership divisions for your educational queries.',
-    keywords: 'contact forenclue, forensic support, forenclue email, student support coordinator',
+    title: 'Contact ForenClue – Support & Inquiries',
+    description:
+      'Contact ForenClue Ventures in Pune, India at forenclue@gmail.com for student support, editorial queries, workshops, and university partnerships.',
+    keywords:
+      'contact forenclue, forenclue email, forenclue pune office, forensic education support, institutional partnership',
     image: 'https://forenclue.in/og/contact.png',
     type: 'website',
-    badge: 'Direct Expert Assistance',
-    tag: 'STUDENT SUPPORT'
+    pageType: 'ContactPage',
+    canonicalPath: '/contact',
+    badge: 'Official Support Desk',
+    tag: 'CONTACT US',
   },
   '/certificate': {
-    title: 'Instant Certificate Verification Portal | ForenClue',
-    description: 'Instantly authenticate and verify official academic credentials, masterclass badges, and course completion certificates issued by ForenClue.',
-    keywords: 'certificate verification, verify forensic credential, authentic certificate check, forenclue badge',
+    title: 'Official Certificate Verification | ForenClue',
+    description:
+      'Verify official course completion, workshop, and academic credentials issued by ForenClue instantly using the unique certificate ID.',
+    keywords:
+      'forenclue certificate verification, verify forensic certificate, credential authentication, official certificate check',
     image: 'https://forenclue.in/og/certificate.png',
     type: 'website',
-    badge: 'Tamper-Proof Verification',
-    tag: 'CREDENTIAL VERIFICATION'
+    canonicalPath: '/certificate',
+    badge: 'Credential Verification',
+    tag: 'VERIFY CERTIFICATE',
   },
   '/quizzes': {
-    title: 'Forensic Quizzes & Weekly Challenges | ForenClue',
-    description: 'Test your forensic science knowledge through interactive quizzes, challenges, and practical assessments. Learn, compete, and sharpen your investigative skills with ForenClue.',
-    keywords: 'forensic quiz, weekly forensic challenge, crime scene protocol quiz, digital evidence leaderboard',
-    image: 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0',
-    type: 'website',
-    badge: 'Live Leaderboards & Scoring',
-    tag: 'QUIZZES & CHALLENGES'
+    title: 'Forensic Quizzes, UGC-NET & NFAT Practice | ForenClue',
+    description:
+      'Practice forensic science MCQs, weekly challenges, and UGC-NET (Code 82) & NFAT diagnostic assessments with live rankings on ForenClue.',
+    keywords:
+      'forensic science quiz, ugc net forensic science mock test, nfat practice quiz, forensic mcq, weekly forensic challenge',
+    image: 'https://forenclue.in/og/quizzes.png',
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/quizzes',
+    badge: 'Interactive Assessments',
+    tag: 'QUIZZES & PRACTICE',
   },
   '/simulations': {
-    title: 'Virtual Forensic Science Labs & Simulations | ForenClue',
-    description: 'Experience realistic 3D virtual laboratory simulations including compound microscopy examination and spectrophotometer absorbance analysis.',
-    keywords: 'virtual forensic lab, 3d microscope simulator, spectrophotometer lab simulation, interactive forensic lab',
+    title: '3D Virtual Forensic Science Labs | ForenClue',
+    description:
+      'Practice forensic instrumentation online with 3D Compound, Stereo, and Comparison Microscopes plus a UV-Vis Spectrophotometer and lab manuals.',
+    keywords:
+      'virtual forensic lab, 3d microscope simulator, uv-vis spectrophotometer simulator, comparison microscope lab, forensic laboratory online',
     image: 'https://forenclue.in/og/simulations.png',
-    type: 'website',
-    badge: 'Interactive Virtual Workstations',
-    tag: '3D VIRTUAL LABS'
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/simulations',
+    badge: '3D Virtual Instruments',
+    tag: 'VIRTUAL LABS',
   },
   '/simulations/stereo-microscope': {
-    title: 'Forensic Stereo Zoom Microscope Simulator | ForenClue',
-    description: 'Interactive 3D stereoscopic zoom microscope simulator for forensic trace evidence, hair morphology, diatoms, and botanical specimen analysis.',
-    keywords: 'stereo microscope simulator, stereomicroscope 3d, forensic stereo zoom, forensic trichology slide examination, virtual dissecting microscope',
-    image: 'https://forenclue.in/og/microscope.png',
-    type: 'website',
-    badge: '3D Stereoscopic Zoom Optics',
-    tag: 'VIRTUAL LAB SIMULATION'
+    title: '3D Stereo Zoom Microscope Simulator | ForenClue',
+    description:
+      'Examine hair morphology, diatoms, fibers, pollen, and botanical specimens using ForenClue’s interactive 3D forensic stereo zoom microscope simulator.',
+    keywords:
+      'stereo microscope simulator, 3d stereomicroscope lab, forensic trace evidence microscope, virtual dissecting microscope',
+    image: 'https://forenclue.in/og/stereo-microscope.png',
+    type: 'software',
+    canonicalPath: '/simulations/stereo-microscope',
+    badge: '3D Optical Simulator',
+    tag: 'VIRTUAL LAB',
   },
   '/simulations/microscope': {
-    title: 'Virtual Compound Microscope Simulator | ForenClue',
-    description: 'Interactive virtual microscope simulator for forensic specimen examination, magnification tuning, focal adjustment, and slide analysis.',
-    keywords: 'virtual microscope, compound microscope simulation, slide examination, forensic specimen analysis',
+    title: '3D Compound Microscope Virtual Lab | ForenClue',
+    description:
+      'Operate a 3D compound light microscope online with magnification controls, focus tuning, hair medullary index slides, and a forensic laboratory guide.',
+    keywords:
+      'virtual compound microscope, 3d microscope simulator, forensic trichology lab, medullary index hair analysis, diatom examination',
     image: 'https://forenclue.in/og/microscope.png',
-    type: 'website',
-    badge: 'Interactive Slide Analysis',
-    tag: 'VIRTUAL LAB SIMULATION'
+    type: 'software',
+    canonicalPath: '/simulations/microscope',
+    badge: '3D Optical Simulator',
+    tag: 'VIRTUAL LAB',
   },
   '/simulations/comparison-microscope': {
-    title: 'Scientific Comparison Microscope Simulator | ForenClue',
-    description: 'Interactive 3D virtual comparison microscope simulation. Split-field side-by-side examination of fired bullets, cartridge breechface impressions, and forensic fibers.',
-    keywords: 'comparison microscope simulation, ballistics comparison, bullet striation alignment, forensic comparison microscope, optical bridge simulator',
-    image: 'https://forenclue.in/og/simulations.png',
-    type: 'website',
-    badge: 'Dual-Stage Optical Bridge',
-    tag: 'VIRTUAL BALLISTICS LAB'
+    title: '3D Comparison Microscope Simulator | ForenClue',
+    description:
+      'Compare fired bullet striations, cartridge breechface marks, and forensic fibers side-by-side in our interactive 3D comparison microscope lab.',
+    keywords:
+      'comparison microscope simulator, ballistics comparison lab, bullet striation comparison, forensic comparison microscope 3d',
+    image: 'https://forenclue.in/og/comparison-microscope.png',
+    type: 'software',
+    canonicalPath: '/simulations/comparison-microscope',
+    badge: 'Dual-Stage Optical Lab',
+    tag: 'VIRTUAL LAB',
   },
   '/simulations/spectrophotometer': {
-    title: 'UV-Vis Spectrophotometer Simulator | ForenClue',
-    description: 'Interactive laboratory simulation for forensic chemical absorbance profiling, wavelength calibration, and quantitative analysis.',
-    keywords: 'spectrophotometer simulator, uv-vis lab simulation, chemical absorbance profiling, wavelength calibration',
+    title: 'UV-Vis Spectrophotometer Virtual Lab | ForenClue',
+    description:
+      'Run interactive UV-Vis spectrophotometry experiments covering Beer-Lambert Law calculations, wavelength calibration, CO-oximetry, and ink analysis.',
+    keywords:
+      'uv-vis spectrophotometer simulator, beer lambert law virtual lab, forensic chemistry simulator, wavelength absorbance lab',
     image: 'https://forenclue.in/og/spectrophotometer.png',
-    type: 'website',
-    badge: 'Quantitative Wavelength Profiling',
-    tag: 'VIRTUAL LAB SIMULATION'
+    type: 'software',
+    canonicalPath: '/simulations/spectrophotometer',
+    badge: 'Analytical Chemistry Lab',
+    tag: 'VIRTUAL LAB',
   },
   '/employees': {
-    title: 'Employee & Staff Verification Board | ForenClue',
-    description: 'ForenClue official Employee Verification Portal. Search active duty badges, staff credentials, and digital cryptographic ID cards.',
-    keywords: 'employee verification, staff badge check, forenclue staff directory, cryptographic ID cards',
+    title: 'Official Employee & Staff Verification | ForenClue',
+    description:
+      'Verify ForenClue staff, volunteer, and ambassador credentials through the official ForenClue employee verification directory.',
+    keywords:
+      'forenclue employee verification, staff directory verification, verify forenclue id card, official team verification',
     image: 'https://forenclue.in/og/employees.png',
     type: 'website',
-    badge: 'Official Staff Credential Check',
-    tag: 'STAFF VERIFICATION'
+    canonicalPath: '/employees',
+    badge: 'Official Directory',
+    tag: 'STAFF VERIFICATION',
   },
   '/volunteers': {
-    title: 'Volunteer Network & Youth Forensic Alliance | ForenClue',
-    description: 'Join the ForenClue volunteer network and contribute to forensic science awareness, community outreach, and research initiatives.',
-    keywords: 'forensic volunteers, youth forensic alliance, community outreach, forensic research initiatives',
+    title: 'ForenClue Volunteer Program & Network',
+    description:
+      'Join the ForenClue Volunteer Network to contribute to forensic science education, campus outreach, and student mentorship across India.',
+    keywords:
+      'forensic science volunteers, student volunteer network india, forensic education outreach, forenclue volunteers',
     image: 'https://forenclue.in/og/volunteers.png',
     type: 'website',
-    badge: 'Community Outreach & Impact',
-    tag: 'YOUTH FORENSIC ALLIANCE'
+    canonicalPath: '/volunteers',
+    badge: 'Community Network',
+    tag: 'VOLUNTEERS',
   },
   '/ambassadors': {
     title: 'Campus Ambassador Program | ForenClue',
-    description: 'Represent ForenClue at your university or institution as a Campus Ambassador and lead forensic science initiatives in your campus.',
-    keywords: 'campus ambassador, university leadership, forensic student representative, campus initiatives',
+    description:
+      'Represent ForenClue at your university as a Campus Ambassador and organize forensic science seminars, workshops, and academic initiatives.',
+    keywords:
+      'forenclue campus ambassador, university student ambassador, forensic student leadership india, campus workshops',
     image: 'https://forenclue.in/og/ambassadors.png',
     type: 'website',
-    badge: 'University Student Leadership',
-    tag: 'CAMPUS AMBASSADOR'
+    canonicalPath: '/ambassadors',
+    badge: 'University Leadership',
+    tag: 'CAMPUS AMBASSADORS',
+  },
+  '/community': {
+    title: 'Forensic Science Community Forum | ForenClue',
+    description:
+      'Ask academic questions, share forensic research notes, and collaborate with students, educators, and practitioners in the ForenClue community.',
+    keywords:
+      'forensic science forum, forensic student community india, forensic doubt solving, academic discussions',
+    image: 'https://forenclue.in/og/community.png',
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/community',
+    badge: 'Academic Discussions',
+    tag: 'COMMUNITY FORUM',
+  },
+  '/colleges': {
+    title: 'Top Forensic Science Colleges in India | ForenClue',
+    description:
+      'Compare 120+ B.Sc. and M.Sc. Forensic Science colleges in India across NFSU, government, and private universities with fees, NAAC grades, and exams.',
+    keywords:
+      'forensic science colleges in india, bsc forensic science colleges, msc forensic science universities, nfsu campuses, government forensic colleges india, cuet pg forensic science',
+    image: 'https://forenclue.in/og/colleges.png',
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/colleges',
+    badge: '120+ Verified Campuses',
+    tag: 'COLLEGES DIRECTORY',
+  },
+  '/college': {
+    title: 'Top Forensic Science Colleges in India | ForenClue',
+    description:
+      'Compare 120+ B.Sc. and M.Sc. Forensic Science colleges in India across NFSU, government, and private universities with fees, NAAC grades, and exams.',
+    keywords:
+      'forensic science colleges in india, bsc forensic science colleges, msc forensic science universities, nfsu campuses, government forensic colleges india',
+    image: 'https://forenclue.in/og/colleges.png',
+    type: 'collection',
+    pageType: 'CollectionPage',
+    canonicalPath: '/colleges',
+    badge: '120+ Verified Campuses',
+    tag: 'COLLEGES DIRECTORY',
+  },
+  '/forms': {
+    title: 'Registration & Application Forms | ForenClue',
+    description:
+      'Access official ForenClue registration, event participation, volunteer application, and feedback forms in one place.',
+    keywords:
+      'forenclue forms, workshop registration, volunteer application, campus ambassador form',
+    image: 'https://forenclue.in/og/contact.png',
+    type: 'website',
+    canonicalPath: '/forms',
+    badge: 'Official Forms',
+    tag: 'APPLICATIONS',
   },
   '/privacy': {
     title: 'Privacy Policy | ForenClue',
-    description: 'Learn how ForenClue Ventures collects, uses, protects, and handles personal data on https://forenclue.in under the laws of India.',
-    keywords: 'privacy policy, forenclue data protection, student data privacy, grievance officer',
+    description:
+      'Read how ForenClue Ventures collects, uses, protects, and manages personal information, cookies, and data privacy rights on forenclue.in.',
+    keywords: 'privacy policy, forenclue data protection, student data privacy, dpdp act india',
     image: 'https://forenclue.in/og/privacy.png',
     type: 'website',
-    badge: 'Data Protection & Security',
-    tag: 'LEGAL & PRIVACY'
+    canonicalPath: '/privacy',
+    badge: 'Data Protection',
+    tag: 'LEGAL',
   },
   '/terms': {
-    title: 'Terms & Conditions | ForenClue',
-    description: 'Review official Terms of Use, electronic record declarations under IT Act 2000, and user obligations for ForenClue Ventures.',
-    keywords: 'terms of service, terms and conditions, forenclue user agreement, electronic record it act',
+    title: 'Terms and Conditions | ForenClue',
+    description:
+      'Review the official Terms and Conditions governing user accounts, courses, educational content, and platform services on ForenClue.',
+    keywords: 'terms and conditions, terms of service, forenclue user agreement, platform guidelines',
     image: 'https://forenclue.in/og/terms.png',
     type: 'website',
-    badge: 'Platform Usage Conditions',
-    tag: 'LEGAL & TERMS'
+    canonicalPath: '/terms',
+    badge: 'Usage Guidelines',
+    tag: 'LEGAL',
+  },
+  '/terms-and-conditions': {
+    title: 'Terms and Conditions | ForenClue',
+    description:
+      'Review the official Terms and Conditions governing user accounts, courses, educational content, and platform services on ForenClue.',
+    keywords: 'terms and conditions, terms of service, forenclue user agreement',
+    image: 'https://forenclue.in/og/terms.png',
+    type: 'website',
+    canonicalPath: '/terms',
+    badge: 'Usage Guidelines',
+    tag: 'LEGAL',
   },
   '/refund-policy': {
-    title: 'Refund, Cancellation & Return Policy | ForenClue',
-    description: 'Review ForenClue Ventures cancellation windows, return criteria, and refund processing timelines for orders and services.',
+    title: 'Refund & Cancellation Policy | ForenClue',
+    description:
+      'Review ForenClue Ventures cancellation windows, eligibility terms, and refund timelines for courses, study materials, and paid services.',
     keywords: 'refund policy, cancellation policy, return policy, forenclue purchases',
     image: 'https://forenclue.in/og/refund.png',
     type: 'website',
-    badge: 'Fair Trade & Customer Protection',
-    tag: 'REFUND & RETURNS'
+    canonicalPath: '/refund-policy',
+    badge: 'Customer Protection',
+    tag: 'POLICIES',
+  },
+  '/refund': {
+    title: 'Refund & Cancellation Policy | ForenClue',
+    description:
+      'Review ForenClue Ventures cancellation windows, eligibility terms, and refund timelines for courses, study materials, and paid services.',
+    keywords: 'refund policy, cancellation policy, forenclue purchases',
+    image: 'https://forenclue.in/og/refund.png',
+    type: 'website',
+    canonicalPath: '/refund-policy',
+    badge: 'Customer Protection',
+    tag: 'POLICIES',
   },
   '/return-policy': {
-    title: 'Return & Exchange Policy | ForenClue',
-    description: 'Detailed conditions for 2-day returns and exchanges of forensic study material and products purchased from ForenClue.',
-    keywords: 'return policy, exchange policy, forensic books return',
-    image: 'https://forenclue.in/og/return.png',
+    title: 'Refund & Cancellation Policy | ForenClue',
+    description:
+      'Review ForenClue Ventures cancellation windows, return eligibility criteria, and refund timelines for study materials and services.',
+    keywords: 'return policy, refund policy, forenclue orders',
+    image: 'https://forenclue.in/og/refund.png',
     type: 'website',
-    badge: 'Returns & Exchanges',
-    tag: 'RETURN POLICY'
+    canonicalPath: '/refund-policy',
+    badge: 'Customer Protection',
+    tag: 'POLICIES',
+  },
+  '/cancellation-refund': {
+    title: 'Refund & Cancellation Policy | ForenClue',
+    description:
+      'Review ForenClue Ventures cancellation windows, return eligibility criteria, and refund timelines for study materials and services.',
+    keywords: 'cancellation policy, refund policy, forenclue orders',
+    image: 'https://forenclue.in/og/refund.png',
+    type: 'website',
+    canonicalPath: '/refund-policy',
+    badge: 'Customer Protection',
+    tag: 'POLICIES',
   },
   '/shipping-policy': {
     title: 'Shipping & Delivery Policy | ForenClue',
-    description: 'Read ForenClue Ventures shipping guidelines, dispatch schedules, delivery courier policies, and tracking information.',
-    keywords: 'shipping policy, delivery timeline, order dispatch, courier norms',
+    description:
+      'Read ForenClue Ventures shipping guidelines, dispatch timelines, courier delivery terms, and order tracking policies across India.',
+    keywords: 'shipping policy, delivery timeline, order dispatch, forenclue shipping',
     image: 'https://forenclue.in/og/shipping.png',
     type: 'website',
-    badge: 'Dispatch & Delivery Norms',
-    tag: 'SHIPPING POLICY'
+    canonicalPath: '/shipping-policy',
+    badge: 'Delivery Terms',
+    tag: 'POLICIES',
+  },
+  '/shipping': {
+    title: 'Shipping & Delivery Policy | ForenClue',
+    description:
+      'Read ForenClue Ventures shipping guidelines, dispatch timelines, courier delivery terms, and order tracking policies across India.',
+    keywords: 'shipping policy, delivery timeline, forenclue shipping',
+    image: 'https://forenclue.in/og/shipping.png',
+    type: 'website',
+    canonicalPath: '/shipping-policy',
+    badge: 'Delivery Terms',
+    tag: 'POLICIES',
   },
   '/login': {
-    title: 'Secure Student & Specialist Login | ForenClue',
-    description: 'Sign in to access your enrolled forensic courses, certificate dashboard, quiz rankings, and saved study materials.',
-    keywords: 'forenclue login, student portal login, specialist sign in',
+    title: 'Member Sign In | ForenClue',
+    description:
+      'Sign in to your ForenClue account to access enrolled courses, certificates, quiz scores, and saved study materials.',
+    keywords: 'forenclue login, student sign in, account access',
     image: 'https://forenclue.in/og/login.png',
     type: 'website',
-    badge: 'Secure Authentication Portal',
-    tag: 'MEMBER PORTAL'
+    canonicalPath: '/login',
+    noindex: true,
+    badge: 'Account Sign In',
+    tag: 'MEMBER PORTAL',
   },
   '/dashboard': {
-    title: 'Student & Researcher Dashboard | ForenClue',
-    description: 'Track your course progress, upcoming masterclasses, quiz leaderboard ranks, and downloaded forensic handbooks.',
-    keywords: 'student dashboard, learning progress, forenclue workspace',
+    title: 'Learning Dashboard | ForenClue',
+    description:
+      'Track your enrolled courses, completed lessons, earned certificates, and saved academic resources on ForenClue.',
+    keywords: 'student dashboard, learning progress, forenclue account',
     image: 'https://forenclue.in/og/dashboard.png',
     type: 'website',
-    badge: 'Personalized Learning Workspace',
-    tag: 'STUDENT DASHBOARD'
+    canonicalPath: '/dashboard',
+    noindex: true,
+    badge: 'Student Dashboard',
+    tag: 'ACCOUNT',
   },
   '/profile': {
-    title: 'Forensic Specialist Profile | ForenClue',
-    description: 'View earned forensic certifications, achievement badges, community contributions, and active enrollment records.',
-    keywords: 'specialist profile, forensic portfolio, earned certificates, achievement badges',
+    title: 'Member Profile | ForenClue',
+    description:
+      'Manage your ForenClue profile, earned certificates, course enrollments, and account settings.',
+    keywords: 'member profile, earned certificates, forenclue profile',
     image: 'https://forenclue.in/og/profile.png',
     type: 'website',
-    badge: 'Verified Credential Portfolio',
-    tag: 'SPECIALIST PROFILE'
+    canonicalPath: '/profile',
+    noindex: true,
+    badge: 'Member Profile',
+    tag: 'ACCOUNT',
   },
-  '/colleges': {
-    title: 'Forensic Science Colleges & Universities Directory | ForenClue',
-    description: 'Explore top accredited universities, National Forensic Sciences University (NFSU) campuses, government institutes, and private colleges offering B.Sc., M.Sc., PG Diploma, and Ph.D. programs in Forensic Science, Cyber Forensics, and Criminology.',
-    keywords: 'forensic science colleges in india, forensic universities directory, nfsu campuses, bsc forensic science colleges, msc forensic science universities, government forensic colleges, amity aifs, forenclue colleges',
-    image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigBhuL76TN0HRboJtSqMyjwBxyV_Z-HYJ4W8QpLPhYiJQDfbLfXbXBZAYb9GHXpqDuOekfsthvORaaitUq59u3Mjvlv0SurAKv6xTR3VyP9zj1nriYXLqhFGBXzjHmjjAXiqHAn9yWldwtwDS336Sh55PhcfIGgf1PrqAu9iPhVgL-XEpaht8ActVJv_g/s1600/image.png',
+  '/admin': {
+    title: 'Administration Panel | ForenClue',
+    description: 'ForenClue internal content and platform administration workspace.',
+    image: 'https://forenclue.in/og/dashboard.png',
     type: 'website',
-    badge: 'Verified Forensic Institutions',
-    tag: 'COLLEGES DIRECTORY'
-  }
+    canonicalPath: '/admin',
+    noindex: true,
+  },
+  '/player': {
+    title: 'Course Player | ForenClue',
+    description: 'Interactive course lesson player for enrolled ForenClue learners.',
+    image: 'https://forenclue.in/og/courses.png',
+    type: 'website',
+    noindex: true,
+  },
+  '/maintenance': {
+    title: 'Scheduled Maintenance | ForenClue',
+    description: 'ForenClue is undergoing scheduled maintenance and will be back shortly.',
+    image: 'https://forenclue.in/og/home.png',
+    type: 'website',
+    noindex: true,
+  },
 };
 
 /**
- * Helper function to retrieve SEO metadata for any route path with optional fallback
+ * Helper function to retrieve SEO metadata for any route path with optional fallback.
+ * Uses longest-prefix matching so nested routes (e.g., /simulations/microscope) never
+ * get shadowed by shorter parent routes (/simulations).
  */
 export function getSEOForRoute(pathname: string): RouteSEOConfig {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   if (ROUTE_SEO_CONFIG[normalizedPath]) {
     return ROUTE_SEO_CONFIG[normalizedPath];
   }
-  
-  // Prefix matching for nested routes
+
+  let bestMatch: RouteSEOConfig | null = null;
+  let bestLength = 0;
+
   for (const route of Object.keys(ROUTE_SEO_CONFIG)) {
-    if (route !== '/' && normalizedPath.startsWith(route)) {
-      return ROUTE_SEO_CONFIG[route];
+    if (
+      route !== '/' &&
+      (normalizedPath === route || normalizedPath.startsWith(`${route}/`)) &&
+      route.length > bestLength
+    ) {
+      bestMatch = ROUTE_SEO_CONFIG[route];
+      bestLength = route.length;
     }
   }
 
-  return DEFAULT_SEO;
+  return bestMatch || DEFAULT_SEO;
 }

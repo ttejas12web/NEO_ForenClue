@@ -265,11 +265,16 @@ export default function Volunteers() {
 
   return (
     <div className="min-h-screen bg-base relative overflow-hidden">
-      <SEO 
-        title="ForenClue Volunteer League | Precision Mentorship"
-        description="Join the ForenClue Global Volunteer Program. Work alongside expert forensic examiners, contribute to cases, and receive certified career mentorship."
-        keywords="forensic volunteer, forensic science internship, cyber forensics community, forensic education, ForenClue career"
-        image="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKXJQb5UkVJcbG4a0rTFiNdhEa1wfFDfbew92r5tR1XXbYUkW7AbdMR_MSFwgCJg1zsDwpJX3jVns0as8FzPWrcK_SqiR9c-ah5jHmHksFm2AmiHtC46umM02LTfmeBBoxOjTRJnAzl6gW1dLY0AmDpDdQw2tl1L2D0R_hFonlFjnoNf22TNpbh9Hz9Kw/s1884/Screenshot%202026-07-20%20at%2012.06.52%E2%80%AFAM.png"
+      <SEO
+        title="ForenClue Volunteer Program & Network"
+        description="Join the ForenClue Volunteer Network to contribute to forensic science education, campus outreach, and student mentorship across India."
+        keywords="forensic volunteer, forensic science internship, cyber forensics community, forensic education, ForenClue volunteers"
+        canonicalPath="/volunteers"
+        image="https://forenclue.in/og/volunteers.png"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Volunteers', path: '/volunteers' },
+        ]}
         customSchema={volunteerSchemas}
       />
 

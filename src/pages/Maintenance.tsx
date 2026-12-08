@@ -25,6 +25,7 @@ import {
   MaintenanceConfig 
 } from '@/services/maintenanceService';
 import { MaintenanceBackground } from '@/components/maintenance/MaintenanceBackground';
+import { SEO } from '@/components/layout/SEO';
 
 interface MaintenanceProps {
   onBypass?: () => void;
@@ -87,6 +88,12 @@ export function Maintenance({ onBypass }: MaintenanceProps) {
 
   return (
     <div className="min-h-screen w-full bg-[#ffffff] text-slate-800 flex flex-col justify-between items-center p-4 sm:p-6 md:p-8 font-sans selection:bg-cyan-100 selection:text-cyan-900 relative overflow-hidden">
+      <SEO
+        title="Scheduled Maintenance"
+        description="ForenClue is undergoing scheduled maintenance and will be back online shortly."
+        canonicalPath="/maintenance"
+        noindex={true}
+      />
       
       {/* Aesthetic Maintenance Background Animations */}
       <MaintenanceBackground />

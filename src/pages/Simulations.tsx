@@ -1,28 +1,33 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Microscope, Columns3, Beaker, ArrowRight, Eye, BookOpen, CheckCircle2 } from 'lucide-react';
+import { Microscope, Columns3, Beaker, ArrowRight, Eye, BookOpen, CheckCircle2, Building2, LayoutGrid } from 'lucide-react';
 import { SEO } from '@/components/layout/SEO';
+import { ForenClueOffice3D } from '@/components/laboratory/ForenClueOffice3D';
 
 const SIMULATIONS = [
   {
     id: 'stereo_microscope',
+    roomCode: 'LAB 101 • WEST WING',
     title: 'Forensic Stereo Zoom Microscope',
     description: 'Examine surface topology and forensic trace evidence under continuous 3D stereoscopic zoom magnification (0.7x to 4.5x) with dual incident and transmitted illumination.',
     icon: Eye,
-    color: 'text-amber-400',
-    bg: 'bg-amber-500/10',
+    color: 'text-emerald-400',
+    bg: 'bg-emerald-500/10',
     path: '/simulations/stereo-microscope'
   },
   {
     id: 'comparison_microscope',
+    roomCode: 'LAB 102 • WEST WING',
     title: 'Forensic Comparison Microscope',
     description: 'Perform split-screen side-by-side microscopic comparison of evidence vs control samples including fired bullet striations, cartridge breechface marks, and textile fibers.',
     icon: Columns3,
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-500/10',
+    color: 'text-amber-400',
+    bg: 'bg-amber-500/10',
     path: '/simulations/comparison-microscope'
   },
   {
     id: 'microscope',
+    roomCode: 'LAB 103 • EAST WING',
     title: 'Virtual Compound Microscope',
     description: 'Explore various microscopic samples using a compound optical system featuring dual-stage magnification (4x, 10x, 40x, 100x objective lenses) in interactive 3D with a complete trichology & diatom lab manual.',
     icon: Microscope,
@@ -32,6 +37,7 @@ const SIMULATIONS = [
   },
   {
     id: 'spectrophotometer',
+    roomCode: 'LAB 104 • EAST WING',
     title: 'UV-Vis Spectrophotometer',
     description: 'Perform hands-on virtual experiments to analyze absorbance and concentration of forensic samples using the Beer-Lambert Law, complete with a full analytical chemistry manual.',
     icon: Beaker,
@@ -42,33 +48,82 @@ const SIMULATIONS = [
 ];
 
 export default function Simulations() {
+  const [viewMode, setViewMode] = useState<'3d' | 'grid'>('3d');
+
   return (
-    <div className="container mx-auto px-4 py-12 max-w-6xl space-y-14">
+    <div className="container mx-auto px-4 py-12 max-w-7xl space-y-12">
       <SEO
-        title="Virtual Forensic Science Labs & 3D Instrument Simulators"
-        description="Experience interactive 3D forensic laboratory simulations and university lab manuals for Compound Microscopy, Stereo Zoom Microscopy, Ballistic Comparison Microscopy, and UV-Vis Spectrophotometry."
-        keywords="virtual forensic lab, 3d microscope simulator, spectrophotometer lab simulation, comparison microscope ballistics, stereo microscope forensics, forenclue simulations"
+        title="3D Virtual Forensic Science Labs & Simulators"
+        description="Explore the 3D ForenClue Headquarters and walk into dedicated virtual forensic laboratories including Stereo Microscope, Comparison Microscope, Compound Microscope, and UV-Vis Spectrophotometer rooms."
+        keywords="virtual forensic lab, 3d forenclue office, 3d microscope simulator, spectrophotometer lab simulation, comparison microscope ballistics, stereo microscope forensics, forenclue simulations"
         canonicalPath="/simulations"
+        type="collection"
+        pageType="CollectionPage"
+        image="https://forenclue.in/og/simulations.png"
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Virtual Laboratory', path: '/simulations' },
         ]}
+        customSchema={[
+          {
+            '@type': 'ItemList',
+            name: 'ForenClue 3D Virtual Forensic Laboratory Simulators',
+            itemListElement: SIMULATIONS.map((sim, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: sim.title,
+              url: `https://forenclue.in${sim.path}`,
+            })),
+          },
+        ]}
       />
 
-      <header className="text-center space-y-4">
-        <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-info font-bold">
-          <BookOpen size={15} />
-          <span>Interactive 3D Criminalistics &amp; Analytical Instrumentation</span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-black uppercase tracking-widest text-text-main">
-          Virtual <span className="text-info">Laboratory</span>
-        </h1>
-        <p className="text-text-muted text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-          Experience hands-on forensic instrumental analysis through our interactive 3D simulations and accompanying university-level Standard Operating Procedure (SOP) manuals. Select an instrument workstation below to begin your practical session.
-        </p>
-      </header>
+      {viewMode === '3d' ? (
+        <ForenClueOffice3D
+          fullViewport
+          onSwitchToDirectory={() => setViewMode('grid')}
+        />
+      ) : (
+        <>
+          <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-info font-bold">
+                <BookOpen size={15} />
+                <span>3D ForenClue Headquarters &amp; Analytical Instrumentation Wing</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black uppercase tracking-widest text-text-main">
+                3D Virtual <span className="text-info">Laboratory</span>
+              </h1>
+              <p className="text-text-muted text-sm sm:text-base leading-relaxed">
+                Walk through the full-screen 3D ForenClue Executive Office or directly launch any of the four laboratory rooms below—{' '}
+                <strong className="text-text-main">Stereo Microscope</strong>,{' '}
+                <strong className="text-text-main">Comparison Microscope</strong>,{' '}
+                <strong className="text-text-main">Compound Microscope</strong>, and{' '}
+                <strong className="text-text-main">UV-Vis Spectrophotometer</strong>.
+              </p>
+            </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="inline-flex items-center rounded-2xl border border-black/10 dark:border-white/10 bg-surface p-1.5 self-start lg:self-auto shadow-md">
+              <button
+                type="button"
+                onClick={() => setViewMode('3d')}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all bg-info text-slate-950 shadow hover:opacity-90 cursor-pointer"
+              >
+                <Building2 size={15} />
+                Enter Full-Screen 3D Office
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all text-text-main cursor-pointer"
+              >
+                <LayoutGrid size={15} />
+                Direct Room Directory
+              </button>
+            </div>
+          </header>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {SIMULATIONS.map((sim) => {
           const Icon = sim.icon;
           return (
@@ -77,8 +132,13 @@ export default function Simulations() {
               to={sim.path}
               className="bg-surface border border-black/10 dark:border-white/10 rounded-2xl p-8 hover:bg-surface-hover hover:border-warning/40 transition-all group flex flex-col items-start shadow-lg"
             >
-              <div className={`p-4 rounded-2xl ${sim.bg} ${sim.color} mb-6 group-hover:scale-110 transition-transform`}>
-                <Icon size={36} strokeWidth={1.75} />
+              <div className="flex items-center justify-between w-full mb-5">
+                <div className={`p-4 rounded-2xl ${sim.bg} ${sim.color} group-hover:scale-110 transition-transform`}>
+                  <Icon size={34} strokeWidth={1.75} />
+                </div>
+                <span className={`text-xs font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-lg ${sim.bg} ${sim.color}`}>
+                  {sim.roomCode}
+                </span>
               </div>
               <h2 className="text-xl md:text-2xl font-black tracking-wider text-text-main mb-3 uppercase">
                 {sim.title}
@@ -113,6 +173,8 @@ export default function Simulations() {
           </div>
         </div>
       </article>
+        </>
+      )}
     </div>
   );
 }

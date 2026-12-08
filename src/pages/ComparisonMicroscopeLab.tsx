@@ -153,10 +153,23 @@ export default function ComparisonMicroscopeLab() {
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] flex flex-col lg:flex-row bg-[#080d1a] text-white font-sans lg:overflow-hidden">
-      <SEO 
-        title="Scientific Comparison Microscope Lab" 
-        description="Interactive 3D Virtual Comparison Microscope. Analyze side-by-side forensic evidence including fired bullet striations, cartridge breechface marks, and textile fibers."
+      <SEO
+        title="3D Comparison Microscope Simulator & Ballistics Lab"
+        description="Compare fired bullet striations, cartridge breechface impressions, and forensic fibers side-by-side in our interactive 3D comparison microscope lab."
+        keywords="comparison microscope simulator, ballistics comparison lab, bullet striation alignment, forensic comparison microscope 3d, virtual ballistics lab"
         canonicalPath="/simulations/comparison-microscope"
+        type="software"
+        image="https://forenclue.in/og/comparison-microscope.png"
+        softwareDetails={{
+          name: 'ForenClue 3D Comparison Microscope Simulator',
+          applicationCategory: 'EducationalApplication',
+          operatingSystem: 'Web Browser',
+        }}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Virtual Labs', path: '/simulations' },
+          { name: 'Comparison Microscope Lab', path: '/simulations/comparison-microscope' },
+        ]}
       />
 
       {/* 3D Viewport - Left Side */}

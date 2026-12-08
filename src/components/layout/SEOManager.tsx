@@ -25,9 +25,17 @@ export interface SEOManagerProps {
   fallbackImage?: string;
   keywords?: string;
   canonicalPath?: string;
-  type?: 'website' | 'article' | 'book' | 'course' | 'service';
+  type?: 'website' | 'article' | 'book' | 'course' | 'service' | 'software' | 'collection';
+  noindex?: boolean;
   authorName?: string;
   publishDate?: string;
+  modifiedDate?: string;
+  courseDetails?: {
+    name: string;
+    description?: string;
+    provider?: string;
+    category?: string;
+  };
   breadcrumbs?: Array<{ name: string; path: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   customSchema?: any[];
@@ -38,14 +46,17 @@ export function SEOManager({
   docId,
   slug,
   initialData,
-  fallbackTitle = 'ForenClue | Your Partner In Forensic Precision',
-  fallbackDescription = 'Master Forensic Science with interactive crime scene simulations, quizzes, case studies, and e-books.',
-  fallbackImage = 'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0',
+  fallbackTitle = 'ForenClue – Forensic Science Courses, Cases & Colleges',
+  fallbackDescription = 'Master forensic science on ForenClue with structured courses, real case studies, 3D virtual labs, e-books, quizzes, and 120+ verified Indian colleges.',
+  fallbackImage = 'https://forenclue.in/og/home.png',
   keywords,
   canonicalPath = '',
   type = 'website',
+  noindex = false,
   authorName,
   publishDate,
+  modifiedDate,
+  courseDetails,
   breadcrumbs,
   faqs,
   customSchema
@@ -147,7 +158,7 @@ export function SEOManager({
   // Force DOM updates on route load / data change
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      const fullTitle = resolvedTitle.includes('ForenClue') ? resolvedTitle : `${resolvedTitle} | ForenClue`;
+      const fullTitle = /forenclue/i.test(resolvedTitle) ? resolvedTitle : `${resolvedTitle} | ForenClue`;
       document.title = fullTitle;
 
       // Ensure open-graph and twitter meta tags update immediately on route load
@@ -171,6 +182,8 @@ export function SEOManager({
       updateMeta('twitter:description', resolvedDescription);
       updateMeta('og:image', resolvedImage);
       updateMeta('twitter:image', resolvedImage);
+      updateMeta('og:image:alt', fullTitle);
+      updateMeta('twitter:image:alt', fullTitle);
     }
   }, [resolvedTitle, resolvedDescription, resolvedImage]);
 
@@ -182,8 +195,11 @@ export function SEOManager({
       canonicalPath={canonicalPath || (slug ? `/${collectionName}/${slug}` : docId ? `/${collectionName}/${docId}` : '')}
       image={resolvedImage}
       type={type}
+      noindex={noindex}
       authorName={resolvedAuthor}
       publishDate={publishDate}
+      modifiedDate={modifiedDate}
+      courseDetails={courseDetails}
       breadcrumbs={breadcrumbs}
       faqs={faqs}
       customSchema={customSchema}

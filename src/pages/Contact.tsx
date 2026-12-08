@@ -48,11 +48,13 @@ export default function Contact() {
 
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto">
-      <SEO 
-        title="Contact ForenClue – Forensic Education Support, Editorial Desk & Pune Office"
-        description="Contact ForenClue Ventures in Pune, Maharashtra, India. Reach our editorial board, student support desk (forenclue@gmail.com), or institutional partnership team."
+      <SEO
+        title="Contact ForenClue – Support & Official Inquiries"
+        description="Contact ForenClue Ventures in Pune, India at forenclue@gmail.com for student support, editorial queries, workshops, and university partnerships."
         keywords="contact forenclue, forenclue email, forenclue@gmail.com, forenclue pune office, forensic science support india, forensic editorial contact"
         canonicalPath="/contact"
+        pageType="ContactPage"
+        image="https://forenclue.in/og/contact.png"
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Contact', path: '/contact' }

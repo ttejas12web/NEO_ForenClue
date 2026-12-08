@@ -1467,7 +1467,7 @@ ${JSON.stringify(collegesContext || [], null, 2)}
 ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\n` : ""}Student Question: ${prompt}`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
+        model: "gemini-4-hydrogen",
         contents: userContents,
         config: {
           systemInstruction,
@@ -1509,6 +1509,110 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     } catch (_err: any) {
       // Gracefully return directory-grounded counselor answer when Gemini API key has depleted prepayment credits (402) or rate limits (429)
       return res.json(buildFallbackPayload());
+    }
+  });
+
+  // Shared v1beta TTS Gemini Client & In-Memory Indian English Voice Cache
+  const ttsAi = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY || "",
+    apiVersion: "v1beta",
+    httpOptions: {
+      headers: {
+        "User-Agent": "aistudio-build",
+      },
+    },
+  });
+  const ttsAudioCache = new Map<string, string>();
+
+  app.post("/api/tts/indian-english", async (req, res) => {
+    try {
+      const rawText = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+      if (!rawText) {
+        return res.status(400).json({ error: "Text is required for speech generation." });
+      }
+      if (!process.env.GEMINI_API_KEY) {
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured." });
+      }
+
+      const cacheKey = `fenrir_v2:${rawText.slice(0, 650)}`;
+      const cachedWavBase64 = ttsAudioCache.get(cacheKey);
+      if (cachedWavBase64) {
+        return res.json({ audioBase64: cachedWavBase64, mimeType: "audio/wav", cached: true });
+      }
+
+      const narratorStyle =
+        "Deep, resonant, cinematic Indian male forensic science narrator speaking engaging conversational Hinglish (Hindi mixed with English forensic terminology). Warm, authoritative baritone voice with curiosity-driven storytelling cadence, crisp Indian pronunciation of English scientific terms, and natural dramatic pauses like an Indian forensic documentary host.";
+
+      let response;
+      try {
+        response = await ttsAi.models.generateContent({
+          model: "gemini-3.8-flash-tts",
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: rawText,
+                  speechMetadata: {
+                    style: narratorStyle,
+                  },
+                },
+              ],
+            },
+          ],
+          config: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Fenrir" },
+              },
+            },
+          },
+        });
+      } catch {
+        response = await ttsAi.models.generateContent({
+          model: "gemini-3.8-flash-lite-tts",
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: rawText,
+                  speechMetadata: {
+                    style: narratorStyle,
+                  },
+                },
+              ],
+            },
+          ],
+          config: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Fenrir" },
+              },
+            },
+          },
+        });
+      }
+
+      const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+      if (!base64Audio) {
+        return res.status(502).json({ error: "No audio returned from TTS model." });
+      }
+
+      if (ttsAudioCache.size > 60) {
+        const firstKey = ttsAudioCache.keys().next().value;
+        if (firstKey) ttsAudioCache.delete(firstKey);
+      }
+      ttsAudioCache.set(cacheKey, base64Audio);
+
+      return res.json({ audioBase64: base64Audio, mimeType: "audio/wav" });
+    } catch (err: any) {
+      console.warn("[Indian English TTS Error]:", err?.message || err);
+      return res.status(500).json({
+        error: err?.message || "Failed to synthesize Indian forensic narrator speech.",
+      });
     }
   });
 
@@ -1781,18 +1885,28 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           }
         }
         else if (cleanPath === '/simulations') {
-          title = 'Virtual Forensic Laboratory Simulations – 3D Microscope & UV-Vis Spectrophotometer | ForenClue';
-          summary = 'Practice forensic laboratory instrumentation and standard operating procedures through interactive 3D virtual simulations and comprehensive lab manuals.';
+          title = '3D Virtual Forensic Science Labs & Simulators | ForenClue';
+          summary = 'Practice forensic instrumentation online with 3D Compound, Stereo, and Comparison Microscopes plus a UV-Vis Spectrophotometer and university lab manuals.';
           image = '/images/og/simulation.png';
         }
         else if (cleanPath === '/simulations/microscope') {
-          title = 'Virtual Compound Light Microscope Simulator & Forensic Trace Evidence Manual | ForenClue';
-          summary = 'Interactive 3D compound light microscope simulator with a comprehensive educational manual on Köhler illumination, Numerical Aperture, hair medullary index, and diatom analysis.';
+          title = '3D Compound Microscope Simulator & Forensic Lab Manual | ForenClue';
+          summary = 'Interactive 3D compound brightfield microscope virtual lab and forensic guide covering Numerical Aperture, Abbe resolution, hair medullary index, and diatoms.';
           image = '/images/og/microscope.png';
         }
+        else if (cleanPath === '/simulations/stereo-microscope') {
+          title = '3D Stereo Zoom Microscope Simulator | ForenClue';
+          summary = 'Examine hair morphology, diatoms, fibers, pollen, and botanical specimens using ForenClue’s interactive 3D forensic stereo zoom microscope simulator.';
+          image = '/images/og/stereo-microscope.png';
+        }
+        else if (cleanPath === '/simulations/comparison-microscope') {
+          title = '3D Comparison Microscope Simulator & Ballistics Lab | ForenClue';
+          summary = 'Compare fired bullet striations, cartridge breechface impressions, and forensic fibers side-by-side in our interactive 3D comparison microscope lab.';
+          image = '/images/og/comparison-microscope.png';
+        }
         else if (cleanPath === '/simulations/spectrophotometer') {
-          title = 'UV-Vis Spectrophotometer Simulator & Beer-Lambert Law Forensic Chemistry Guide | ForenClue';
-          summary = 'Interactive 3D UV-Vis spectrophotometer simulator with an educational manual on Beer-Lambert Law (A = εbc), CO-oximetry, questioned document ink analysis, and drug quantification.';
+          title = 'UV-Vis Spectrophotometer Virtual Lab & Chemistry Guide | ForenClue';
+          summary = 'Interactive 3D UV-Visible Spectrophotometer virtual lab and forensic chemistry manual covering Beer-Lambert Law, wavelength calibration, CO-oximetry, and ink analysis.';
           image = '/images/og/spectrophotometer.png';
         }
         else if (cleanPath === '/certificate') {
@@ -1913,10 +2027,20 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           summary = 'Read the ForenClue Privacy Policy, including DPDP Act compliance, Google AdSense & DoubleClick DART cookie disclosures, and user opt-out choices.';
           image = '/images/og/privacy.png';
         }
-        else if (cleanPath === '/terms') {
+        else if (cleanPath === '/terms' || cleanPath === '/terms-and-conditions') {
           title = 'Terms and Conditions | ForenClue';
-          summary = 'Official terms, academic code of conduct & enrollment conditions.';
+          summary = 'Review the official Terms and Conditions governing user accounts, courses, educational content, and platform services on ForenClue.';
           image = '/images/og/terms.png';
+        }
+        else if (cleanPath === '/refund-policy' || cleanPath === '/refund' || cleanPath === '/return-policy' || cleanPath === '/cancellation-refund') {
+          title = 'Refund & Cancellation Policy | ForenClue';
+          summary = 'Review ForenClue Ventures cancellation windows, return eligibility criteria, and refund timelines for courses, study materials, and services.';
+          image = '/images/og/refund.png';
+        }
+        else if (cleanPath === '/shipping-policy' || cleanPath === '/shipping') {
+          title = 'Shipping & Delivery Policy | ForenClue';
+          summary = 'Read ForenClue Ventures shipping guidelines, dispatch timelines, courier delivery terms, and order tracking policies across India.';
+          image = '/images/og/shipping.png';
         }
         else if (cleanPath === '/login') {
           title = 'Student & Specialist Sign In | ForenClue';
@@ -2018,11 +2142,20 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       if (Array.isArray(host)) host = host[0];
       const canonicalOrigin = 'https://forenclue.in';
       
-      // Enforce clean canonical URLs:
-      // - /colleges and /college ALWAYS canonicalize to https://forenclue.in/colleges (stripping ?q=, ?country=, ?degree=, ?fee=, etc.)
+      // Enforce clean canonical URLs across all aliases and query parameters
       let canonicalPath = cleanPath;
       if (cleanPath === '/college' || cleanPath === '/colleges') {
         canonicalPath = '/colleges';
+      } else if (cleanPath.startsWith('/college/')) {
+        canonicalPath = cleanPath.replace(/^\/college\//, '/colleges/');
+      } else if (cleanPath === '/terms-and-conditions') {
+        canonicalPath = '/terms';
+      } else if (cleanPath === '/refund' || cleanPath === '/return-policy' || cleanPath === '/cancellation-refund') {
+        canonicalPath = '/refund-policy';
+      } else if (cleanPath === '/shipping') {
+        canonicalPath = '/shipping-policy';
+      } else if (cleanPath === '/files') {
+        canonicalPath = '/ebooks';
       } else if (cleanPath === '/cases' && req.query.case) {
         canonicalPath = `/cases?case=${encodeURIComponent(String(req.query.case))}`;
       } else if (cleanPath === '/ebooks' && req.query.id) {
@@ -2030,7 +2163,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       } else if (cleanPath === '/courses' && req.query.id) {
         canonicalPath = `/courses?id=${encodeURIComponent(String(req.query.id))}`;
       }
-      const absoluteUrl = `${canonicalOrigin}${canonicalPath === '/' ? '' : canonicalPath}` || `${canonicalOrigin}/`;
+      const absoluteUrl = canonicalPath === '/' ? `${canonicalOrigin}/` : `${canonicalOrigin}${canonicalPath}`;
 
       // Convert any firestore-blob://<id> URI to https://forenclue.in/api/social-image/<id>
       let ogImageUrl = image;
@@ -2087,10 +2220,16 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           '@type': 'EducationalOrganization',
           '@id': `${canonicalOrigin}/#organization`,
           'name': 'ForenClue',
+          'alternateName': 'ForenClue Ventures',
           'url': canonicalOrigin,
+          'foundingDate': '2025',
+          'email': 'forenclue@gmail.com',
           'logo': {
             '@type': 'ImageObject',
-            'url': `${canonicalOrigin}/images/og/home.png`
+            '@id': `${canonicalOrigin}/#logo`,
+            'url': `${canonicalOrigin}/icon-512x512.png`,
+            'width': 512,
+            'height': 512
           },
           'address': {
             '@type': 'PostalAddress',
@@ -2099,17 +2238,35 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
             'addressCountry': 'IN'
           },
           'sameAs': [
+            'https://www.linkedin.com/company/foren-clue',
             'https://www.youtube.com/@ForenClue',
             'https://www.instagram.com/forenclue',
             'https://t.me/forenclue'
           ]
         },
         {
-          '@type': cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'Article' : 'WebPage',
+          '@type': 'WebSite',
+          '@id': `${canonicalOrigin}/#website`,
+          'url': canonicalOrigin,
+          'name': 'ForenClue',
+          'inLanguage': 'en-IN',
+          'publisher': { '@id': `${canonicalOrigin}/#organization` },
+          'potentialAction': {
+            '@type': 'SearchAction',
+            'target': {
+              '@type': 'EntryPoint',
+              'urlTemplate': `${canonicalOrigin}/colleges?q={search_term_string}`
+            },
+            'query-input': 'required name=search_term_string'
+          }
+        },
+        {
+          '@type': cleanPath === '/about' ? 'AboutPage' : cleanPath === '/contact' ? 'ContactPage' : 'WebPage',
           '@id': `${absoluteUrl}#webpage`,
           'url': absoluteUrl,
           'name': title,
           'description': summary,
+          'inLanguage': 'en-IN',
           'isPartOf': { '@id': `${canonicalOrigin}/#website` },
           'publisher': { '@id': `${canonicalOrigin}/#organization` },
           'image': ogImageUrl,
@@ -2159,8 +2316,8 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
         '@graph': jsonLdGraph
       };
 
-      const isDisallowRoute = ['/dashboard', '/admin', '/profile', '/login'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'));
-      const robotsDirective = isDisallowRoute ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+      const isDisallowRoute = ['/dashboard', '/admin', '/profile', '/login', '/player', '/maintenance', '/my-doubts'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'));
+      const robotsDirective = isDisallowRoute ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
       // Dynamic meta tags injection
       const metaTags = `
@@ -2171,6 +2328,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     <link rel="canonical" href="${absoluteUrl}" />
     <link rel="image_src" href="${ogImageUrl}" />
     <meta property="og:site_name" content="ForenClue" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="${escapeHTML(title)}" />
     <meta property="og:description" content="${escapeHTML(summary)}" />
     <meta property="og:image" content="${ogImageUrl}" />
@@ -2178,14 +2336,16 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     <meta property="og:image:type" content="${ogImageType}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHTML(title)}" />
     <meta property="og:url" content="${absoluteUrl}" />
-    <meta property="og:type" content="${cleanPath.startsWith('/cases') || cleanPath === '/courses' || cleanPath === '/ebooks' ? 'article' : 'website'}" />
+    <meta property="og:type" content="${cleanPath.startsWith('/cases') && req.query.case ? 'article' : 'website'}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ForenClue" />
     <meta name="twitter:creator" content="@ForenClue" />
     <meta name="twitter:title" content="${escapeHTML(title)}" />
     <meta name="twitter:description" content="${escapeHTML(summary)}" />
     <meta name="twitter:image" content="${ogImageUrl}" />
+    <meta name="twitter:image:alt" content="${escapeHTML(title)}" />
     <script type="application/ld+json">${JSON.stringify(jsonLdData)}</script>
     `;
 
@@ -2200,7 +2360,8 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       html = html.replace(/<link rel="image_src".*?>/gi, '');
       html = html.replace(/<link rel="canonical".*?>/gi, '');
       html = html.replace(/<meta name="robots".*?>/gi, '');
-      
+      html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
+
       html = html.replace('<head>', `<head>\n${metaTags}`);
 
       // Inject semantic HTML fallback inside #root so Googlebot and AdSense crawlers always see full semantic <article>, <h1>, <p>, and navigation links on initial HTML response

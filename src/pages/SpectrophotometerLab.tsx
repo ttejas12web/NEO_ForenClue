@@ -6,7 +6,6 @@ import { Beaker, Activity, Power, MoveHorizontal, Droplets, BookOpen, CheckCircl
 import { Spectrophotometer3D } from '../components/laboratory/Spectrophotometer3D';
 import { cn } from '../lib/utils';
 import { SEO } from '@/components/layout/SEO';
-import { EditorialAuthorCard } from '@/components/editorial/EditorialAuthorCard';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const SAMPLES = [
@@ -59,10 +58,17 @@ export default function SpectrophotometerLab() {
   return (
     <div className="w-full bg-base text-text-main font-sans">
       <SEO
-        title="UV-Vis Spectrophotometer Simulator & Beer-Lambert Law Forensic Lab Guide"
-        description="Interactive 3D UV-Visible Spectrophotometer virtual lab and 1,000-word forensic chemistry manual covering the Beer-Lambert Law, wavelength calibration, CO-oximetry, and ink dye profiling."
+        title="UV-Vis Spectrophotometer Virtual Lab & Chemistry Guide"
+        description="Interactive 3D UV-Visible Spectrophotometer virtual lab and forensic chemistry manual covering Beer-Lambert Law, wavelength calibration, CO-oximetry, and ink analysis."
         keywords="spectrophotometer simulator, uv vis spectrophotometry forensic chemistry, beer lambert law formula, absorbance transmittance calculator, questioned document ink analysis, carboxyhemoglobin spectrophotometry"
         canonicalPath="/simulations/spectrophotometer"
+        type="software"
+        image="https://forenclue.in/og/spectrophotometer.png"
+        softwareDetails={{
+          name: 'ForenClue 3D UV-Vis Spectrophotometer Simulator',
+          applicationCategory: 'EducationalApplication',
+          operatingSystem: 'Web Browser',
+        }}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Virtual Labs', path: '/simulations' },
@@ -386,12 +392,6 @@ export default function SpectrophotometerLab() {
             </Link>
           </div>
         </section>
-
-        <EditorialAuthorCard
-          contextLabel="ForenClue Virtual Laboratory Curriculum & Protocol Review"
-          publishedDate="January 2026"
-          updatedDate="March 2026"
-        />
       </article>
     </div>
   );

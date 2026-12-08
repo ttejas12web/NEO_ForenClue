@@ -1,5 +1,5 @@
 # ForenClue Robots.txt
-# Optimized for Google Search Console, Google AdSense (Mediapartners-Google), and AI Crawlers
+# Optimized for Google Search Console, Google AdSense (Mediapartners-Google), and Search Crawlers
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -14,24 +14,30 @@ Allow: /ebooks
 Allow: /simulations
 Allow: /quizzes
 Allow: /colleges
-Allow: /college
 Allow: /podcast
 Allow: /webinar
 Allow: /careers
 Allow: /services
 Allow: /contact
-Allow: /privacy
-Allow: /terms
 Allow: /certificate
+Allow: /employees
 Allow: /volunteers
 Allow: /ambassadors
+Allow: /community
+Allow: /privacy
+Allow: /terms
+Allow: /refund-policy
+Allow: /shipping-policy
 
-# Private / Authenticated Routes
+# Private, Authenticated & Utility Routes
+Disallow: /api/
 Disallow: /dashboard
 Disallow: /admin
-Disallow: /profile/
+Disallow: /profile
 Disallow: /player/
 Disallow: /login
+Disallow: /my-doubts
+Disallow: /maintenance
 
-# Sitemaps & Feeds
+# Sitemaps
 Sitemap: https://forenclue.in/sitemap.xml

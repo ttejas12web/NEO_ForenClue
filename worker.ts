@@ -77,92 +77,194 @@ declare const HTMLRewriter: {
 
 const SITE_ORIGIN = 'https://forenclue.in';
 const MAX_SOCIAL_IMAGE_BYTES = 5 * 1024 * 1024;
-const DEFAULT_IMAGE =
-  'https://blogger.googleusercontent.com/img/a/AVvXsEg_OeYXV0qnZe42fjD2ty2vBNDGqhWPnOjQBOiWFbkDcCaUa0Pl5sJyixMvmxEhAKoLMU9A4A2bjvxrpEuGG_jKX7q2su81OGr9eSt3DUWNwQVufTdGQI_NSKBcZduRx-7jyn3dMmQVb4o6Qom_9Ul2qen9YS8c-h2W5PTda-U8x6JsAasJG_3lHFitvX0';
-const COLLEGES_OG_IMAGE =
-  'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigBhuL76TN0HRboJtSqMyjwBxyV_Z-HYJ4W8QpLPhYiJQDfbLfXbXBZAYb9GHXpqDuOekfsthvORaaitUq59u3Mjvlv0SurAKv6xTR3VyP9zj1nriYXLqhFGBXzjHmjjAXiqHAn9yWldwtwDS336Sh55PhcfIGgf1PrqAu9iPhVgL-XEpaht8ActVJv_g/s1600/image.png';
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/og/home.png`;
+const COLLEGES_OG_IMAGE = `${SITE_ORIGIN}/og/colleges.png`;
 
 const ROUTE_DEFAULTS: Record<string, Omit<SocialMetadata, 'canonicalUrl' | 'dynamic'>> = {
   '/': {
-    title: 'ForenClue | Forensic Science & Cybersecurity Learning Platform & Virtual Lab',
+    title: 'ForenClue – Forensic Science Courses, Cases & Colleges',
     description:
-      "India's dedicated forensic science and cybersecurity learning platform. Explore documented case studies, 3D laboratory simulations, e-books, and verified university directories.",
+      'Master forensic science on ForenClue with structured courses, real case studies, 3D virtual labs, e-books, quizzes, and 120+ verified Indian colleges.',
     image: DEFAULT_IMAGE,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/about': {
-    title: 'About ForenClue – Mission, Editorial Standards, Leadership & Academic Mentors | ForenClue',
+    title: 'About ForenClue – Mission, Team & Academic Mentors',
     description:
-      "Discover ForenClue, India's MSME Udyam registered Forensic Science & Cybersecurity EdTech platform headquartered in Pune, Maharashtra. Meet our leadership team and academic review board.",
-    image: DEFAULT_IMAGE,
+      'Learn about ForenClue, an MSME Udyam registered forensic science education platform in Pune, India. Review our editorial standards, leadership team, and mentor.',
+    image: `${SITE_ORIGIN}/og/about.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/contact': {
-    title: 'Contact ForenClue – Forensic Education Support, Editorial Desk & Pune Office | ForenClue',
+    title: 'Contact ForenClue – Support & Official Inquiries',
     description:
-      'Contact ForenClue Ventures in Pune, Maharashtra, India (forenclue@gmail.com). Reach our editorial board, student support desk, or institutional partnership team.',
-    image: DEFAULT_IMAGE,
+      'Contact ForenClue Ventures in Pune, India at forenclue@gmail.com for student support, editorial queries, workshops, and university partnerships.',
+    image: `${SITE_ORIGIN}/og/contact.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/privacy': {
-    title: 'Privacy Policy & Cookie Disclosures | ForenClue',
+    title: 'Privacy Policy | ForenClue',
     description:
-      'Read the ForenClue Privacy Policy, including DPDP Act compliance, Google AdSense & DoubleClick DART cookie disclosures, and user opt-out choices.',
-    image: DEFAULT_IMAGE,
+      'Read how ForenClue Ventures collects, uses, protects, and manages personal information, cookies, and data privacy rights on forenclue.in.',
+    image: `${SITE_ORIGIN}/og/privacy.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/terms': {
     title: 'Terms and Conditions | ForenClue',
     description:
-      'Review the official Terms and Conditions governing educational content, virtual labs, courses, and user accounts on ForenClue.',
-    image: DEFAULT_IMAGE,
+      'Review the official Terms and Conditions governing user accounts, courses, educational content, and platform services on ForenClue.',
+    image: `${SITE_ORIGIN}/og/terms.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/refund-policy': {
+    title: 'Refund & Cancellation Policy | ForenClue',
+    description:
+      'Review ForenClue Ventures cancellation windows, return eligibility criteria, and refund timelines for courses, study materials, and paid services.',
+    image: `${SITE_ORIGIN}/og/refund.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/shipping-policy': {
+    title: 'Shipping & Delivery Policy | ForenClue',
+    description:
+      'Read ForenClue Ventures shipping guidelines, dispatch timelines, courier delivery terms, and order tracking policies across India.',
+    image: `${SITE_ORIGIN}/og/shipping.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/ebooks': {
-    title: 'Academic eLibrary - Forensic Reference Textbook Vault & Study Guides | ForenClue',
+    title: 'Forensic E-Books & Reference E-Library | ForenClue',
     description:
-      'Browse forensic science reference books, academic notes, research papers, and learning objectives in the ForenClue eLibrary.',
-    image: `${SITE_ORIGIN}/images/og/library.png`,
+      'Access forensic science reference textbooks, laboratory manuals, study notes, and research handbooks in the ForenClue academic E-Library.',
+    image: `${SITE_ORIGIN}/og/ebooks.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/cases': {
-    title: 'Academic Forensic Case Studies & Evidentiary Analysis Archive | ForenClue',
+    title: 'Forensic Case Studies & Analysis Archive | ForenClue',
     description:
-      'Explore peer-reviewed forensic case studies examining crime-scene reconstruction, DNA profiling, toxicology, ballistics, and judicial admissibility.',
-    image: DEFAULT_IMAGE,
+      'Review documented forensic case studies covering evidence analysis, toxicology, pathology, ballistics, and digital forensics with verified academic references.',
+    image: `${SITE_ORIGIN}/og/cases.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/courses': {
-    title: 'Forensic Science Courses & Structured Curriculum | ForenClue',
+    title: 'Forensic Science Courses & Certification | ForenClue',
     description:
-      'Explore practical forensic science courses, structured learning paths, and professional training from ForenClue.',
-    image: DEFAULT_IMAGE,
+      'Enroll in structured forensic science courses covering toxicology, digital forensics, DNA analysis, and crime scene documentation with official certificates.',
+    image: `${SITE_ORIGIN}/og/courses.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/quizzes': {
-    title: 'Forensic Science Diagnostic Quizzes & UGC-NET / NFAT Assessments | ForenClue',
+    title: 'Forensic Quizzes, UGC-NET & NFAT Practice | ForenClue',
     description:
-      'Test forensic science knowledge through UGC-NET (Code 82) and NFAT aligned practice quizzes, weekly challenges, and structured diagnostic assessments.',
-    image: DEFAULT_IMAGE,
+      'Practice forensic science MCQs, weekly challenges, and UGC-NET (Code 82) & NFAT diagnostic assessments with live rankings on ForenClue.',
+    image: `${SITE_ORIGIN}/og/quizzes.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/webinar': {
-    title: 'Forensic Webinars and Academic Events | ForenClue',
+    title: 'Forensic Science Webinars & Workshops | ForenClue',
     description:
-      'Watch forensic science webinars, expert faculty sessions, and professional events from the ForenClue community.',
-    image: `${SITE_ORIGIN}/images/og/webinars.png`,
+      'Register for live forensic science webinars and workshops led by academic faculty and industry practitioners, complete with participation certificates.',
+    image: `${SITE_ORIGIN}/og/webinar.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/services': {
+    title: 'Forensic Workshops & Academic Services | ForenClue',
+    description:
+      'Explore ForenClue institutional workshops, university collaborations, certification programs, and professional forensic education consultancy.',
+    image: `${SITE_ORIGIN}/og/services.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/careers': {
+    title: 'Forensic Science Careers & Internships | ForenClue',
+    description:
+      'Explore forensic science career roadmaps, salary insights in India, research internships, and academic opportunities with ForenClue.',
+    image: `${SITE_ORIGIN}/og/careers.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/certificate': {
+    title: 'Official Certificate Verification | ForenClue',
+    description:
+      'Verify official course completion, workshop, and academic credentials issued by ForenClue instantly using the unique certificate ID.',
+    image: `${SITE_ORIGIN}/og/certificate.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/employees': {
-    title: 'Verify ForenClue ID Card | ForenClue',
-    description: 'Verify an official ForenClue employee, volunteer, or contributor credential.',
-    image: DEFAULT_IMAGE,
+    title: 'Official Employee & Staff Verification | ForenClue',
+    description:
+      'Verify ForenClue staff, volunteer, and ambassador credentials through the official ForenClue employee verification directory.',
+    image: `${SITE_ORIGIN}/og/employees.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/volunteers': {
+    title: 'ForenClue Volunteer Program & Network',
+    description:
+      'Join the ForenClue Volunteer Network to contribute to forensic science education, campus outreach, and student mentorship across India.',
+    image: `${SITE_ORIGIN}/og/volunteers.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/ambassadors': {
+    title: 'Campus Ambassador Program | ForenClue',
+    description:
+      'Represent ForenClue at your university as a Campus Ambassador and organize forensic science seminars, workshops, and academic initiatives.',
+    image: `${SITE_ORIGIN}/og/ambassadors.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/colleges': {
-    title: 'Top Forensic Science Colleges in India (2026) – B.Sc & M.Sc Fees, Govt, Private & NFSU | ForenClue',
+    title: 'Top Forensic Science Colleges in India | ForenClue',
     description:
-      'Compare 120+ verified B.Sc. & M.Sc. Forensic Science colleges in India (Delhi NCR, Mumbai, Bangalore, NFSU, Govt & Private). Check M.Sc. Forensic Science colleges under ₹50,000 fees, CUET-PG/NFAT eligibility & placements.',
+      'Compare 120+ B.Sc. and M.Sc. Forensic Science colleges in India across NFSU, government, and private universities with fees, NAAC grades, and exams.',
     image: COLLEGES_OG_IMAGE,
     imageType: 'image/png',
     imageWidth: 1200,
@@ -170,9 +272,9 @@ const ROUTE_DEFAULTS: Record<string, Omit<SocialMetadata, 'canonicalUrl' | 'dyna
     type: 'website',
   },
   '/college': {
-    title: 'Top Forensic Science Colleges in India (2026) – B.Sc & M.Sc Fees, Govt, Private & NFSU | ForenClue',
+    title: 'Top Forensic Science Colleges in India | ForenClue',
     description:
-      'Compare 120+ verified B.Sc. & M.Sc. Forensic Science colleges in India (Delhi NCR, Mumbai, Bangalore, NFSU, Govt & Private). Check M.Sc. Forensic Science colleges under ₹50,000 fees, CUET-PG/NFAT eligibility & placements.',
+      'Compare 120+ B.Sc. and M.Sc. Forensic Science colleges in India across NFSU, government, and private universities with fees, NAAC grades, and exams.',
     image: COLLEGES_OG_IMAGE,
     imageType: 'image/png',
     imageWidth: 1200,
@@ -180,33 +282,73 @@ const ROUTE_DEFAULTS: Record<string, Omit<SocialMetadata, 'canonicalUrl' | 'dyna
     type: 'website',
   },
   '/podcast': {
-    title: 'Forensic Podcast | ForenClue',
-    description: 'Listen to forensic science discussions, expert interviews, and investigative insights.',
-    image: DEFAULT_IMAGE,
+    title: 'Forensic Science Podcast & Expert Talks | ForenClue',
+    description:
+      'Listen to conversations with forensic scientists, educators, legal experts, and cybersecurity professionals on real-world methods and career guidance.',
+    image: `${SITE_ORIGIN}/og/podcast.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/simulations': {
-    title: 'Virtual Forensic Laboratory Simulations – 3D Microscope & UV-Vis Spectrophotometer | ForenClue',
-    description: 'Practice forensic laboratory instrumentation and standard operating procedures through interactive 3D virtual simulations and comprehensive lab manuals.',
-    image: DEFAULT_IMAGE,
+    title: '3D Virtual Forensic Science Labs | ForenClue',
+    description:
+      'Practice forensic instrumentation online with 3D Compound, Stereo, and Comparison Microscopes plus a UV-Vis Spectrophotometer and lab manuals.',
+    image: `${SITE_ORIGIN}/og/simulations.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
   '/simulations/microscope': {
-    title: 'Virtual Compound Light Microscope Simulator & Forensic Trace Evidence Manual | ForenClue',
-    description: 'Interactive 3D compound light microscope simulator with a comprehensive educational manual on Köhler illumination, Numerical Aperture, hair medullary index, and diatom analysis.',
-    image: DEFAULT_IMAGE,
-    type: 'article',
+    title: '3D Compound Microscope Virtual Lab | ForenClue',
+    description:
+      'Operate a 3D compound light microscope online with magnification controls, focus tuning, hair medullary index slides, and a forensic laboratory guide.',
+    image: `${SITE_ORIGIN}/og/microscope.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/simulations/stereo-microscope': {
+    title: '3D Stereo Zoom Microscope Simulator | ForenClue',
+    description:
+      'Examine hair morphology, diatoms, fibers, pollen, and botanical specimens using ForenClue’s interactive 3D forensic stereo zoom microscope simulator.',
+    image: `${SITE_ORIGIN}/og/stereo-microscope.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
+  },
+  '/simulations/comparison-microscope': {
+    title: '3D Comparison Microscope Simulator | ForenClue',
+    description:
+      'Compare fired bullet striations, cartridge breechface marks, and forensic fibers side-by-side in our interactive 3D comparison microscope lab.',
+    image: `${SITE_ORIGIN}/og/comparison-microscope.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
   },
   '/simulations/spectrophotometer': {
-    title: 'UV-Vis Spectrophotometer Simulator & Beer-Lambert Law Forensic Chemistry Guide | ForenClue',
-    description: 'Interactive 3D UV-Vis spectrophotometer simulator with an educational manual on Beer-Lambert Law (A = εbc), CO-oximetry, questioned document ink analysis, and drug quantification.',
-    image: DEFAULT_IMAGE,
-    type: 'article',
+    title: 'UV-Vis Spectrophotometer Virtual Lab | ForenClue',
+    description:
+      'Run interactive UV-Vis spectrophotometry experiments covering Beer-Lambert Law calculations, wavelength calibration, CO-oximetry, and ink analysis.',
+    image: `${SITE_ORIGIN}/og/spectrophotometer.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: 'website',
   },
   '/files': {
-    title: 'Forensic Academic Reference Resources | ForenClue',
-    description: 'Explore forensic science study guides, entrance examination syllabi, and academic reference materials.',
-    image: DEFAULT_IMAGE,
+    title: 'Forensic E-Books & Reference E-Library | ForenClue',
+    description:
+      'Access forensic science reference textbooks, laboratory manuals, study notes, and research handbooks in the ForenClue academic E-Library.',
+    image: `${SITE_ORIGIN}/og/ebooks.png`,
+    imageType: 'image/png',
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'website',
   },
 };
@@ -590,13 +732,21 @@ function canonicalRedirect(url: URL): Response | undefined {
 }
 
 function canonicalFor(url: URL, target?: DynamicTarget): string {
-  const canonical = new URL(url.pathname, SITE_ORIGIN);
+  let pathname = url.pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/college') pathname = '/colleges';
+  else if (pathname.startsWith('/college/')) pathname = pathname.replace(/^\/college\//, '/colleges/');
+  else if (pathname === '/terms-and-conditions') pathname = '/terms';
+  else if (pathname === '/refund' || pathname === '/return-policy' || pathname === '/cancellation-refund') pathname = '/refund-policy';
+  else if (pathname === '/shipping') pathname = '/shipping-policy';
+  else if (pathname === '/files') pathname = '/ebooks';
+
+  const canonical = new URL(pathname, SITE_ORIGIN);
   if (target) {
-    if (url.pathname === '/ebooks') canonical.searchParams.set('id', target.documentId);
-    if (url.pathname === '/cases') canonical.searchParams.set('case', target.documentId);
-    if (url.pathname === '/courses') canonical.searchParams.set('id', target.documentId);
-    if (url.pathname === '/employees') canonical.searchParams.set('id', target.documentId);
-  } else if (url.pathname === '/webinar') {
+    if (pathname === '/ebooks') canonical.searchParams.set('id', target.documentId);
+    if (pathname === '/cases') canonical.searchParams.set('case', target.documentId);
+    if (pathname === '/courses') canonical.searchParams.set('id', target.documentId);
+    if (pathname === '/employees') canonical.searchParams.set('id', target.documentId);
+  } else if (pathname === '/webinar') {
     const eventId = url.searchParams.get('id') || url.searchParams.get('event');
     if (eventId) canonical.searchParams.set('id', eventId);
   }
@@ -957,12 +1107,82 @@ function metadataMarkup(metadata: SocialMetadata): string {
   const imageType = metadata.imageType ? escapeHtml(metadata.imageType) : '';
   const imageWidth = metadata.imageWidth ? String(Math.round(metadata.imageWidth)) : '';
   const imageHeight = metadata.imageHeight ? String(Math.round(metadata.imageHeight)) : '';
+  const pathname = new URL(metadata.canonicalUrl).pathname.replace(/\/$/, '') || '/';
+  const isNoindex = ['/dashboard', '/admin', '/profile', '/login', '/player', '/maintenance', '/my-doubts'].some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+  const robotsContent = isNoindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'EducationalOrganization',
+        '@id': `${SITE_ORIGIN}/#organization`,
+        name: 'ForenClue',
+        alternateName: 'ForenClue Ventures',
+        url: SITE_ORIGIN,
+        foundingDate: '2025',
+        email: 'forenclue@gmail.com',
+        logo: {
+          '@type': 'ImageObject',
+          '@id': `${SITE_ORIGIN}/#logo`,
+          url: `${SITE_ORIGIN}/icon-512x512.png`,
+          width: 512,
+          height: 512,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Pune',
+          addressRegion: 'Maharashtra',
+          addressCountry: 'IN',
+        },
+        sameAs: [
+          'https://www.linkedin.com/company/foren-clue',
+          'https://www.youtube.com/@ForenClue',
+          'https://www.instagram.com/forenclue',
+          'https://t.me/forenclue',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        url: SITE_ORIGIN,
+        name: 'ForenClue',
+        inLanguage: 'en-IN',
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${SITE_ORIGIN}/colleges?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': pathname === '/about' ? 'AboutPage' : pathname === '/contact' ? 'ContactPage' : 'WebPage',
+        '@id': `${metadata.canonicalUrl}#webpage`,
+        url: metadata.canonicalUrl,
+        name: metadata.title,
+        description: metadata.description,
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        image: metadata.image,
+      },
+    ],
+  };
 
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
+    `<meta name="robots" content="${robotsContent}">`,
     `<link rel="canonical" href="${canonicalUrl}">`,
     `<meta property="og:site_name" content="ForenClue">`,
+    `<meta property="og:locale" content="en_IN">`,
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
@@ -974,10 +1194,13 @@ function metadataMarkup(metadata: SocialMetadata): string {
     `<meta property="og:image:alt" content="${title}">`,
     `<meta property="og:url" content="${ogUrl}">`,
     '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:site" content="@ForenClue">',
+    '<meta name="twitter:creator" content="@ForenClue">',
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
     `<meta name="twitter:image" content="${image}">`,
     `<meta name="twitter:image:alt" content="${title}">`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ];
   return tags.join('');
 }
@@ -989,8 +1212,10 @@ const PUBLIC_ROUTE_CONTEXT: Record<string, string> = {
   '/courses': 'Browse published forensic science learning paths. Course pages explain the syllabus, intended academic level, estimated duration, instructor credentials, and learning objectives.',
   '/ebooks': 'The ForenClue Open Forensic Reference E-Library organizes forensic science reference textbooks, laboratory SOP manuals, UGC-NET study notes, and peer-reviewed research papers across Forensic Chemistry, Questioned Documents, Forensic Biology, and Digital Forensics.',
   '/quizzes': 'Practice forensic science and cybersecurity concepts through UGC-NET (Code 82), NFAT, and FACT aligned diagnostic quizzes and completed weekly challenges with full syllabus unit breakdowns.',
-  '/simulations': 'The ForenClue Virtual Forensic Laboratory provides interactive 3D instrument simulations paired with 950+ word laboratory manuals covering optical physics, Köhler illumination, Numerical Aperture, Beer-Lambert Law spectrophotometry, and evidentiary SOPs.',
+  '/simulations': 'The ForenClue Virtual Forensic Laboratory provides interactive 3D instrument simulations paired with comprehensive laboratory manuals covering optical physics, Köhler illumination, Numerical Aperture, Beer-Lambert Law spectrophotometry, and evidentiary SOPs.',
   '/simulations/microscope': 'Virtual Compound Light Microscope Simulator & Laboratory Manual: Learn optical magnification, Abbe diffraction limit (d = 0.61λ/NA), Numerical Aperture, Köhler illumination alignment, forensic trichology (hair medullary index), synthetic fiber birefringence, and acid-digestion diatom diagnosis for antemortem drowning.',
+  '/simulations/stereo-microscope': '3D Stereo Zoom Microscope Simulator: Inspect hair shaft cuticle and medulla morphology, diatom frustules, synthetic fibers, pollen exine sculpturing, and botanical specimens using dual incident and transmitted lighting.',
+  '/simulations/comparison-microscope': '3D Comparison Microscope Simulator: Perform split-field side-by-side forensic examination of fired bullet striations, cartridge breechface impressions, and textile fibers across dual synchronized stages.',
   '/simulations/spectrophotometer': 'UV-Vis Spectrophotometer Simulator & Laboratory Manual: Master electronic transitions, the Beer-Lambert Law (A = εbc), dark-current and solvent blank zeroing, Holmium Oxide wavelength calibration, carboxyhemoglobin (COHb) multi-wavelength oximetry, and questioned document ink dye ratioing.',
   '/services': 'ForenClue provides educational workshops and webinars, ForenClue-issued completion credentials, and academic collaboration programs.',
   '/colleges': 'Your City, Your College — ForenClue Verified Forensic Science Colleges & Universities Directory in India. Compare 120+ accredited institutions for B.Sc. Forensic Science, M.Sc. Forensic Science, Cyber & Digital Forensics, PG Diploma, and Ph.D. programs across NFSU campuses, Central/State Government Universities, and NAAC-accredited private institutions.',
@@ -999,6 +1224,8 @@ const PUBLIC_ROUTE_CONTEXT: Record<string, string> = {
   '/contact': 'Contact ForenClue Ventures (Pune, Maharashtra, India) at forenclue@gmail.com or support@forenclue.in for learner support, editorial feedback, workshop inquiries, institutional collaboration, and privacy requests.',
   '/privacy': 'Read how ForenClue Ventures collects, uses, protects, and retains personal information, including disclosures about Google AdSense, DoubleClick DART advertising cookies, personalized ad opt-out choices (adssettings.google.com and aboutads.info/choices), and DPDP Act compliance.',
   '/terms': 'Review the terms and conditions that govern accounts, educational resources, virtual laboratory simulations, acceptable use, intellectual property, and support on the ForenClue platform.',
+  '/refund-policy': 'Review ForenClue Ventures cancellation windows, return eligibility criteria, and refund processing timelines for courses, study materials, and paid services.',
+  '/shipping-policy': 'Read ForenClue Ventures shipping guidelines, dispatch schedules, courier delivery policies, and order tracking norms across India.',
 };
 
 function progressiveContentMarkup(metadata: SocialMetadata): string {
@@ -1030,9 +1257,11 @@ function rewriteHtml(response: Response, metadata: SocialMetadata): Response {
   for (const selector of [
     'title',
     'meta[name="description"]',
+    'meta[name="robots"]',
     'link[rel="canonical"]',
     'meta[property^="og:"]',
     'meta[name^="twitter:"]',
+    'script[type="application/ld+json"]',
   ]) {
     rewriter = rewriter.on(selector, removeHandler);
   }

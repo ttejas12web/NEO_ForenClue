@@ -312,11 +312,13 @@ export default function About() {
 
   return (
     <div className="py-20 px-4 max-w-7xl mx-auto relative perspective-[2000px]">
-      <SEO 
-        title="About ForenClue – Mission, Editorial Standards, Leadership & Academic Mentors"
-        description="Discover ForenClue, India's MSME Udyam registered Forensic Science & Cybersecurity EdTech platform headquartered in Pune, Maharashtra. Review our editorial standards, leadership team, and academic faculty."
+      <SEO
+        title="About ForenClue – Mission, Team & Academic Mentors"
+        description="Learn about ForenClue, an MSME Udyam registered forensic science education platform in Pune, India. Review our editorial standards, leadership team, and mentor."
         keywords="about forenclue, forenclue pune, forenclue founders, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia, forensic science edtech india, forensic editorial standards"
         canonicalPath="/about"
+        pageType="AboutPage"
+        image="https://forenclue.in/og/about.png"
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'About Us', path: '/about' }

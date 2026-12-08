@@ -234,10 +234,60 @@ const pages = [
     watermarkType: 'shield'
   },
   {
+    filenames: ['colleges.png', 'college.png'],
+    badge: 'COLLEGES DIRECTORY',
+    title: 'Top Forensic Science Colleges in India',
+    subtitle: 'Compare 120+ Accredited B.Sc. & M.Sc. Forensic Science Universities, Fees & Admissions',
+    accentColor: '#38bdf8',
+    iconSymbol: '🏛️',
+    tags: ['NFSU Campuses', 'Govt Colleges', 'Private Universities', 'Fee Comparison'],
+    watermarkType: 'seal'
+  },
+  {
+    filenames: ['stereo-microscope.png'],
+    badge: '3D VIRTUAL LAB',
+    title: '3D Stereo Zoom Microscope Simulator',
+    subtitle: 'Interactive Stereoscopic Optics for Hair Morphology, Diatoms, Fibers & Botanical Specimens',
+    accentColor: '#f59e0b',
+    iconSymbol: '🔬',
+    tags: ['Stereo Zoom Optics', 'Trace Evidence', 'Diatoms & Fibers', '3D Workstation'],
+    watermarkType: 'lens'
+  },
+  {
+    filenames: ['comparison-microscope.png'],
+    badge: '3D VIRTUAL LAB',
+    title: '3D Comparison Microscope Simulator',
+    subtitle: 'Side-by-Side Split-Field Comparison of Fired Bullets, Breechface Marks & Textile Fibers',
+    accentColor: '#f97316',
+    iconSymbol: '🔬',
+    tags: ['Split-Field Bridge', 'Ballistics Analysis', 'Fiber Comparison', '3D Optics'],
+    watermarkType: 'lens'
+  },
+  {
+    filenames: ['refund.png', 'return.png'],
+    badge: 'POLICIES',
+    title: 'Refund, Cancellation & Return Policy',
+    subtitle: 'Clear Cancellation Windows, Return Eligibility & Refund Processing Timelines at ForenClue',
+    accentColor: '#475569',
+    iconSymbol: '📄',
+    tags: ['Fair Policies', 'Refund Timelines', 'Customer Support', 'Transparent Terms'],
+    watermarkType: 'shield'
+  },
+  {
+    filenames: ['shipping.png'],
+    badge: 'DELIVERY TERMS',
+    title: 'Shipping & Delivery Policy',
+    subtitle: 'Dispatch Schedules, Courier Delivery Guidelines & Order Tracking Across India',
+    accentColor: '#475569',
+    iconSymbol: '📦',
+    tags: ['Dispatch Schedule', 'Courier Tracking', 'Delivery Terms', 'Support'],
+    watermarkType: 'shield'
+  },
+  {
     filenames: ['terms.png'],
     badge: 'TERMS OF SERVICE',
-    title: 'Terms of Service & Code of Conduct',
-    subtitle: 'Official Terms, Academic Code of Conduct & Certification Enrollment Conditions',
+    title: 'Terms and Conditions',
+    subtitle: 'Official Platform Usage Terms, Academic Code of Conduct & Enrollment Policies',
     accentColor: '#475569',
     iconSymbol: '📜',
     tags: ['Academic Terms', 'User Guidelines', 'Certificate Policies', 'Legal Standards'],
@@ -245,22 +295,22 @@ const pages = [
   },
   {
     filenames: ['login.png'],
-    badge: 'STUDENT PORTAL',
-    title: 'Student & Specialist Secure Sign In',
-    subtitle: 'Access Your Enrolled Courses, Quiz Rankings, Certificates & Forensic Workspace',
+    badge: 'MEMBER PORTAL',
+    title: 'Member & Student Sign In',
+    subtitle: 'Access Your Enrolled Courses, Quiz Rankings, Certificates & Learning Workspace',
     accentColor: '#f59e0b',
     iconSymbol: '🔑',
-    tags: ['Student Login', 'Specialist Access', 'Dashboard Portal', 'Secure Auth'],
+    tags: ['Student Login', 'Member Access', 'Dashboard Portal', 'Secure Sign In'],
     watermarkType: 'reticle'
   },
   {
     filenames: ['dashboard.png', 'profile.png'],
-    badge: 'WORKSPACE DASHBOARD',
-    title: 'Student Workspace & Progress Dashboard',
-    subtitle: 'Manage Enrolled Masterclasses, Badges, Saved Resources & Community Discussions',
+    badge: 'LEARNING DASHBOARD',
+    title: 'Student Progress & Account Dashboard',
+    subtitle: 'Manage Enrolled Courses, Earned Certificates, Saved Resources & Discussions',
     accentColor: '#10b981',
     iconSymbol: '📊',
-    tags: ['Course Progress', 'Earned Badges', 'Saved Resources', 'Personal Workspace'],
+    tags: ['Course Progress', 'Earned Certificates', 'Saved Resources', 'Personal Account'],
     watermarkType: 'network'
   }
 ];

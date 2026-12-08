@@ -5,6 +5,7 @@ import { StereoMicroscope3D } from '@/components/laboratory/StereoMicroscope3D';
 import { Microscope, Settings2, Lightbulb, Move, Search, Info, X, Eye, Sparkles, Sun, Layers, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Crosshair, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
+import { SEO } from '@/components/layout/SEO';
 import hairImg from '@/assets/images/human_hair_microscope_slide_1787768458808.jpg';
 import diatomsImg from '@/assets/images/diatoms_microscope_slide_1787768186208.jpg';
 import plantEpidermisImg from '@/assets/images/plant_epidermis_microscope_1785090601160.jpg';
@@ -119,6 +120,24 @@ export default function StereoMicroscopeLab() {
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] flex flex-col lg:flex-row bg-[#0a0a0a] text-white font-sans lg:overflow-hidden">
+      <SEO
+        title="3D Stereo Zoom Microscope Simulator"
+        description="Examine hair morphology, diatoms, fibers, pollen, and botanical specimens using ForenClue’s interactive 3D forensic stereo zoom microscope simulator."
+        keywords="stereo microscope simulator, 3d stereomicroscope lab, forensic trace evidence microscope, virtual dissecting microscope, forensic trichology"
+        canonicalPath="/simulations/stereo-microscope"
+        type="software"
+        image="https://forenclue.in/og/stereo-microscope.png"
+        softwareDetails={{
+          name: 'ForenClue 3D Stereo Zoom Microscope Simulator',
+          applicationCategory: 'EducationalApplication',
+          operatingSystem: 'Web Browser',
+        }}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Virtual Labs', path: '/simulations' },
+          { name: 'Stereo Microscope Lab', path: '/simulations/stereo-microscope' },
+        ]}
+      />
       
       {/* 3D Viewport - Left Side */}
       <div className="w-full h-[50vh] lg:h-full lg:flex-1 relative border-b lg:border-b-0 lg:border-r border-white/10 flex-shrink-0">

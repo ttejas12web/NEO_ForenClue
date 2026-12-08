@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ChevronLeft, Home, Search, HelpCircle } from 'lucide-react';
+import { SEO } from '../components/layout/SEO';
 
 export default function NotFound() {
   const navigate = useNavigate();
@@ -8,6 +9,12 @@ export default function NotFound() {
 
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center px-4 py-16 relative overflow-hidden bg-base text-text-main">
+      <SEO
+        title="Page Not Found (404)"
+        description="The requested page could not be found on ForenClue."
+        canonicalPath={location.pathname}
+        noindex={true}
+      />
       {/* Background radial highlight */}
       <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #00f0ff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-warning/5 rounded-full blur-[150px] pointer-events-none" />

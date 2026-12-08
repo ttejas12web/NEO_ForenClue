@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { SEO } from '../components/layout/SEO';
 
 export default function LinkedInCallback() {
   const [searchParams] = useSearchParams();
@@ -98,6 +99,12 @@ export default function LinkedInCallback() {
 
   return (
     <div className="min-h-screen bg-[#0b1120] text-white flex items-center justify-center p-6 text-center font-sans">
+      <SEO
+        title="Account Authentication"
+        description="Completing account authentication with ForenClue."
+        canonicalPath="/api/auth/linkedin/callback"
+        noindex={true}
+      />
       <div className="bg-[#111827] border border-white/10 rounded-2xl p-8 max-w-md w-full shadow-2xl space-y-4">
         {status === 'loading' && (
           <>
