@@ -232,7 +232,10 @@ export function Navbar() {
               className="group flex flex-col justify-center min-w-0 py-1 focus:outline-none"
             >
               <div className="flex flex-col items-start min-w-0">
-                <Logo imgClassName="h-9 xs:h-10 sm:h-11 lg:h-12 transition-transform duration-200 group-hover:scale-[1.01]" />
+                <Logo
+                  christmasDecoration
+                  imgClassName="h-9 xs:h-10 sm:h-11 lg:h-12 transition-transform duration-200 group-hover:scale-[1.01]"
+                />
                 <span className="text-[8px] xs:text-[9px] sm:text-[10px] text-text-muted uppercase tracking-wider xs:tracking-widest mt-0.5 font-bold group-hover:text-warning transition-colors whitespace-nowrap select-none">
                   Your Partner in Forensic Precision
                 </span>

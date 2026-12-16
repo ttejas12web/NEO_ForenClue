@@ -28,11 +28,6 @@
       <image:caption>Pranav Kale Patil, Managing Director of ForenClue</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk5LmpFNaR2YN6ZCUpVLvfWnJimYXwbrNtK9ztFDyfAD2frVDHHplRgN1_KZXjeh2RCHd40Q8EY2y3Qfygkw-wgZeK7rirHtRD-xL-JdW-FD7k0hsm8RSYWZc4gZvYOGkw1iZdp2J0MXzNmuma9_HEFdJMmN3tjmeTEEnbBDbKuMhVIr2xvVLdHN5u7CA/s1600/image.png</image:loc>
-      <image:title>Punam Gadade - Chief Technology Officer (CTO) of ForenClue</image:title>
-      <image:caption>Punam Gadade, Chief Technology Officer (CTO) and Tech Professional at ForenClue</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://blogger.googleusercontent.com/img/a/AVvXsEiseuO8LFJ74UtogyoZLu5orh44gH7WVqDM4oinlMLhD3u4grQKoinTCZYk-OfKJrXJjV8E9EZHoPbhefI60LoXmqO623wQXiv-4hXumhYmBrBJCh4HYvYk9ifZ4nSccrYe5qyJHQXAQvW_8Zgkdq3T7vCycYqiJy0aUSZYzhmqc8M12jhhUq3X1GoORws</image:loc>
       <image:title>Rajat Pithadia - Academic Mentor at ForenClue</image:title>
       <image:caption>Rajat Pithadia, Academic Mentor at ForenClue, UGC-NET &amp; GSET Qualified Assistant Professor and Wiley Author</image:caption>
@@ -657,6 +652,12 @@
     <lastmod>2026-12-02T06:22:31.225Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://forenclue.in/quizzes/weekly-challenge-digital-forensics-2026-12-20</loc>
+    <lastmod>2026-12-13T12:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://forenclue.in/colleges/adamas-university-kolkata</loc>

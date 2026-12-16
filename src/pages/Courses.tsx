@@ -148,25 +148,11 @@ export default function Courses() {
   }, []);
 
   useEffect(() => {
-    const courseId = searchParams.get('id');
-    if (courseId && userProfile) {
-      const course = publishedCourses.find(c => c.id === parseInt(courseId));
-      if (course) {
-        const isEnrolled = userProfile.purchasedCourses?.some(id => {
-          const parsedId = typeof id === 'string' ? parseInt(id, 10) : id;
-          return parsedId === course.id;
-        });
-        if (isEnrolled) {
-          navigate(`/player/${course.id}`);
-        } else {
-          setSelectedCourse(course);
-        }
-      }
-    } else if (courseId && !loading && !user) {
-      const course = publishedCourses.find(c => c.id === parseInt(courseId));
-      if (course) setSelectedCourse(course);
+    const courseId = searchParams.get('id') || searchParams.get('course');
+    if (courseId) {
+      navigate(`/courses/${encodeURIComponent(courseId)}`, { replace: true });
     }
-  }, [searchParams, userProfile, loading, user, navigate, publishedCourses]);
+  }, [searchParams, navigate]);
 
   useEffect(() => {
     if (selectedCourse) {
@@ -647,7 +633,7 @@ export default function Courses() {
               <motion.div
                 key={`course-grid-${course.id}-${idx}`}
                 whileHover={{ y: -4 }}
-                onClick={() => setSelectedCourse(course)}
+                onClick={() => navigate(`/courses/${course.id}`)}
                 className="bg-surface border border-black/10 dark:border-white/10 overflow-hidden group hover:border-warning/40 transition-all duration-300 flex flex-col shadow-lg rounded-2xl cursor-pointer"
               >
                 {/* Course Visual Header */}
@@ -783,21 +769,17 @@ export default function Courses() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setSelectedCourse(course);
+                          navigate(`/courses/${course.id}`);
                         }}
                         className="min-h-[44px] py-2.5 px-3 rounded-xl bg-base border border-black/10 dark:border-white/10 text-text-main hover:border-warning/40 text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-[0.98]"
                       >
-                        View Syllabus
+                        View Course
                       </button>
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (enrolled || course.id === 7) {
-                            navigate(`/player/${course.id}?enrolled=true`);
-                          } else {
-                            handlePurchase(course.id, e);
-                          }
+                          navigate(`/courses/${course.id}`);
                         }}
                         className="min-h-[44px] py-2.5 px-3 rounded-xl bg-warning text-crust hover:bg-warning/90 text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-[0.98]"
                       >
@@ -1251,7 +1233,7 @@ export default function Courses() {
                         {instructorCourses.map(c => (
                            <div 
                              key={c.id} 
-                             onClick={() => { setSelectedInstructor(null); setSelectedCourse(c); }}
+                             onClick={() => { setSelectedInstructor(null); navigate(`/courses/${c.id}`); }}
                              className="flex items-center gap-3.5 sm:gap-4 p-3 rounded-xl border border-black/10 dark:border-white/10 hover:border-warning/30 bg-base/50 cursor-pointer group transition-colors"
                            >
                              <div className="w-14 h-11 sm:w-16 sm:h-12 bg-black rounded-lg overflow-hidden flex-shrink-0">

@@ -54,7 +54,8 @@ function GlobalSEO() {
   } else if (
     normalizedPath.startsWith('/colleges/') ||
     normalizedPath.startsWith('/quizzes/') ||
-    normalizedPath.startsWith('/cases/')
+    normalizedPath.startsWith('/cases/') ||
+    normalizedPath.startsWith('/courses/')
   ) {
     resolvedCanonical = normalizedPath;
   }
@@ -93,6 +94,7 @@ function lazyWithRetry<T extends React.ComponentType<any>>(
 const Home = lazyWithRetry(() => import('./pages/Home'));
 const About = lazyWithRetry(() => import('./pages/About'));
 const Courses = lazyWithRetry(() => import('./pages/Courses'));
+const CourseDetail = lazyWithRetry(() => import('./pages/CourseDetail'));
 const Cases = lazyWithRetry(() => import('./pages/Cases'));
 const Careers = lazyWithRetry(() => import('./pages/Careers'));
 const Services = lazyWithRetry(() => import('./pages/Services'));
@@ -122,6 +124,8 @@ const StereoMicroscopeLab = lazyWithRetry(() => import('./pages/StereoMicroscope
 const MicroscopeLab = lazyWithRetry(() => import('./pages/MicroscopeLab'));
 const ComparisonMicroscopeLab = lazyWithRetry(() => import('./pages/ComparisonMicroscopeLab'));
 const SpectrophotometerLab = lazyWithRetry(() => import('./pages/SpectrophotometerLab'));
+const TracebaseLabPage = lazyWithRetry(() => import('./pages/TracebaseLabPage'));
+const ColdBootLabPage = lazyWithRetry(() => import('./pages/ColdBootLabPage'));
 const Quizzes = lazyWithRetry(() => import('./pages/Quizzes'));
 const QuizPlayer = lazyWithRetry(() => import('./pages/QuizPlayer'));
 const QuizLeaderboard = lazyWithRetry(() => import('./pages/QuizLeaderboard'));
@@ -160,6 +164,7 @@ function AppMain() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/:courseId" element={<CourseDetail />} />
             <Route path="/cases" element={<Cases />} />
             <Route path="/cases/:slug" element={<Cases />} />
             <Route path="/case-studies/:slug" element={<Cases />} />
@@ -189,6 +194,10 @@ function AppMain() {
             <Route path="/simulations/microscope" element={<DesktopOnly><MicroscopeLab /></DesktopOnly>} />
             <Route path="/simulations/comparison-microscope" element={<DesktopOnly><ComparisonMicroscopeLab /></DesktopOnly>} />
             <Route path="/simulations/spectrophotometer" element={<DesktopOnly><SpectrophotometerLab /></DesktopOnly>} />
+            <Route path="/simulations/digital-forensics" element={<TracebaseLabPage />} />
+            <Route path="/tracebase" element={<TracebaseLabPage />} />
+            <Route path="/tracebase/rooms/:slug" element={<TracebaseLabPage />} />
+            <Route path="/tracebase/admin" element={<TracebaseLabPage />} />
             <Route path="/quizzes" element={<Quizzes />} />
             <Route path="/quizzes/:quizId" element={<QuizPlayer />} />
             <Route path="/quizzes/:quizId/leaderboard" element={<QuizLeaderboard />} />
@@ -455,6 +464,8 @@ export default function App() {
           <Routes>
             <Route path="/maintenance" element={<Maintenance onBypass={() => setIsBypassed(true)} />} />
             <Route path="/player/:courseId" element={<CoursePlayer />} />
+            <Route path="/tracebase/cold-boot" element={<ColdBootLabPage />} />
+            <Route path="/simulations/cold-boot" element={<ColdBootLabPage />} />
             <Route path="*" element={<AppMain />} />
           </Routes>
         </Suspense>

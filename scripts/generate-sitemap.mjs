@@ -130,12 +130,6 @@ async function generateSitemap() {
             caption: 'Pranav Kale Patil, Managing Director of ForenClue',
           },
           {
-            loc: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk5LmpFNaR2YN6ZCUpVLvfWnJimYXwbrNtK9ztFDyfAD2frVDHHplRgN1_KZXjeh2RCHd40Q8EY2y3Qfygkw-wgZeK7rirHtRD-xL-JdW-FD7k0hsm8RSYWZc4gZvYOGkw1iZdp2J0MXzNmuma9_HEFdJMmN3tjmeTEEnbBDbKuMhVIr2xvVLdHN5u7CA/s1600/image.png',
-            title: 'Punam Gadade - Chief Technology Officer (CTO) of ForenClue',
-            caption:
-              'Punam Gadade, Chief Technology Officer (CTO) and Tech Professional at ForenClue',
-          },
-          {
             loc: 'https://blogger.googleusercontent.com/img/a/AVvXsEiseuO8LFJ74UtogyoZLu5orh44gH7WVqDM4oinlMLhD3u4grQKoinTCZYk-OfKJrXJjV8E9EZHoPbhefI60LoXmqO623wQXiv-4hXumhYmBrBJCh4HYvYk9ifZ4nSccrYe5qyJHQXAQvW_8Zgkdq3T7vCycYqiJy0aUSZYzhmqc8M12jhhUq3X1GoORws',
             title: 'Rajat Pithadia - Academic Mentor at ForenClue',
             caption:

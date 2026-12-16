@@ -4,7 +4,7 @@ import { Quiz, QuizAttempt, QuizRegistration } from '@/types/quiz';
 import { 
   Clock, Calendar, Users, Award, Trophy, ArrowRight, CheckCircle2, 
   Lock, Sparkles, Target, Timer, BookOpen, Zap, Share2, RotateCcw,
-  CreditCard, ShieldAlert, AlertCircle, HelpCircle
+  CreditCard, ShieldAlert, ShieldCheck, AlertCircle, HelpCircle
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -21,7 +21,8 @@ interface QuizCardProps {
 }
 
 export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardProps) {
-  const { user } = useAuth();
+  const { user, isAdmin, isQuizOnlyAdmin } = useAuth();
+  const isStaffAdmin = Boolean(isAdmin || isQuizOnlyAdmin);
   const navigate = useNavigate();
   const [status, setStatus] = useState<'UPCOMING' | 'LIVE' | 'ENDED' | 'STANDARD'>('STANDARD');
   const [timeLeft, setTimeLeft] = useState<string>('');
@@ -311,6 +312,7 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
           </div>
         )}
 
+
         {/* Schedule Info for Weekly Challenge */}
         {quiz.isWeeklyChallenge && quiz.scheduledStartTime && (
           <div className="bg-crust dark:bg-black/40 rounded-xl p-3.5 border border-black/5 dark:border-white/5 space-y-2 text-xs">
@@ -382,11 +384,20 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
                 <Lock size={14} /> Login To Register
               </RippleButton>
             )}
+
+            {isStaffAdmin && status === 'UPCOMING' && (
+              <Link
+                to={`/quizzes/${quiz.id}?adminPreview=1`}
+                className="w-full mt-2.5 bg-warning/15 hover:bg-warning/25 border border-warning/40 text-warning font-black text-xs uppercase tracking-wider py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <ShieldCheck size={15} /> Attempt & Review Now (Admin)
+              </Link>
+            )}
           </div>
         ) : quiz.isWeeklyChallenge ? (
           <div>
             {status === 'UPCOMING' && (
-              <div>
+              <div className="space-y-2.5">
                 {user ? (
                   isEnrolled ? (
                     <div className="w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 py-3 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2">
@@ -408,6 +419,15 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
                   >
                     <Lock size={14} /> Login To Attempt
                   </RippleButton>
+                )}
+
+                {isStaffAdmin && (
+                  <Link
+                    to={`/quizzes/${quiz.id}?adminPreview=1`}
+                    className="w-full bg-warning/15 hover:bg-warning/25 border border-warning/40 text-warning font-black text-xs uppercase tracking-wider py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  >
+                    <ShieldCheck size={15} /> Attempt & Review Now (Admin)
+                  </Link>
                 )}
               </div>
             )}

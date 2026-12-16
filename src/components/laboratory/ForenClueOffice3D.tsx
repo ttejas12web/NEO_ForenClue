@@ -118,6 +118,23 @@ export const LAB_ROOMS: LabRoomConfig[] = [
     lookAtPosition: [10.0, 1.5, -8.4],
     roomCenter: [10.3, 0, -8.4],
   },
+  {
+    id: 'digital-forensics',
+    roomCode: 'LAB 105',
+    doorLabel: 'DIGITAL FORENSICS LAB',
+    subLabel: 'Tracebase DFIR • PCAP, Windows & Memory Triage',
+    category: 'Digital Forensics Wing',
+    description:
+      'Guided cyber forensics training console featuring synthetic PCAP traffic timelines, Windows event/registry artifacts, memory snapshots, and room creator tools.',
+    route: '/simulations/digital-forensics',
+    accentHex: '#38bdf8',
+    accentColor: 0x38bdf8,
+    wing: 'west',
+    doorPosition: [-6.8, 0, -15.2],
+    standPosition: [-4.1, 1.72, -15.2],
+    lookAtPosition: [-10.0, 1.5, -15.2],
+    roomCenter: [-10.3, 0, -15.2],
+  },
 ];
 
 type AtmospherePreset = 'golden' | 'daylight' | 'night';
@@ -417,98 +434,159 @@ function createWoodSlatTexture(maxAnisotropy: number): THREE.CanvasTexture {
   return tex;
 }
 
-function createForenClueWallSignTexture(maxAnisotropy: number): THREE.CanvasTexture {
+function createForenClueWallSignTexture(
+  maxAnisotropy: number,
+  isDisposed?: () => boolean
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 768;
   const ctx = canvas.getContext('2d')!;
 
-  const bg = ctx.createLinearGradient(0, 0, 2048, 768);
-  bg.addColorStop(0, '#070b14');
-  bg.addColorStop(0.5, '#0f172a');
-  bg.addColorStop(1, '#070b14');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 2048, 768);
-
-  // Brushed gold double architectural border
-  ctx.strokeStyle = '#d4af37';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(26, 26, 2048 - 52, 768 - 52);
-
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(42, 42, 2048 - 84, 768 - 84);
-
-  // Top label
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = '700 28px "Inter", "Segoe UI", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('FORENCLUE EXECUTIVE HEADQUARTERS • INSTRUMENTATION WING', 1024, 125);
-
-  // Monumental FORENCLUE typography
-  const titleGrad = ctx.createLinearGradient(420, 175, 1620, 360);
-  titleGrad.addColorStop(0, '#ffffff');
-  titleGrad.addColorStop(0.45, '#e2e8f0');
-  titleGrad.addColorStop(0.55, '#fde68a');
-  titleGrad.addColorStop(1, '#38bdf8');
-  ctx.fillStyle = titleGrad;
-  ctx.font = '900 172px "Inter", "Segoe UI", sans-serif';
-  ctx.fillText('FORENCLUE', 1024, 310);
-
-  // Metallic gold divider
-  const lineGrad = ctx.createLinearGradient(300, 0, 1748, 0);
-  lineGrad.addColorStop(0, 'rgba(212,175,55,0)');
-  lineGrad.addColorStop(0.18, 'rgba(212,175,55,0.95)');
-  lineGrad.addColorStop(0.82, 'rgba(212,175,55,0.95)');
-  lineGrad.addColorStop(1, 'rgba(212,175,55,0)');
-  ctx.fillStyle = lineGrad;
-  ctx.fillRect(300, 355, 1448, 4);
-
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '600 33px "Inter", "Segoe UI", sans-serif';
-  ctx.fillText('FORENSIC SCIENCE RESEARCH & VIRTUAL LABORATORY FACILITY', 1024, 415);
-
-  // Directory cards for all 4 labeled lab rooms
-  const dirItems = [
-    { code: 'LAB 101 • WEST WING', name: 'STEREO MICROSCOPE', color: '#10b981', dir: '← LEFT FRONT DOOR' },
-    { code: 'LAB 102 • WEST WING', name: 'COMPARISON MICROSCOPE', color: '#f59e0b', dir: '← LEFT REAR DOOR' },
-    { code: 'LAB 103 • EAST WING', name: 'COMPOUND MICROSCOPE', color: '#06b6d4', dir: 'RIGHT FRONT DOOR →' },
-    { code: 'LAB 104 • EAST WING', name: 'UV-VIS SPECTROPHOTOMETER', color: '#a855f7', dir: 'RIGHT REAR DOOR →' },
-  ];
-
-  dirItems.forEach((item, idx) => {
-    const cardW = 434;
-    const cardH = 180;
-    const startX = 104 + idx * 468;
-    const startY = 488;
-
-    ctx.fillStyle = 'rgba(11, 18, 32, 0.96)';
-    ctx.fillRect(startX, startY, cardW, cardH);
-
-    ctx.strokeStyle = item.color;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(startX, startY, cardW, cardH);
-
-    ctx.fillStyle = item.color;
-    ctx.fillRect(startX, startY, cardW, 10);
-
-    ctx.textAlign = 'left';
-    ctx.font = '800 21px "Inter", sans-serif';
-    ctx.fillStyle = item.color;
-    ctx.fillText(item.code, startX + 22, startY + 48);
-
-    ctx.font = '900 25px "Inter", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(item.name, startX + 22, startY + 95);
-
-    ctx.font = '700 20px "Inter", sans-serif';
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText(item.dir, startX + 22, startY + 144);
-  });
-
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAnisotropy;
+
+  const drawWallSign = (logoImg?: HTMLImageElement) => {
+    const bg = ctx.createLinearGradient(0, 0, 2048, 768);
+    bg.addColorStop(0, '#060a13');
+    bg.addColorStop(0.5, '#0f172a');
+    bg.addColorStop(1, '#060a13');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 2048, 768);
+
+    // Subtle backlit cyan aura behind the ForenClue crest
+    const aura = ctx.createRadialGradient(1024, 188, 24, 1024, 188, 420);
+    aura.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
+    aura.addColorStop(0.55, 'rgba(14, 165, 233, 0.08)');
+    aura.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(420, 48, 1208, 260);
+
+    // Brushed gold double architectural border
+    ctx.strokeStyle = '#d4af37';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, 2048 - 48, 768 - 48);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(40, 40, 2048 - 80, 768 - 80);
+
+    // Top facility wing header
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 24px "Inter", "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      'FORENCLUE EXECUTIVE HEADQUARTERS • INSTRUMENTATION & DIGITAL FORENSICS WING',
+      1024,
+      78
+    );
+
+    // Flanking architectural gold rules beside the original ForenClue logo
+    const leftRule = ctx.createLinearGradient(160, 0, 760, 0);
+    leftRule.addColorStop(0, 'rgba(212,175,55,0)');
+    leftRule.addColorStop(1, 'rgba(212,175,55,0.85)');
+    ctx.fillStyle = leftRule;
+    ctx.fillRect(160, 184, 600, 3);
+
+    const rightRule = ctx.createLinearGradient(1288, 0, 1888, 0);
+    rightRule.addColorStop(0, 'rgba(212,175,55,0.85)');
+    rightRule.addColorStop(1, 'rgba(212,175,55,0)');
+    ctx.fillStyle = rightRule;
+    ctx.fillRect(1288, 184, 600, 3);
+
+    if (logoImg && logoImg.naturalWidth > 0) {
+      const targetH = 216;
+      const aspect = logoImg.naturalWidth / logoImg.naturalHeight;
+      const targetW = Math.round(targetH * aspect);
+      ctx.save();
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.35)';
+      ctx.shadowBlur = 22;
+      ctx.drawImage(logoImg, 1024 - targetW / 2, 102, targetW, targetH);
+      ctx.restore();
+    } else {
+      const titleGrad = ctx.createLinearGradient(620, 110, 1428, 260);
+      titleGrad.addColorStop(0, '#ffffff');
+      titleGrad.addColorStop(0.55, '#fde68a');
+      titleGrad.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = titleGrad;
+      ctx.font = '900 132px "Inter", "Segoe UI", sans-serif';
+      ctx.fillText('FORENCLUE', 1024, 244);
+    }
+
+    // Metallic gold divider below logo
+    const lineGrad = ctx.createLinearGradient(240, 0, 1808, 0);
+    lineGrad.addColorStop(0, 'rgba(212,175,55,0)');
+    lineGrad.addColorStop(0.18, 'rgba(212,175,55,0.95)');
+    lineGrad.addColorStop(0.82, 'rgba(212,175,55,0.95)');
+    lineGrad.addColorStop(1, 'rgba(212,175,55,0)');
+    ctx.fillStyle = lineGrad;
+    ctx.fillRect(240, 344, 1568, 3);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 30px "Inter", "Segoe UI", sans-serif';
+    ctx.fillText('FORENSIC SCIENCE RESEARCH & VIRTUAL LABORATORY FACILITY', 1024, 396);
+
+    // Directory cards for all 5 lab rooms (Optical + Digital Forensics Wing)
+    const dirItems = [
+      { code: 'LAB 101 • WEST WING', name: 'STEREO MICROSCOPE', color: '#10b981', dir: '← FRONT LEFT DOOR', cyber: false },
+      { code: 'LAB 102 • WEST WING', name: 'COMPARISON MICROSCOPE', color: '#f59e0b', dir: '← MID LEFT DOOR', cyber: false },
+      { code: 'LAB 103 • EAST WING', name: 'COMPOUND MICROSCOPE', color: '#06b6d4', dir: 'FRONT RIGHT DOOR →', cyber: false },
+      { code: 'LAB 104 • EAST WING', name: 'UV-VIS SPECTROPHOTOMETER', color: '#a855f7', dir: 'MID RIGHT DOOR →', cyber: false },
+      { code: 'LAB 105 • DIGITAL WING', name: 'DIGITAL FORENSICS LAB', color: '#38bdf8', dir: '← REAR LEFT DOOR', cyber: true },
+    ];
+
+    const cardW = 366;
+    const cardH = 200;
+    const gap = 20;
+    const originX = 69;
+    const originY = 468;
+
+    dirItems.forEach((item, idx) => {
+      const startX = originX + idx * (cardW + gap);
+      const startY = originY;
+
+      ctx.fillStyle = item.cyber ? 'rgba(12, 26, 48, 0.96)' : 'rgba(11, 18, 32, 0.96)';
+      ctx.fillRect(startX, startY, cardW, cardH);
+
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = item.cyber ? 3.5 : 2.5;
+      ctx.strokeRect(startX, startY, cardW, cardH);
+
+      ctx.fillStyle = item.color;
+      ctx.fillRect(startX, startY, cardW, 10);
+
+      ctx.textAlign = 'left';
+      ctx.font = '800 18px "Inter", sans-serif';
+      ctx.fillStyle = item.color;
+      ctx.fillText(item.code, startX + 20, startY + 50, cardW - 40);
+
+      ctx.font = '900 22px "Inter", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(item.name, startX + 20, startY + 104, cardW - 40);
+
+      ctx.font = '700 18px "Inter", sans-serif';
+      ctx.fillStyle = item.cyber ? '#bae6fd' : '#94a3b8';
+      ctx.fillText(item.dir, startX + 20, startY + 158, cardW - 40);
+    });
+  };
+
+  drawWallSign();
+
+  if (typeof Image !== 'undefined') {
+    const logoImg = new Image();
+    logoImg.onload = () => {
+      if (isDisposed?.()) return;
+      drawWallSign(logoImg);
+      tex.needsUpdate = true;
+    };
+    logoImg.src = '/forenclue-logo.png';
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      drawWallSign(logoImg);
+      tex.needsUpdate = true;
+    }
+  }
+
   return tex;
 }
 
@@ -641,6 +719,24 @@ function createLabWallMonitorTexture(room: LabRoomConfig, maxAnisotropy: number)
       ctx.moveTo(45, y);
       ctx.lineTo(467, y);
       ctx.stroke();
+    }
+  } else if (room.id === 'digital-forensics') {
+    // DFIR timeline packets + hex/memory block map
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(22, 56, 468, 84);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(22, 56, 468, 84);
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '700 15px monospace';
+    ctx.fillText('TRACEBASE DFIR • PCAP / $MFT / MEMORY TRIAGE', 36, 86);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('STATUS: SYNTHETIC TRAINING EVIDENCE READY', 36, 118);
+
+    for (let i = 0; i < 16; i++) {
+      const barH = 26 + ((i * 29) % 108);
+      ctx.fillStyle = i % 4 === 0 ? '#22d3ee' : '#0284c7';
+      ctx.fillRect(28 + i * 29, 290 - barH, 18, barH);
     }
   } else {
     // Circular optical microscope eyepiece preview
@@ -1030,6 +1126,41 @@ function buildDetailedLabSuiteInterior(
       ocular.rotation.x = 0.55;
       group.add(ocular);
     });
+  } else if (room.id === 'digital-forensics') {
+    // Dual DFIR analyst monitors + forensic acquisition tower + server rack
+    [-0.44, 0.36].forEach((mx, idx) => {
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.075, 0.22, 16), darkMetalMat);
+      stand.position.set(mx, 1.03, -0.14);
+      group.add(stand);
+
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.44, 0.035), darkMetalMat);
+      monitor.position.set(mx, 1.32, -0.12);
+      monitor.rotation.y = idx === 0 ? 0.16 : -0.16;
+      group.add(monitor);
+
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.38), accentMat);
+      glow.position.set(mx + (idx === 0 ? 0.004 : -0.004), 1.32, -0.098);
+      glow.rotation.y = idx === 0 ? 0.16 : -0.16;
+      group.add(glow);
+    });
+
+    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.025, 0.18), darkMetalMat);
+    keyboard.position.set(-0.04, 0.935, 0.22);
+    group.add(keyboard);
+
+    const writeBlocker = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 0.18), accentMat);
+    writeBlocker.position.set(0.92, 0.955, 0.14);
+    group.add(writeBlocker);
+
+    // Tall 19-inch Forensic Server & Storage Rack along rear wall
+    const rack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.35, 0.72), darkMetalMat);
+    rack.position.set(1.85, 1.19, -2.15);
+    group.add(rack);
+    for (let b = 0; b < 6; b++) {
+      const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.035, 0.03), accentMat);
+      ledStrip.position.set(1.85, 0.55 + b * 0.3, -1.78);
+      group.add(ledStrip);
+    }
   } else {
     const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.38, 0.66), whiteLabMat);
     chassis.position.set(-0.24, 1.11, 0);
@@ -1276,12 +1407,12 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
   // Mutable camera & locomotion state shared with Three.js tick loop
   const navStateRef = useRef({
     pos: new THREE.Vector3(0, 1.72, 7.6),
-    targetPos: new THREE.Vector3(0, 1.72, 5.4) as THREE.Vector3 | null, // Smooth cinematic entrance glide
-    targetLookAt: new THREE.Vector3(0, 2.0, -12.5) as THREE.Vector3 | null,
+    targetPos: new THREE.Vector3(0, 1.72, 4.4) as THREE.Vector3 | null, // Smooth cinematic entrance glide
+    targetLookAt: new THREE.Vector3(0, 2.25, -19.8) as THREE.Vector3 | null,
     yaw: 0,
-    pitch: -0.02,
+    pitch: -0.01,
     targetYaw: 0,
-    targetPitch: -0.02,
+    targetPitch: -0.01,
     keys: {
       forward: false,
       backward: false,
@@ -1330,7 +1461,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
   );
 
   const teleportToReception = useCallback(() => {
-    teleportToWaypoint([0, 1.72, 5.6], [0, 2.0, -12.5]);
+    teleportToWaypoint([0, 1.72, 4.4], [0, 2.25, -19.8]);
   }, [teleportToWaypoint]);
 
   const teleportToPioneersWall = useCallback(() => {
@@ -1462,8 +1593,10 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     scene.environment = envTexture;
     pmremGenerator.dispose();
 
-    // Tighter near/far frustum (0.25..75) boosts depth-buffer precision 2.5x to prevent distant z-fighting
-    const camera = new THREE.PerspectiveCamera(62, width / height, 0.25, 75);
+    let disposed = false;
+
+    // Tighter near/far frustum (0.25..92) boosts depth-buffer precision to prevent distant z-fighting
+    const camera = new THREE.PerspectiveCamera(62, width / height, 0.25, 92);
     camera.rotation.order = 'YXZ';
     camera.position.copy(navStateRef.current.pos);
 
@@ -1473,13 +1606,13 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     scene.add(hemiLight);
 
     const sunLight = new THREE.DirectionalLight(0xffb46b, 3.2);
-    sunLight.position.set(8, 13, -20);
+    sunLight.position.set(8, 13, -26);
     if (!isSoftwareGl) {
       sunLight.castShadow = true;
       sunLight.shadow.mapSize.set(1024, 1024);
       sunLight.shadow.camera.near = 2;
-      sunLight.shadow.camera.far = 48;
-      const d = 18;
+      sunLight.shadow.camera.far = 58;
+      const d = 22;
       sunLight.shadow.camera.left = -d;
       sunLight.shadow.camera.right = d;
       sunLight.shadow.camera.top = d;
@@ -1488,11 +1621,15 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     }
     scene.add(sunLight);
 
-    // Central atrium warm-white overhead fill (replaces 3 heavy RectAreaLights + 4 room PointLights)
-    const ceilingLightZPositions = [4.2, -1.6, -8.4];
-    const atriumFillLight = new THREE.PointLight(0xf8fafc, 3.2, 28, 1.1);
-    atriumFillLight.position.set(0, 4.6, -4.5);
+    // Central atrium warm-white overhead fill + cool Digital Forensics Wing fill
+    const ceilingLightZPositions = [4.2, -1.6, -8.4, -15.2];
+    const atriumFillLight = new THREE.PointLight(0xf8fafc, 3.2, 34, 1.1);
+    atriumFillLight.position.set(0, 4.6, -6.5);
     scene.add(atriumFillLight);
+
+    const cyberWingFillLight = new THREE.PointLight(0xe0f2fe, 2.6, 20, 1.1);
+    cyberWingFillLight.position.set(0, 4.5, -15.6);
+    scene.add(cyberWingFillLight);
 
     // Track EVERY texture created during setup so unmount frees 100% of GPU VRAM
     const disposableTextures: THREE.Texture[] = [];
@@ -1500,7 +1637,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     // --- PROCEDURAL HIGH-RES TEXTURES ---
     const { map: floorMap, roughnessMap: floorRoughMap } = createMarbleFloorTextures(maxAnisotropy);
     const woodSlatTex = createWoodSlatTexture(maxAnisotropy);
-    const forenClueSignTex = createForenClueWallSignTexture(maxAnisotropy);
+    const forenClueSignTex = createForenClueWallSignTexture(maxAnisotropy, () => disposed);
     const skylineTex = createSunsetSkylineTexture(maxAnisotropy, 'golden');
     const screenTexLeft = createReceptionScreenTexture(maxAnisotropy, 'LAB TELEMETRY');
     const screenTexRight = createReceptionScreenTexture(maxAnisotropy, 'ACCESS CONTROL');
@@ -1578,31 +1715,32 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
 
     // --- ARCHITECTURAL SHELL ---
     // 1. Main Polished Marble Atrium Floor
-    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 30), floorMaterial);
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 38), floorMaterial);
     floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.set(0, 0, -5.5);
     floorMesh.receiveShadow = !isSoftwareGl;
     scene.add(floorMesh);
 
-    // Central illuminated brass floor spine leading from Entrance to Reception
+    // Central illuminated brass floor spine leading from Entrance through Lab Wing to Reception
     const centralGuideStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.16, 17.4),
+      new THREE.PlaneGeometry(0.16, 22.4),
       new THREE.MeshBasicMaterial({ color: 0xd4af37 })
     );
     centralGuideStrip.rotation.x = -Math.PI / 2;
-    centralGuideStrip.position.set(0, 0.02, -1.5);
+    centralGuideStrip.position.set(0, 0.02, -4.0);
     scene.add(centralGuideStrip);
 
     // 2. Coffered Ceiling with Structural Baffles & Linear LED Coves (cleanly stepped below y = 5.26)
     const ceilingMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(34, 30),
+      new THREE.PlaneGeometry(34, 38),
       new THREE.MeshStandardMaterial({ color: 0x090e1a, roughness: 0.58, metalness: 0.2 })
     );
     ceilingMesh.rotation.x = Math.PI / 2;
-    ceilingMesh.position.y = 5.26;
+    ceilingMesh.position.set(0, 5.26, -5.5);
     scene.add(ceilingMesh);
 
     // Architectural brass transverse ceiling ribs (span strictly between West & East corridor walls)
-    [-11.5, -5.0, 1.5, 7.2].forEach((beamZ) => {
+    [-18.3, -11.8, -5.0, 1.5, 7.2].forEach((beamZ) => {
       const beam = new THREE.Mesh(new THREE.BoxGeometry(13.28, 0.2, 0.24), darkFrameMat);
       beam.position.set(0, 5.15, beamZ);
       scene.add(beam);
@@ -1615,10 +1753,10 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     // Continuous linear warm-white LED ceiling coves along West & East corridor edges
     [-6.32, 6.32].forEach((coveX) => {
       const coveStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.08, 0.05, 22.0),
+        new THREE.BoxGeometry(0.08, 0.05, 29.0),
         new THREE.MeshBasicMaterial({ color: 0xfde68a })
       );
-      coveStrip.position.set(coveX, 5.16, -2.0);
+      coveStrip.position.set(coveX, 5.16, -5.4);
       scene.add(coveStrip);
     });
 
@@ -1645,7 +1783,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
       new THREE.PlaneGeometry(38, 15.5),
       new THREE.MeshBasicMaterial({ map: skylineTex })
     );
-    skylinePlane.position.set(0, 4.4, -18.5);
+    skylinePlane.position.set(0, 4.4, -25.3);
     scene.add(skylinePlane);
 
     // Subtle volumetric golden sun-shaft beams streaming from the panoramic sunset windows
@@ -1660,7 +1798,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     });
     [-7.8, 7.8].forEach((sx) => {
       const shaft = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 9.5), shaftMat);
-      shaft.position.set(sx * 0.68, 2.3, -9.8);
+      shaft.position.set(sx * 0.68, 2.3, -16.6);
       shaft.rotation.x = 0.62;
       shaft.rotation.y = sx < 0 ? 0.32 : -0.32;
       scene.add(shaft);
@@ -1679,42 +1817,42 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
 
     // North Executive Monument Wall + Flanking Mullioned Panoramic Curtain Walls
     const centerMonumentWall = new THREE.Mesh(new THREE.BoxGeometry(10.8, 5.25, 0.45), woodWallMat);
-    centerMonumentWall.position.set(0, 2.625, -13.5);
+    centerMonumentWall.position.set(0, 2.625, -20.3);
     centerMonumentWall.receiveShadow = !isSoftwareGl;
     scene.add(centerMonumentWall);
 
     [-5.45, 5.45].forEach((xCol) => {
       const col = new THREE.Mesh(new THREE.BoxGeometry(0.32, 5.25, 0.58), goldTrimMat);
-      col.position.set(xCol, 2.625, -13.48);
+      col.position.set(xCol, 2.625, -20.28);
       scene.add(col);
     });
 
     [-9.5, 9.5].forEach((winX) => {
       const winGlass = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 5.0), glassMat);
-      winGlass.position.set(winX, 2.6, -13.5);
+      winGlass.position.set(winX, 2.6, -20.3);
       scene.add(winGlass);
 
       // Curtain wall aluminum mullions
       [-2.0, 0, 2.0].forEach((mOffset) => {
         const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.1, 5.25, 0.14), darkFrameMat);
-        mullion.position.set(winX + mOffset, 2.625, -13.46);
+        mullion.position.set(winX + mOffset, 2.625, -20.26);
         scene.add(mullion);
       });
     });
 
-    // Backlit FORENCLUE Headquarters Wall Emblem & Lab Directory
+    // Backlit FORENCLUE Headquarters Wall Emblem & Lab Directory (elevated cleanly above reception monitors)
     const signBackingGlow = new THREE.Mesh(
-      new THREE.BoxGeometry(9.65, 3.62, 0.08),
+      new THREE.BoxGeometry(9.65, 3.48, 0.08),
       new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    signBackingGlow.position.set(0, 2.98, -13.23);
+    signBackingGlow.position.set(0, 3.2, -20.03);
     scene.add(signBackingGlow);
 
     const forenClueSignBoard = new THREE.Mesh(
-      new THREE.PlaneGeometry(9.5, 3.48),
+      new THREE.PlaneGeometry(9.5, 3.34),
       new THREE.MeshBasicMaterial({ map: forenClueSignTex })
     );
-    forenClueSignBoard.position.set(0, 2.98, -13.18);
+    forenClueSignBoard.position.set(0, 3.2, -19.98);
     scene.add(forenClueSignBoard);
 
     // South Entrance Wall — Hall of Forensic Science Pioneers Gallery
@@ -1841,7 +1979,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
 
     // --- GRAND RECEPTION DESK (strictly stacked non-overlapping Y segments) ---
     const receptionGroup = new THREE.Group();
-    receptionGroup.position.set(0, 0, -10.0);
+    receptionGroup.position.set(0, 0, -16.8);
 
     // 1. Gold plinth base (y: 0.00 .. 0.14)
     const deskGoldPlinth = new THREE.Mesh(new THREE.BoxGeometry(5.72, 0.14, 1.34), goldTrimMat);
@@ -1979,8 +2117,8 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     const planterPositions: [number, number][] = [
       [-5.3, 2.3],
       [5.3, 2.3],
-      [-5.3, -11.6],
-      [5.3, -11.6],
+      [-5.3, -18.4],
+      [5.3, -18.4],
     ];
     const foliageMat = new THREE.MeshStandardMaterial({
       color: 0x166534,
@@ -2010,19 +2148,19 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
       scene.add(planterGroup);
     });
 
-    // --- 4 LAB SUITES, GLASS WALLS, LABELED DOORS & 3D INSTRUMENTS ---
+    // --- 5 LAB SUITES (OPTICAL + DIGITAL FORENSICS WING), GLASS WALLS, LABELED DOORS & 3D INSTRUMENTS ---
     const doorInstances: DoorInstance[] = [];
     const interactableMeshes: THREE.Object3D[] = [];
 
-    const westOuterWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.25, 28), wallMat);
-    westOuterWall.position.set(-13.8, 2.625, -2.0);
+    const westOuterWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.25, 35.6), wallMat);
+    westOuterWall.position.set(-13.8, 2.625, -5.8);
     scene.add(westOuterWall);
 
-    const eastOuterWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.25, 28), wallMat);
-    eastOuterWall.position.set(13.8, 2.625, -2.0);
+    const eastOuterWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.25, 35.6), wallMat);
+    eastOuterWall.position.set(13.8, 2.625, -5.8);
     scene.add(eastOuterWall);
 
-    // Shared materials across all 4 lab interiors (eliminates duplicate shader compilations)
+    // Shared materials across all 5 lab interiors (eliminates duplicate shader compilations)
     const sharedLabAssets: SharedLabAssets = {
       metalMat: new THREE.MeshStandardMaterial({
         color: 0xe2e8f0,
@@ -2060,16 +2198,26 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
       frontCorridorWall.position.set(wallX, 2.625, 5.46);
       scene.add(frontCorridorWall);
 
-      // Center pier strictly between Lab 101/103 (-4.72) and Lab 102/104 (-5.28)
+      // Mid pier strictly between Lab 101/103 (-4.72) and Lab 102/104 (-5.28)
       const midCorridorPier = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.25, 0.54), woodWallMat);
       midCorridorPier.position.set(wallX, 2.625, -5.0);
       scene.add(midCorridorPier);
 
-      // Rear pier strictly between Lab 102/104 (-11.52) and North facade (-13.28)
+      // Cyber wing pier strictly between Lab 102/104 (-11.52) and rear section (-12.08)
+      const cyberWingPier = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.25, 0.54), woodWallMat);
+      cyberWingPier.position.set(wallX, 2.625, -11.8);
+      scene.add(cyberWingPier);
+
+      // Rear pier strictly between Digital Forensics Wing (-18.32) and North facade (-20.08)
       const rearCorridorPier = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.25, 1.74), woodWallMat);
-      rearCorridorPier.position.set(wallX, 2.625, -12.4);
+      rearCorridorPier.position.set(wallX, 2.625, -19.2);
       scene.add(rearCorridorPier);
     });
+
+    // East rear bay opposite LAB 105 (z: -18.32 .. -12.08) — architectural walnut corridor wall (no extra door)
+    const eastCyberGalleryWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.25, 6.24), woodWallMat);
+    eastCyberGalleryWall.position.set(6.8, 2.625, -15.2);
+    scene.add(eastCyberGalleryWall);
 
     LAB_ROOMS.forEach((room) => {
       const isWest = room.wing === 'west';
@@ -2460,7 +2608,6 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
     resizeObserver.observe(mountEl);
 
     // --- PACED ANIMATION LOOP ---
-    let disposed = false;
     let rafId = 0;
     const gl = renderer.getContext();
 
@@ -2554,16 +2701,22 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
 
         // Main atrium architectural collision clamping (allowing doorway walk-in)
         if (!insideDoorwayThreshold) {
-          const nearDoorZ =
-            Math.abs(state.pos.z - -1.6) < 0.9 || Math.abs(state.pos.z - -8.4) < 0.9;
-          const xLimit = nearDoorZ ? 6.5 : 5.75;
-          state.pos.x = THREE.MathUtils.clamp(state.pos.x, -xLimit, xLimit);
-          state.pos.z = THREE.MathUtils.clamp(state.pos.z, -12.0, 8.2);
+          const nearWestDoorZ =
+            Math.abs(state.pos.z - -1.6) < 0.9 ||
+            Math.abs(state.pos.z - -8.4) < 0.9 ||
+            Math.abs(state.pos.z - -15.2) < 0.9;
+          const nearEastDoorZ =
+            Math.abs(state.pos.z - -1.6) < 0.9 ||
+            Math.abs(state.pos.z - -8.4) < 0.9;
+          const minX = nearWestDoorZ ? -6.5 : -5.75;
+          const maxX = nearEastDoorZ ? 6.5 : 5.75;
+          state.pos.x = THREE.MathUtils.clamp(state.pos.x, minX, maxX);
+          state.pos.z = THREE.MathUtils.clamp(state.pos.z, -18.8, 8.2);
         }
 
-        // Reception desk bounding collision (x: [-3.2, 3.2], z: [-10.9, -8.8])
-        if (state.pos.z < -8.7 && state.pos.z > -11.1 && Math.abs(state.pos.x) < 3.25) {
-          state.pos.z = -8.7;
+        // Reception desk bounding collision (x: [-3.25, 3.25], z: [-17.9, -15.5])
+        if (state.pos.z < -15.5 && state.pos.z > -17.9 && Math.abs(state.pos.x) < 3.25) {
+          state.pos.z = -15.5;
         }
 
         // Central DNA vitrine circular collision (centered at 0, -4.9, radius 1.55)
@@ -3260,7 +3413,7 @@ export const ForenClueOffice3D: React.FC<ForenClueOffice3DProps> = ({
 
           {!dockCollapsed && (
             <div className="mt-2.5 pt-2.5 border-t border-slate-800 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
-              <div className="grid grid-cols-5 gap-1.5 flex-1">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 flex-1">
                 <button
                   type="button"
                   onClick={teleportToReception}

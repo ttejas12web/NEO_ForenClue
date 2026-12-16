@@ -8,6 +8,8 @@ export interface QuizQuestion {
   image?: string;
   imageCaption?: string;
   hint?: string;
+  difficulty?: 'Beginner' | 'Moderate' | 'Advanced';
+  questionFormat?: string;
 }
 
 export interface QuizPrizePool {

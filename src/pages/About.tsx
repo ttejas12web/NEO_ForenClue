@@ -180,15 +180,6 @@ export default function About() {
         "Managing Director of ForenClue",
         "Forensic Science & Operations"
       ]
-    },
-    {
-      name: "Punam Gadade",
-      role: "Chief Technology Officer (CTO)",
-      image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk5LmpFNaR2YN6ZCUpVLvfWnJimYXwbrNtK9ztFDyfAD2frVDHHplRgN1_KZXjeh2RCHd40Q8EY2y3Qfygkw-wgZeK7rirHtRD-xL-JdW-FD7k0hsm8RSYWZc4gZvYOGkw1iZdp2J0MXzNmuma9_HEFdJMmN3tjmeTEEnbBDbKuMhVIr2xvVLdHN5u7CA/s1600/image.png",
-      points: [
-        "Chief Technology Officer of ForenClue",
-        "Tech Professional"
-      ]
     }
   ];
 
@@ -286,16 +277,6 @@ export default function About() {
         },
         {
           '@type': 'Person',
-          '@id': 'https://forenclue.in/about#punam-gadade',
-          name: 'Punam Gadade',
-          jobTitle: 'Chief Technology Officer (CTO)',
-          description: 'Chief Technology Officer (CTO) and Tech Professional at ForenClue.',
-          image:
-            'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk5LmpFNaR2YN6ZCUpVLvfWnJimYXwbrNtK9ztFDyfAD2frVDHHplRgN1_KZXjeh2RCHd40Q8EY2y3Qfygkw-wgZeK7rirHtRD-xL-JdW-FD7k0hsm8RSYWZc4gZvYOGkw1iZdp2J0MXzNmuma9_HEFdJMmN3tjmeTEEnbBDbKuMhVIr2xvVLdHN5u7CA/s1600/image.png',
-          worksFor: { '@id': 'https://forenclue.in/#organization' },
-        },
-        {
-          '@type': 'Person',
           '@id': 'https://forenclue.in/about#rajat-pithadia',
           name: 'Rajat Pithadia',
           jobTitle: 'Academic Mentor & Editorial Reviewer',
@@ -315,7 +296,7 @@ export default function About() {
       <SEO
         title="About ForenClue – Mission, Team & Academic Mentors"
         description="Learn about ForenClue, an MSME Udyam registered forensic science education platform in Pune, India. Review our editorial standards, leadership team, and mentor."
-        keywords="about forenclue, forenclue pune, forenclue founders, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia, forensic science edtech india, forensic editorial standards"
+        keywords="about forenclue, forenclue pune, forenclue founders, tejas tapse, ayush gaikwad, pranav kale patil, rajat pithadia, forensic science edtech india, forensic editorial standards"
         canonicalPath="/about"
         pageType="AboutPage"
         image="https://forenclue.in/og/about.png"
@@ -330,7 +311,7 @@ export default function About() {
           },
           {
             question: "Who are the leaders and founders of ForenClue?",
-            answer: "ForenClue is led by Founder & CEO Tejas Tapse, Co-Founder Ayush Gaikwad, Managing Director (MD) Pranav Kale Patil, and Chief Technology Officer (CTO) Punam Gadade."
+            answer: "ForenClue is led by Founder & CEO Tejas Tapse, Co-Founder Ayush Gaikwad, and Managing Director (MD) Pranav Kale Patil."
           },
           {
             question: "Who are the Academic Mentors at ForenClue?",
@@ -475,7 +456,7 @@ export default function About() {
       >
         <h2 className="text-3xl font-heading font-black mb-12 text-center">Meet Our Leadership Team</h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center max-w-5xl mx-auto">
           {team.map((member, i) => (
             <TeamCard key={i} member={member} index={i} />
           ))}

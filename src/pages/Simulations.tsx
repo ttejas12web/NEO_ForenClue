@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Microscope, Columns3, Beaker, ArrowRight, Eye, BookOpen, CheckCircle2, Building2, LayoutGrid } from 'lucide-react';
+import { Microscope, Columns3, Beaker, ArrowRight, Eye, BookOpen, CheckCircle2, Building2, LayoutGrid, Terminal } from 'lucide-react';
 import { SEO } from '@/components/layout/SEO';
 import { ForenClueOffice3D } from '@/components/laboratory/ForenClueOffice3D';
 
@@ -44,6 +44,16 @@ const SIMULATIONS = [
     color: 'text-warning',
     bg: 'bg-warning/10',
     path: '/simulations/spectrophotometer'
+  },
+  {
+    id: 'digital_forensics',
+    roomCode: 'LAB 105 • DIGITAL FORENSICS WING',
+    title: 'Digital Forensics Lab (Tracebase DFIR)',
+    description: 'Master progressive guided cyber forensics rooms covering PCAP traffic timelines, Windows event & registry artifacts, memory snapshots, and the interactive Cold Boot 3D hardware room.',
+    icon: Terminal,
+    color: 'text-sky-400',
+    bg: 'bg-sky-500/10',
+    path: '/simulations/digital-forensics'
   }
 ];
 
@@ -54,8 +64,8 @@ export default function Simulations() {
     <div className="container mx-auto px-4 py-12 max-w-7xl space-y-12">
       <SEO
         title="3D Virtual Forensic Science Labs & Simulators"
-        description="Explore the 3D ForenClue Headquarters and walk into dedicated virtual forensic laboratories including Stereo Microscope, Comparison Microscope, Compound Microscope, and UV-Vis Spectrophotometer rooms."
-        keywords="virtual forensic lab, 3d forenclue office, 3d microscope simulator, spectrophotometer lab simulation, comparison microscope ballistics, stereo microscope forensics, forenclue simulations"
+        description="Explore the 3D ForenClue Headquarters and walk into dedicated virtual forensic laboratories including Stereo Microscope, Comparison Microscope, Compound Microscope, UV-Vis Spectrophotometer, and Digital Forensics Lab rooms."
+        keywords="virtual forensic lab, 3d forenclue office, 3d microscope simulator, spectrophotometer lab simulation, digital forensics virtual lab, comparison microscope ballistics, stereo microscope forensics, forenclue simulations"
         canonicalPath="/simulations"
         type="collection"
         pageType="CollectionPage"
@@ -95,11 +105,12 @@ export default function Simulations() {
                 3D Virtual <span className="text-info">Laboratory</span>
               </h1>
               <p className="text-text-muted text-sm sm:text-base leading-relaxed">
-                Walk through the full-screen 3D ForenClue Executive Office or directly launch any of the four laboratory rooms below—{' '}
+                Walk through the full-screen 3D ForenClue Executive Office or directly launch any of the five laboratory rooms below—{' '}
                 <strong className="text-text-main">Stereo Microscope</strong>,{' '}
                 <strong className="text-text-main">Comparison Microscope</strong>,{' '}
-                <strong className="text-text-main">Compound Microscope</strong>, and{' '}
-                <strong className="text-text-main">UV-Vis Spectrophotometer</strong>.
+                <strong className="text-text-main">Compound Microscope</strong>,{' '}
+                <strong className="text-text-main">UV-Vis Spectrophotometer</strong>, and{' '}
+                <strong className="text-text-main">Digital Forensics Lab</strong>.
               </p>
             </div>
 
@@ -162,7 +173,7 @@ export default function Simulations() {
         <p className="text-sm sm:text-base text-text-muted leading-relaxed">
           In university forensic science programs (B.Sc. and M.Sc. Forensic Science) and national competitive examinations (UGC-NET Paper II Code 82 and FACT), practical familiarity with optical and spectroscopic instrumentation is essential. Each ForenClue virtual workstation simulates authentic physical controls—including coarse/fine focal depth-of-field physics, dual-stage optical magnification, cuvette blank zeroing, and monochromator wavelength scanning—paired with comprehensive written laboratory guides covering mathematical principles, ISO/IEC 17025 calibration protocols, and court admissibility criteria.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="flex items-start gap-3 text-sm text-text-main">
             <CheckCircle2 size={18} className="text-info shrink-0 mt-0.5" />
             <span><strong>Optical Microscopy Suite:</strong> Abbe resolution limit, Köhler illumination, trichological Medullary Index, diatom acid digestion, and split-field ballistic striation matching.</span>
@@ -170,6 +181,10 @@ export default function Simulations() {
           <div className="flex items-start gap-3 text-sm text-text-main">
             <CheckCircle2 size={18} className="text-warning shrink-0 mt-0.5" />
             <span><strong>Analytical Spectrophotometry:</strong> Beer-Lambert Law quantitative derivation, Holmium Oxide wavelength verification, CO-oximetry, and questioned ink dye profiling.</span>
+          </div>
+          <div className="flex items-start gap-3 text-sm text-text-main">
+            <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
+            <span><strong>Digital &amp; Cyber Forensics:</strong> Hardware write blocking, cryptographic parity, NTFS $MFT &amp; email headers, Volatility memory dumps, SQLite WAL, and PCAP entropy.</span>
           </div>
         </div>
       </article>

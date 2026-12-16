@@ -7,6 +7,7 @@ import { Quiz, QuizAttempt, LeaderboardEntry, QuizRegistration, EnrolledParticip
 import { CHEILOSCOPY_QUESTIONS } from '@/data/cheiloscopyQuestions';
 import { BLOOD_STAIN_QUESTIONS } from '@/data/bloodStainQuestions';
 import { FORENSIC_MEDICINE_QUESTIONS } from '@/data/forensicMedicineQuestions';
+import { DIGITAL_FORENSICS_QUESTIONS } from '@/data/digitalForensicsQuestions';
 
 const QUIZZES_COLLECTION = 'quizzes';
 const ATTEMPTS_COLLECTION = 'quizAttempts';
@@ -14,6 +15,31 @@ const REGISTRATIONS_COLLECTION = 'quizRegistrations';
 
 // Initial sample quizzes for seed fallback
 export const SAMPLE_QUIZZES: Quiz[] = [
+  {
+    id: 'weekly-challenge-digital-forensics-2026-12-20',
+    title: 'Upcoming Challenge: Digital Forensics & Cybercrime Investigation',
+    description: 'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63).',
+    category: 'Digital Forensics & Cybercrime',
+    isWeeklyChallenge: true,
+    scheduledStartTime: '2026-12-20T13:30:00.000Z',
+    scheduledEndTime: '2026-12-20T14:05:00.000Z',
+    durationMinutes: 35,
+    totalPoints: 250,
+    passingScore: 150,
+    enrolledUserIds: [],
+    isEnrollmentOpen: true,
+    isPaid: false,
+    price: 0,
+    enableTabSwitchDetection: true,
+    status: 'published',
+    createdBy: 'ForenClue Cyber Forensics Division',
+    createdAt: '2026-12-13T12:00:00.000Z',
+    thumbnail: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
+    coverImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
+    bannerImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
+    questions: DIGITAL_FORENSICS_QUESTIONS
+  },
   {
     id: 'weekly-challenge-forensic-medicine-2026-11-05',
     title: 'Weekly Challenge: Fundamentals of Forensic Medicine',
@@ -380,6 +406,20 @@ function applyQuizOverrides(quiz: Quiz): Quiz {
     quiz.totalPoints = 250;
     quiz.passingScore = quiz.passingScore || 150;
     quiz.questions = FORENSIC_MEDICINE_QUESTIONS;
+    quiz.enrolledUserIds = Array.isArray(quiz.enrolledUserIds) ? quiz.enrolledUserIds : [];
+  } else if (quiz.id === 'weekly-challenge-digital-forensics-2026-12-20') {
+    quiz.description =
+      'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63).';
+    quiz.isWeeklyChallenge = quiz.isWeeklyChallenge ?? true;
+    quiz.isEnrollmentOpen = quiz.isEnrollmentOpen ?? true;
+    quiz.isPaid = false;
+    quiz.price = 0;
+    quiz.scheduledStartTime = quiz.scheduledStartTime || '2026-12-20T13:30:00.000Z';
+    quiz.scheduledEndTime = quiz.scheduledEndTime || '2026-12-20T14:05:00.000Z';
+    quiz.durationMinutes = quiz.durationMinutes || 35;
+    quiz.totalPoints = 250;
+    quiz.passingScore = quiz.passingScore || 150;
+    quiz.questions = DIGITAL_FORENSICS_QUESTIONS;
     quiz.enrolledUserIds = Array.isArray(quiz.enrolledUserIds) ? quiz.enrolledUserIds : [];
   }
   return quiz;

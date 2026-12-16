@@ -120,7 +120,7 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSEOConfig> = {
     description:
       'Learn about ForenClue, an MSME Udyam registered forensic science education platform in Pune, India. Meet our founders, leadership team, and academic mentor.',
     keywords:
-      'about forenclue, forenclue pune, forenclue team, forensic science platform india, tejas tapse, ayush gaikwad, pranav kale patil, punam gadade, rajat pithadia',
+      'about forenclue, forenclue pune, forenclue team, forensic science platform india, tejas tapse, ayush gaikwad, pranav kale patil, rajat pithadia',
     image: 'https://forenclue.in/og/about.png',
     type: 'website',
     pageType: 'AboutPage',
@@ -237,6 +237,18 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSEOConfig> = {
     type: 'software',
     canonicalPath: '/simulations/spectrophotometer',
     badge: 'Analytical Chemistry Lab',
+    tag: 'VIRTUAL LAB',
+  },
+  '/simulations/digital-forensics': {
+    title: '3D Digital Forensics & Cybercrime Virtual Lab | ForenClue',
+    description:
+      'Train from beginner write-blocking and hex signatures to NTFS $MFT timestomping, Volatility memory trees, SQLite WAL, and PCAP entropy in our 3D Digital Forensics Lab.',
+    keywords:
+      'digital forensics virtual lab, 3d forensic workstation, write blocker simulator, volatility memory lab, ntfs mft forensics, sqlite wal forensics, forenclue cyber lab',
+    image: 'https://forenclue.in/og/simulations.png',
+    type: 'software',
+    canonicalPath: '/simulations/digital-forensics',
+    badge: '3D Cyber Forensics Suite',
     tag: 'VIRTUAL LAB',
   },
   '/employees': {

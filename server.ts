@@ -13,6 +13,21 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 import { COURSES } from './src/constants';
 import { formatPolicySafeCaseTitle } from './src/data/caseSources';
+import {
+  claimFirstRunAdminPasscode,
+  createAdminRoom,
+  getEvidenceFile,
+  getPublicRoomBySlug,
+  getTracebaseAdminAuthStatus,
+  listAdminRooms,
+  listPublicRooms,
+  sanitizeFilename,
+  sanitizeSlug,
+  updateAdminRoom,
+  validateRoomSubmission,
+  verifyPasscodeAndCreateSession,
+  verifyTracebaseSessionToken,
+} from './server/tracebaseStore';
 
 const __filename = typeof process !== 'undefined' && process.argv[1] ? process.argv[1] : '';
 const currentDir = typeof __dirname !== 'undefined' ? __dirname : (typeof process !== 'undefined' ? process.cwd() : '');
@@ -1640,6 +1655,153 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
     }
   });
 
+  // ============================================================================
+  // TRACEBASE DFIR LAB API (Simulated Training Rooms & Server Validation)
+  // ============================================================================
+  const TRACEBASE_ADMIN_EMAILS = new Set([
+    'ayushgaikwad7050@gmail.com',
+    'ayushgaikwad705o@gmail.com',
+    'webcreator500@gmail.com',
+    'forenclue@gmail.com',
+    'ttapse12@gmail.com',
+  ]);
+  const TRACEBASE_ADMIN_UIDS = new Set([
+    'PLvOz5Ah9CgKuhlhcNnIyVte0Dl1',
+    'mz4nA7KKI5YiyvzrXMUQL6Nig7a2',
+    'jfVmtdHZyJUN7DGrYZoWZXI9BRF2',
+    'ePqdFRGvRVM8NMZX1zCLSC9ejGx2',
+  ]);
+
+  async function isAuthorizedTracebaseAdmin(req: express.Request): Promise<boolean> {
+    const authHeader = String(req.headers.authorization || '').trim();
+    if (!authHeader.startsWith('Bearer ')) return false;
+    const token = authHeader.slice('Bearer '.length).trim();
+    if (!token) return false;
+
+    if (verifyTracebaseSessionToken(token)) {
+      return true;
+    }
+
+    try {
+      getDbAdmin();
+      const decoded = await admin.auth().verifyIdToken(token);
+      const email = String(decoded.email || '').trim().toLowerCase();
+      if (decoded.uid && TRACEBASE_ADMIN_UIDS.has(decoded.uid)) return true;
+      if (email && TRACEBASE_ADMIN_EMAILS.has(email)) return true;
+    } catch {
+      return false;
+    }
+    return false;
+  }
+
+  app.get('/api/tracebase/rooms', (_req, res) => {
+    try {
+      return res.json({ rooms: listPublicRooms() });
+    } catch (err: any) {
+      return res.status(500).json({ error: err?.message || 'Failed to load rooms.' });
+    }
+  });
+
+  app.get('/api/tracebase/rooms/:slug', (req, res) => {
+    const slug = sanitizeSlug(req.params.slug);
+    const room = getPublicRoomBySlug(slug);
+    if (!room) {
+      return res.status(404).json({ error: 'Training room not found.' });
+    }
+    return res.json({ room });
+  });
+
+  app.get('/api/tracebase/rooms/:slug/evidence/:filename', (req, res) => {
+    const slug = sanitizeSlug(req.params.slug);
+    const safeFilename = sanitizeFilename(req.params.filename);
+    if (!safeFilename) {
+      return res.status(400).json({ error: 'Invalid evidence filename.' });
+    }
+    const file = getEvidenceFile(slug, safeFilename);
+    if (!file) {
+      return res.status(404).json({ error: 'Synthetic evidence file not found.' });
+    }
+
+    const mime = file.format === 'json' ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8';
+    res.setHeader('Content-Type', mime);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (req.query.download === '1' || req.query.download === 'true') {
+      res.setHeader('Content-Disposition', `attachment; filename="${file.filename}"`);
+    }
+    return res.send(file.content);
+  });
+
+  app.post('/api/tracebase/rooms/:slug/validate', (req, res) => {
+    const slug = sanitizeSlug(req.params.slug);
+    const targetType = req.body?.targetType === 'challenge' ? 'challenge' : 'task';
+    const taskId = typeof req.body?.taskId === 'string' ? req.body.taskId : undefined;
+    const answer = typeof req.body?.answer === 'string' ? req.body.answer : '';
+
+    const result = validateRoomSubmission(slug, { targetType, taskId, answer });
+    if (!result.found) {
+      return res.status(404).json({ error: result.feedback });
+    }
+    return res.json({
+      correct: result.correct,
+      feedback: result.feedback,
+      explanation: result.explanation,
+    });
+  });
+
+  app.get('/api/tracebase/admin/status', (_req, res) => {
+    return res.json(getTracebaseAdminAuthStatus());
+  });
+
+  app.post('/api/tracebase/admin/auth', (req, res) => {
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+    const result = verifyPasscodeAndCreateSession(passcode);
+    if (!result.ok) {
+      return res.status(401).json({ error: result.error || 'Authentication failed.' });
+    }
+    return res.json({ token: result.token, expiresAt: result.expiresAt });
+  });
+
+  app.post('/api/tracebase/admin/claim', (req, res) => {
+    const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+    const result = claimFirstRunAdminPasscode(passcode);
+    if (!result.ok) {
+      return res.status(400).json({ error: result.error || 'Could not set admin passcode.' });
+    }
+    return res.json({ token: result.token, expiresAt: result.expiresAt });
+  });
+
+  app.get('/api/tracebase/admin/rooms', async (req, res) => {
+    if (!(await isAuthorizedTracebaseAdmin(req))) {
+      return res.status(401).json({ error: 'Admin authentication required.' });
+    }
+    return res.json({ rooms: listAdminRooms() });
+  });
+
+  app.post('/api/tracebase/admin/rooms', async (req, res) => {
+    if (!(await isAuthorizedTracebaseAdmin(req))) {
+      return res.status(401).json({ error: 'Admin authentication required.' });
+    }
+    try {
+      const created = createAdminRoom(req.body);
+      return res.status(201).json({ room: created });
+    } catch (err: any) {
+      return res.status(400).json({ error: err?.message || 'Failed to create room.' });
+    }
+  });
+
+  app.put('/api/tracebase/admin/rooms/:slug', async (req, res) => {
+    if (!(await isAuthorizedTracebaseAdmin(req))) {
+      return res.status(401).json({ error: 'Admin authentication required.' });
+    }
+    try {
+      const slug = sanitizeSlug(req.params.slug);
+      const updated = updateAdminRoom(slug, req.body);
+      return res.json({ room: updated });
+    } catch (err: any) {
+      const status = /not found/i.test(err?.message || '') ? 404 : 400;
+      return res.status(status).json({ error: err?.message || 'Failed to update room.' });
+    }
+  });
 
   // Vite middleware for development or static file server for production
   let viteDevServer: any = null;
@@ -1827,6 +1989,9 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
                 } else if (quizId.includes('weekly-challenge-2')) {
                   quizTitle = 'Digital Forensics & Malware Analysis';
                   quizDesc = 'Assess your expertise in digital forensics, volatile memory analysis, and malware identification.';
+                } else if (quizId.includes('weekly-challenge-digital-forensics')) {
+                  quizTitle = 'Upcoming Challenge: Digital Forensics & Cybercrime Investigation';
+                  quizDesc = '25-question syllabus challenge (10 Beginner, 10 Moderate, 5 Advanced) covering RFC 3227, NTFS $MFT, Volatility RAM forensics, flowcharts, hex carving, IT Act 2000 & BSA 2023.';
                 }
               }
             } catch(e) { /* ignore preview fetch errors */ }
@@ -1934,6 +2099,16 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           summary = 'Interactive 3D UV-Visible Spectrophotometer virtual lab and forensic chemistry manual covering Beer-Lambert Law, wavelength calibration, CO-oximetry, and ink analysis.';
           image = '/images/og/spectrophotometer.png';
         }
+        else if (cleanPath === '/simulations/cold-boot' || cleanPath === '/tracebase/cold-boot') {
+          title = 'Tracebase: Cold Boot — 3D Digital Forensics Training Room';
+          summary = 'Interactive 3D digital forensics training workbench: inspect computer components, install them into compatible chassis slots, boot the recovery console, and verify synthetic evidence.';
+          image = '/images/og/simulation.png';
+        }
+        else if (cleanPath === '/simulations/digital-forensics' || cleanPath === '/tracebase' || cleanPath.startsWith('/tracebase/')) {
+          title = 'Tracebase DFIR Lab — Guided Digital Forensics Training Rooms';
+          summary = 'Learn digital forensics through guided investigation rooms with synthetic packet timelines, Windows logs, memory snapshots, and 3D hardware labs.';
+          image = '/images/og/simulation.png';
+        }
         else if (cleanPath === '/certificate') {
           image = '/images/og/certificate.png';
           if (req.query.id || req.query.code) {
@@ -2002,35 +2177,37 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
           summary = "Discover ForenClue, India's MSME Udyam registered Forensic Science & Cybersecurity EdTech platform headquartered in Pune, Maharashtra. Meet our leadership team and academic review board.";
           image = '/images/og/about.png';
         }
-        else if (cleanPath === '/courses') {
+        else if (cleanPath === '/courses' || cleanPath.startsWith('/courses/')) {
           image = '/images/og/courses.png';
-          if (req.query.id || req.query.course) {
-            const courseId = Number(req.query.id || req.query.course);
+          const pathCourseSeg = cleanPath.startsWith('/courses/') ? cleanPath.split('/')[2] : '';
+          const rawCourseKey = String(pathCourseSeg || req.query.id || req.query.course || '').trim();
+          const courseId = rawCourseKey.toUpperCase() === 'FT2601' ? 7 : Number(rawCourseKey);
+          if (rawCourseKey && !isNaN(courseId)) {
             try {
               const dbAdmin = getDbAdmin();
               const courseDocs = await dbAdmin.collection('courses').where('id', '==', courseId).get();
               if (!courseDocs.empty) {
-                  const data = courseDocs.docs[0].data();
-                  if (data) {
-                    title = data.title ? `${data.title} | ForenClue` : title;
-                    summary = data.description || summary;
-                    if (data.thumbnail) image = data.thumbnail;
-                    else if (data.image) image = data.image;
-                  }
+                const data = courseDocs.docs[0].data();
+                if (data) {
+                  title = data.title ? `${data.title} | ForenClue` : title;
+                  summary = data.description || summary;
+                  if (data.thumbnail) image = data.thumbnail;
+                  else if (data.image) image = data.image;
+                }
               } else {
-                 throw new Error("not found in db");
+                throw new Error("not found in db");
               }
             } catch (e) {
-               try {
-                 const course = COURSES.find(c => c.id === courseId);
-                 if (course) {
-                   title = course.title ? `${course.title} | ForenClue` : title;
-                   summary = course.description || summary;
-                   if (course.thumbnail) image = course.thumbnail;
-                 }
-               } catch (fallbackErr) {
-                 console.warn("Could not load dynamic constants fallback", fallbackErr);
-               }
+              try {
+                const course = COURSES.find(c => c.id === courseId);
+                if (course) {
+                  title = course.title ? `${course.title} | ForenClue` : title;
+                  summary = course.description || summary;
+                  if (course.thumbnail) image = course.thumbnail;
+                }
+              } catch (fallbackErr) {
+                console.warn("Could not load dynamic constants fallback", fallbackErr);
+              }
             }
           } else {
             title = 'Forensic Science Courses & Training | ForenClue';
@@ -2199,7 +2376,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
       } else if (cleanPath === '/ebooks' && req.query.id) {
         canonicalPath = `/ebooks?id=${encodeURIComponent(String(req.query.id))}`;
       } else if (cleanPath === '/courses' && req.query.id) {
-        canonicalPath = `/courses?id=${encodeURIComponent(String(req.query.id))}`;
+        canonicalPath = `/courses/${encodeURIComponent(String(req.query.id))}`;
       }
       const absoluteUrl = canonicalPath === '/' ? `${canonicalOrigin}/` : `${canonicalOrigin}${canonicalPath}`;
 
@@ -2438,10 +2615,10 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
 <section><h2>Comprehensive Directory of B.Sc. &amp; M.Sc. Forensic Science Institutions in India</h2><p>Compare central universities, National Forensic Sciences University (NFSU) campuses, state government institutes of forensic science, and NAAC-accredited private universities across Delhi NCR, Maharashtra, Karnataka, Gujarat, Punjab, Uttar Pradesh, Tamil Nadu, and Telangana. Filter institutions by annual tuition fees, entrance exam (NFAT, CUET-UG, CUET-PG), ownership type, and specialization tracks.</p></section>
 <section><h2>Admissions &amp; Career Planning Guidance</h2><p>Review typical eligibility criteria, laboratory infrastructure benchmarks, government FSL recruitment pathways, and budget-friendly M.Sc. Forensic Science programs under ₹50,000 per year.</p></section>`;
         }
-        if (routePath === '/courses') {
+        if (routePath === '/courses' || routePath.startsWith('/courses/')) {
           return `<h1>${escapeHTML(headingText)}</h1>
 <p>${escapeHTML(leadSummary)}</p>
-<section><h2>Structured Forensic Curriculum Led by Academic Faculty</h2><p>ForenClue courses combine modular video lectures, syllabus breakdowns, downloadable reference notes, and verifiable completion certificates. Programs cover Forensic Toxicology (FT2601), Criminalistics, Digital Forensics, and Crime Scene Investigation protocols aligned with Indian university syllabi and UGC-NET Forensic Science standards.</p></section>`;
+<section><h2>Structured Forensic Curriculum Led by Academic Faculty</h2><p>ForenClue courses combine modular self-paced research guides, interactive forensic calculators, syllabus breakdowns, AutoCheck quizzes, and cryptographically verifiable completion certificates. Flagship programs include the Certificate Course in Forensic Toxicology (Course Code: FT2601) instructed by Mr. Rajat Pithadia (Assistant Professor, Parul University &amp; Wiley Author), aligned with Indian university syllabi and UGC-NET Forensic Science standards.</p></section>`;
         }
         if (routePath === '/ebooks' || routePath === '/library' || routePath === '/files' || routePath === '/resources') {
           return `<h1>${escapeHTML(headingText)}</h1>
