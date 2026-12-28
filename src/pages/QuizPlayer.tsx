@@ -987,10 +987,16 @@ export default function QuizPlayer() {
             ) : quiz.isEnrollmentOpen !== false ? (
               <button
                 type="button"
-                onClick={() => user && enrollInQuiz(quiz.id, user.uid).then(() => loadQuiz(quiz.id))}
+                onClick={() => {
+                  if (!user) {
+                    navigate('/login', { state: { from: location } });
+                    return;
+                  }
+                  enrollInQuiz(quiz.id, user.uid).then(() => loadQuiz(quiz.id));
+                }}
                 className="w-full bg-warning hover:bg-warning-dark text-crust font-black text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all cursor-pointer shadow-lg shadow-warning/20"
               >
-                Enroll Now
+                {user ? 'Enroll Free Now' : 'Sign In to Enroll Free'}
               </button>
             ) : (
               <div className="p-4 rounded-2xl bg-surface/50 border border-white/5 text-text-muted font-bold text-sm flex items-center justify-center gap-2">

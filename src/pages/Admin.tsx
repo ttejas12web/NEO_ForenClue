@@ -1957,9 +1957,13 @@ export default function Admin() {
       };
 
       if (newQuizForm.scheduledStartTime) {
-        payload.scheduledStartTime = new Date(newQuizForm.scheduledStartTime).toISOString();
+        const startDate = new Date(newQuizForm.scheduledStartTime);
+        payload.scheduledStartTime = startDate.toISOString();
+        const durationMins = Number(newQuizForm.durationMinutes) || 15;
+        payload.scheduledEndTime = new Date(startDate.getTime() + durationMins * 60000).toISOString();
       } else {
         payload.scheduledStartTime = '';
+        payload.scheduledEndTime = '';
       }
 
       if (editingQuizId) {

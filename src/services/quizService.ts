@@ -18,11 +18,11 @@ export const SAMPLE_QUIZZES: Quiz[] = [
   {
     id: 'weekly-challenge-digital-forensics-2026-12-20',
     title: 'Upcoming Challenge: Digital Forensics & Cybercrime Investigation',
-    description: 'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63).',
+    description: 'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63). Free to enter — live on 1 Jan 2027 at 7:00 PM IST.',
     category: 'Digital Forensics & Cybercrime',
     isWeeklyChallenge: true,
-    scheduledStartTime: '2026-12-20T13:30:00.000Z',
-    scheduledEndTime: '2026-12-20T14:05:00.000Z',
+    scheduledStartTime: '2027-01-01T13:30:00.000Z',
+    scheduledEndTime: '2027-01-01T14:05:00.000Z',
     durationMinutes: 35,
     totalPoints: 250,
     passingScore: 150,
@@ -303,29 +303,42 @@ export const SAMPLE_QUIZZES: Quiz[] = [
   }
 ];
 
+// Safely parse ISO strings, numbers, Date objects, or Firestore Timestamps into epoch ms
+function toValidMs(value: unknown): number {
+  if (!value) return 0;
+  if (typeof value === 'object' && value !== null && 'toDate' in value && typeof (value as { toDate?: unknown }).toDate === 'function') {
+    const d = (value as { toDate: () => Date }).toDate();
+    return d instanceof Date && !Number.isNaN(d.getTime()) ? d.getTime() : 0;
+  }
+  const ms = new Date(value as string | number | Date).getTime();
+  return Number.isNaN(ms) ? 0 : ms;
+}
+
 // Helper to check if a weekly challenge has completed/passed its scheduled date and time
 export function isWeeklyChallengeExpired(quiz: Quiz): boolean {
   if (!quiz.isWeeklyChallenge) return false;
-  if (!quiz.scheduledStartTime && !quiz.scheduledEndTime) return false;
+  const startMs = toValidMs(quiz.scheduledStartTime);
+  const rawEndMs = toValidMs(quiz.scheduledEndTime);
+  if (!startMs && !rawEndMs) return false;
 
   const now = Date.now();
-  if (quiz.scheduledEndTime) {
-    return now > new Date(quiz.scheduledEndTime).getTime();
+  // Ignore a stale/corrupt scheduledEndTime that is earlier than or equal to scheduledStartTime
+  // (e.g., when a quiz was rescheduled in Admin without updating scheduledEndTime).
+  if (startMs > 0) {
+    const durationMs = (Number(quiz.durationMinutes) || 15) * 60000;
+    const effectiveEndMs = rawEndMs > startMs ? rawEndMs : startMs + durationMs;
+    return now > effectiveEndMs;
   }
-  if (quiz.scheduledStartTime) {
-    const start = new Date(quiz.scheduledStartTime).getTime();
-    const durationMs = (quiz.durationMinutes || 15) * 60000;
-    return now > (start + durationMs);
-  }
-  return false;
+  return now > rawEndMs;
 }
 
 // Universal helper to detect if a quiz or weekly challenge requires payment
 export function isPaidQuiz(quiz?: Partial<Quiz> | null): boolean {
   if (!quiz) return false;
-  // Crime Scene Documentation is permanently free for practice mode
+  // Crime Scene Documentation and Digital Forensics Challenge are free
   if (
     quiz.id === '5PkY9duGUxCwriid7i6t' ||
+    quiz.id === 'weekly-challenge-digital-forensics-2026-12-20' ||
     (quiz.title && (
       quiz.title.toLowerCase().includes('crime sence documentation') ||
       quiz.title.toLowerCase().includes('crime scene documentation')
@@ -409,14 +422,30 @@ function applyQuizOverrides(quiz: Quiz): Quiz {
     quiz.enrolledUserIds = Array.isArray(quiz.enrolledUserIds) ? quiz.enrolledUserIds : [];
   } else if (quiz.id === 'weekly-challenge-digital-forensics-2026-12-20') {
     quiz.description =
-      'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63).';
-    quiz.isWeeklyChallenge = quiz.isWeeklyChallenge ?? true;
-    quiz.isEnrollmentOpen = quiz.isEnrollmentOpen ?? true;
+      'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63). Free to enter — live on 1 Jan 2027 at 7:00 PM IST.';
+    quiz.isWeeklyChallenge = true;
+    quiz.isEnrollmentOpen = true;
+    quiz.status = 'published';
     quiz.isPaid = false;
     quiz.price = 0;
-    quiz.scheduledStartTime = quiz.scheduledStartTime || '2026-12-20T13:30:00.000Z';
-    quiz.scheduledEndTime = quiz.scheduledEndTime || '2026-12-20T14:05:00.000Z';
-    quiz.durationMinutes = quiz.durationMinutes || 35;
+    delete quiz.upiId;
+    delete quiz.payeeName;
+    delete quiz.upiQrUrl;
+    const durationMins = Number(quiz.durationMinutes) || 35;
+    quiz.durationMinutes = durationMins;
+    const existingStartMs = toValidMs(quiz.scheduledStartTime);
+    const existingEndMs = toValidMs(quiz.scheduledEndTime);
+    const jan1CutoffMs = new Date('2027-01-01T00:00:00.000Z').getTime();
+    if (!existingStartMs || existingStartMs < jan1CutoffMs) {
+      quiz.scheduledStartTime = '2027-01-01T13:30:00.000Z';
+      quiz.scheduledEndTime = '2027-01-01T14:05:00.000Z';
+    } else if (!existingEndMs || existingEndMs <= existingStartMs || existingEndMs < jan1CutoffMs) {
+      quiz.scheduledStartTime = new Date(existingStartMs).toISOString();
+      quiz.scheduledEndTime = new Date(existingStartMs + durationMins * 60000).toISOString();
+    } else {
+      quiz.scheduledStartTime = new Date(existingStartMs).toISOString();
+      quiz.scheduledEndTime = new Date(existingEndMs).toISOString();
+    }
     quiz.totalPoints = 250;
     quiz.passingScore = quiz.passingScore || 150;
     quiz.questions = DIGITAL_FORENSICS_QUESTIONS;
@@ -428,7 +457,7 @@ function applyQuizOverrides(quiz: Quiz): Quiz {
 // Fetch all Quizzes (Public - only published)
 export async function fetchQuizzes(): Promise<Quiz[]> {
   try {
-    const all = await fetchAdminQuizzes();
+    const all = await fetchAdminQuizzes(false);
     return all.filter(q => q.status !== 'draft');
   } catch (err) {
     handleFirestoreError(err, OperationType.GET, QUIZZES_COLLECTION);
@@ -437,7 +466,7 @@ export async function fetchQuizzes(): Promise<Quiz[]> {
 }
 
 // Fetch all Quizzes for Admin (includes both drafts and published)
-export async function fetchAdminQuizzes(): Promise<Quiz[]> {
+export async function fetchAdminQuizzes(syncOverrides: boolean = true): Promise<Quiz[]> {
   try {
     const qSnap = await getDocs(collection(db, QUIZZES_COLLECTION));
     if (qSnap.empty) {
@@ -452,7 +481,9 @@ export async function fetchAdminQuizzes(): Promise<Quiz[]> {
     const dbQuizIds = new Set<string>();
     qSnap.forEach((docSnap) => {
       dbQuizIds.add(docSnap.id);
-      const data = { id: docSnap.id, ...docSnap.data() } as Quiz;
+      const rawData = docSnap.data();
+      // Always keep the authoritative Firestore document ID after spreading rawData
+      const data = { ...rawData, id: docSnap.id } as Quiz;
       if (!data.questions || data.questions.length === 0) {
         const sample = SAMPLE_QUIZZES.find(q => q.id === docSnap.id);
         if (sample?.questions) {
@@ -474,13 +505,59 @@ export async function fetchAdminQuizzes(): Promise<Quiz[]> {
           )
         );
 
-      if (isPracticeTarget && docSnap.data().isWeeklyChallenge === true) {
+      if (syncOverrides && isPracticeTarget && rawData.isWeeklyChallenge === true) {
         updateDoc(doc(db, QUIZZES_COLLECTION, docSnap.id), {
           isWeeklyChallenge: false,
           isEnrollmentOpen: true
         }).catch(e => {
           console.warn("Could not sync practice challenge status to Firestore:", e);
         });
+      }
+
+      // Sync Digital Forensics challenge to Jan 1, 2027 7:00 PM IST & Free when admin loads quizzes
+      if (syncOverrides && data.id === 'weekly-challenge-digital-forensics-2026-12-20') {
+        const rawStartMs = toValidMs(rawData.scheduledStartTime);
+        const rawEndMs = toValidMs(rawData.scheduledEndTime);
+        const jan1CutoffMs = new Date('2027-01-01T00:00:00.000Z').getTime();
+        const durationMins = Number(rawData.durationMinutes) || 35;
+        const targetStartIso = !rawStartMs || rawStartMs < jan1CutoffMs
+          ? '2027-01-01T13:30:00.000Z'
+          : new Date(rawStartMs).toISOString();
+        const targetEndIso = !rawStartMs || rawStartMs < jan1CutoffMs
+          ? '2027-01-01T14:05:00.000Z'
+          : (!rawEndMs || rawEndMs <= rawStartMs || rawEndMs < jan1CutoffMs
+              ? new Date(rawStartMs + durationMins * 60000).toISOString()
+              : new Date(rawEndMs).toISOString());
+
+        const needsDfSync =
+          !rawStartMs ||
+          rawStartMs < jan1CutoffMs ||
+          !rawEndMs ||
+          rawEndMs <= rawStartMs ||
+          rawEndMs < jan1CutoffMs ||
+          rawData.isWeeklyChallenge !== true ||
+          rawData.isEnrollmentOpen === false ||
+          rawData.isPaid === true ||
+          Number(rawData.price) > 0 ||
+          rawData.status === 'draft';
+
+        if (needsDfSync) {
+          updateDoc(doc(db, QUIZZES_COLLECTION, docSnap.id), {
+            description:
+              'Covers digital evidence acquisition, volatile memory analysis, file system forensics, network packet inspection, incident response, mobile forensics, and cyber law (IT Act 2000 & BSA 2023 Section 63). Free to enter — live on 1 Jan 2027 at 7:00 PM IST.',
+            isWeeklyChallenge: true,
+            isEnrollmentOpen: true,
+            isPaid: false,
+            price: 0,
+            status: 'published',
+            scheduledStartTime: targetStartIso,
+            scheduledEndTime: targetEndIso,
+            durationMinutes: durationMins,
+            updatedAt: new Date().toISOString()
+          }).catch(e => {
+            console.warn("Could not sync Digital Forensics challenge schedule to Firestore:", e);
+          });
+        }
       }
 
       quizzes.push(applyQuizOverrides(data));
@@ -563,7 +640,7 @@ export async function fetchQuizById(quizId: string): Promise<Quiz | null> {
           data.questions = sample.questions;
         }
       }
-      return applyQuizOverrides({ id: docSnap.id, ...data });
+      return applyQuizOverrides({ ...data, id: docSnap.id });
     }
     // Fallback to sample array
     const sample = SAMPLE_QUIZZES.find(q => q.id === quizId);
@@ -866,16 +943,29 @@ export async function fetchLeaderboard(
 export async function saveQuiz(quiz: Partial<Quiz>): Promise<string> {
   try {
     const isPaid = isPaidQuiz(quiz);
-    const dataToSave = {
-      ...quiz,
+    const { id: quizId, ...quizFields } = quiz;
+    const dataToSave: Partial<Quiz> = {
+      ...quizFields,
       isPaid,
       price: isPaid ? (Number(quiz.price) > 0 ? Number(quiz.price) : 49) : 0,
       status: quiz.status || 'published'
     };
-    if (quiz.id) {
-      const docRef = doc(db, QUIZZES_COLLECTION, quiz.id);
+
+    // Keep scheduledEndTime aligned with scheduledStartTime + durationMinutes for weekly challenges
+    if (dataToSave.isWeeklyChallenge) {
+      const startMs = toValidMs(dataToSave.scheduledStartTime);
+      const endMs = toValidMs(dataToSave.scheduledEndTime);
+      if (startMs > 0 && (!endMs || endMs <= startMs)) {
+        const durationMins = Number(dataToSave.durationMinutes) || 15;
+        dataToSave.scheduledStartTime = new Date(startMs).toISOString();
+        dataToSave.scheduledEndTime = new Date(startMs + durationMins * 60000).toISOString();
+      }
+    }
+
+    if (quizId) {
+      const docRef = doc(db, QUIZZES_COLLECTION, quizId);
       await setDoc(docRef, { ...dataToSave, updatedAt: new Date().toISOString() }, { merge: true });
-      return quiz.id;
+      return quizId;
     } else {
       const docRef = await addDoc(collection(db, QUIZZES_COLLECTION), {
         ...dataToSave,

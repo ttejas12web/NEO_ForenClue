@@ -1991,7 +1991,7 @@ ${conversationHistoryText ? `Recent Conversation:\n${conversationHistoryText}\n\
                   quizDesc = 'Assess your expertise in digital forensics, volatile memory analysis, and malware identification.';
                 } else if (quizId.includes('weekly-challenge-digital-forensics')) {
                   quizTitle = 'Upcoming Challenge: Digital Forensics & Cybercrime Investigation';
-                  quizDesc = '25-question syllabus challenge (10 Beginner, 10 Moderate, 5 Advanced) covering RFC 3227, NTFS $MFT, Volatility RAM forensics, flowcharts, hex carving, IT Act 2000 & BSA 2023.';
+                  quizDesc = 'Free live challenge on 1 Jan 2027 at 7:00 PM IST — 25 questions covering RFC 3227, NTFS $MFT, Volatility RAM forensics, hex carving, IT Act 2000 & BSA 2023.';
                 }
               }
             } catch(e) { /* ignore preview fetch errors */ }

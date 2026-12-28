@@ -6,7 +6,7 @@ import {
   Award, HelpCircle, CheckCircle2, ShieldAlert, Zap, Timer, Users
 } from 'lucide-react';
 import { Quiz } from '@/types/quiz';
-import { fetchQuizzes, isWeeklyChallengeExpired } from '@/services/quizService';
+import { fetchQuizzes, isWeeklyChallengeExpired, isPaidQuiz } from '@/services/quizService';
 import { cn } from '@/lib/utils';
 
 export function UpcomingQuizSection() {
@@ -125,10 +125,17 @@ export function UpcomingQuizSection() {
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Category & Points Pill */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-warning bg-warning/10 px-3 py-1 rounded-full border border-warning/20">
-                        {quiz.category || 'Forensic Challenge'}
-                      </span>
+                    <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-warning bg-warning/10 px-3 py-1 rounded-full border border-warning/20">
+                          {quiz.category || 'Forensic Challenge'}
+                        </span>
+                        {!isPaidQuiz(quiz) && (
+                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-mono">
+                            100% Free
+                          </span>
+                        )}
+                      </div>
                       <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-500 flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
                         <Award size={14} /> {quiz.totalPoints || 100} PTS
                       </span>
