@@ -398,13 +398,32 @@ service cloud.firestore {
     match /quizzes/{quizId} {
       allow read: if true;
       allow create, delete: if isAdmin();
-      // Allow admin full updates; allow authenticated students to enroll by updating enrolledUserIds ONLY on free quizzes
-      allow update: if isAdmin() || (
-        isSignedIn() 
-        && incoming().diff(existing()).affectedKeys().hasOnly(['enrolledUserIds'])
-        && (!('isPaid' in existing()) || existing().isPaid != true)
-        && (!('price' in existing()) || existing().price <= 0)
-      );
+
+      function canSelfEnrollInFreeQuiz() {
+        let isKnownFree = quizId in [
+          'weekly-challenge-digital-forensics-2026-12-20',
+          '5PkY9duGUxCwriid7i6t'
+        ];
+        let isDocFree = (
+          (!('isPaid' in existing()) || existing().isPaid != true)
+          && (!('price' in existing()) || existing().price == null || (existing().price is number && existing().price <= 0))
+        );
+        let prevList = (('enrolledUserIds' in existing()) && (existing().enrolledUserIds is list))
+          ? existing().enrolledUserIds
+          : [];
+        return isSignedIn()
+          && incoming().diff(existing()).affectedKeys().hasOnly(['enrolledUserIds'])
+          && (isKnownFree || isDocFree)
+          && ('enrolledUserIds' in incoming())
+          && incoming().enrolledUserIds is list
+          && incoming().enrolledUserIds.hasAll(prevList)
+          && incoming().enrolledUserIds.size() <= prevList.size() + 1
+          && incoming().enrolledUserIds.size() <= 25000
+          && request.auth.uid in incoming().enrolledUserIds;
+      }
+
+      // Allow admin full updates; allow authenticated students to self-enroll ONLY on free quizzes
+      allow update: if isAdmin() || canSelfEnrollInFreeQuiz();
     }
 
     // Paid Quiz Registrations (UTR Review & Approvals)

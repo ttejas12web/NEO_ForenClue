@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { Quiz, QuizQuestion, QuizAttempt, QuizRegistration } from '@/types/quiz';
-import { fetchQuizById, submitQuizAttempt, enrollInQuiz, getUserQuizRegistration, isPaidQuiz, isWeeklyChallengeExpired } from '@/services/quizService';
+import { fetchQuizById, submitQuizAttempt, enrollInQuizWithFeedback, getUserQuizRegistration, isPaidQuiz, isWeeklyChallengeExpired } from '@/services/quizService';
 import { useAuth } from '@/contexts/AuthContext';
 import { db } from '@/lib/firebase';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -31,6 +31,8 @@ export default function QuizPlayer() {
   const [loading, setLoading] = useState(true);
   const [checkingUtr, setCheckingUtr] = useState(true);
   const [isRefreshingUtr, setIsRefreshingUtr] = useState(false);
+  const [isEnrollingFree, setIsEnrollingFree] = useState(false);
+  const [freeEnrollError, setFreeEnrollError] = useState<string | null>(null);
   const [copiedUtr, setCopiedUtr] = useState(false);
   const [adminPreviewMode, setAdminPreviewMode] = useState(() => (
     new URLSearchParams(location.search).get('adminPreview') === '1'
@@ -985,19 +987,42 @@ export default function QuizPlayer() {
                 <CheckCircle2 size={18} /> You are enrolled for this challenge! Live quiz unlocks when timer reaches zero.
               </div>
             ) : quiz.isEnrollmentOpen !== false ? (
-              <button
-                type="button"
-                onClick={() => {
-                  if (!user) {
-                    navigate('/login', { state: { from: location } });
-                    return;
-                  }
-                  enrollInQuiz(quiz.id, user.uid).then(() => loadQuiz(quiz.id));
-                }}
-                className="w-full bg-warning hover:bg-warning-dark text-crust font-black text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all cursor-pointer shadow-lg shadow-warning/20"
-              >
-                {user ? 'Enroll Free Now' : 'Sign In to Enroll Free'}
-              </button>
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  disabled={isEnrollingFree}
+                  onClick={async () => {
+                    if (!user) {
+                      navigate('/login', { state: { from: location } });
+                      return;
+                    }
+                    setFreeEnrollError(null);
+                    setIsEnrollingFree(true);
+                    const result = await enrollInQuizWithFeedback(quiz.id, user.uid);
+                    if (result.ok) {
+                      setQuiz(prev => {
+                        if (!prev) return prev;
+                        const existing = Array.isArray(prev.enrolledUserIds) ? prev.enrolledUserIds : [];
+                        if (existing.includes(user.uid)) return prev;
+                        return { ...prev, enrolledUserIds: [...existing, user.uid] };
+                      });
+                      await loadQuiz(quiz.id);
+                    } else {
+                      setFreeEnrollError(result.error || 'Could not complete enrollment. Please try again.');
+                    }
+                    setIsEnrollingFree(false);
+                  }}
+                  className="w-full bg-warning hover:bg-warning-dark text-crust font-black text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all cursor-pointer shadow-lg shadow-warning/20 disabled:opacity-60"
+                >
+                  {isEnrollingFree ? 'Enrolling...' : user ? 'Enroll Free Now' : 'Sign In to Enroll Free'}
+                </button>
+                {freeEnrollError && (
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold flex items-center justify-center gap-2">
+                    <AlertCircle size={15} className="shrink-0" />
+                    <span>{freeEnrollError}</span>
+                  </div>
+                )}
+              </div>
             ) : (
               <div className="p-4 rounded-2xl bg-surface/50 border border-white/5 text-text-muted font-bold text-sm flex items-center justify-center gap-2">
                 <Lock size={18} /> Enrollment not yet open

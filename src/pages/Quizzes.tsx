@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Quiz, QuizAttempt } from '@/types/quiz';
-import { fetchQuizzes, enrollInQuiz, fetchUserQuizAttempts, isWeeklyChallengeExpired, isPaidQuiz } from '@/services/quizService';
+import { fetchQuizzes, enrollInQuizWithFeedback, fetchUserQuizAttempts, isWeeklyChallengeExpired, isPaidQuiz } from '@/services/quizService';
 import { QuizCard } from '@/components/quiz/QuizCard';
 import { useAuth } from '@/contexts/AuthContext';
 import { 
-  Trophy, HelpCircle, CheckCircle2, Target, Award, Sparkles, BookOpen, Zap
+  Trophy, HelpCircle, CheckCircle2, Target, Award, Sparkles, BookOpen, Zap, AlertCircle
 } from 'lucide-react';
 import { SEO } from '@/components/layout/SEO';
 
@@ -20,13 +20,14 @@ export default function Quizzes() {
   const [pricingFilter, setPricingFilter] = useState<'all' | 'free' | 'paid'>('all');
   const [enrollingQuizId, setEnrollingQuizId] = useState<string | null>(null);
   const [enrollSuccessMsg, setEnrollSuccessMsg] = useState<string | null>(null);
+  const [enrollErrorMsg, setEnrollErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     loadQuizzes();
   }, [user]);
 
-  const loadQuizzes = async () => {
-    setLoading(true);
+  const loadQuizzes = async (showSkeleton: boolean = true) => {
+    if (showSkeleton) setLoading(true);
     const data = await fetchQuizzes();
     setQuizzes(data);
 
@@ -48,7 +49,7 @@ export default function Quizzes() {
       setUserAttemptsMap({});
     }
 
-    setLoading(false);
+    if (showSkeleton) setLoading(false);
   };
 
   const handleEnroll = async (quizId: string) => {
@@ -60,12 +61,25 @@ export default function Quizzes() {
     if (isPaidQuiz(targetQuiz)) {
       return;
     }
+    setEnrollErrorMsg(null);
+    setEnrollSuccessMsg(null);
     setEnrollingQuizId(quizId);
-    const ok = await enrollInQuiz(quizId, user.uid);
-    if (ok) {
+    const result = await enrollInQuizWithFeedback(quizId, user.uid);
+    if (result.ok) {
+      // Optimistically update enrolledUserIds so the button and count update immediately
+      setQuizzes(prev =>
+        prev.map(q => {
+          if (q.id !== quizId) return q;
+          const existing = Array.isArray(q.enrolledUserIds) ? q.enrolledUserIds : [];
+          if (existing.includes(user.uid)) return q;
+          return { ...q, enrolledUserIds: [...existing, user.uid] };
+        })
+      );
       setEnrollSuccessMsg('Successfully enrolled in Weekly Quiz Challenge!');
-      setTimeout(() => setEnrollSuccessMsg(null), 4000);
-      loadQuizzes();
+      setTimeout(() => setEnrollSuccessMsg(null), 5000);
+      loadQuizzes(false);
+    } else {
+      setEnrollErrorMsg(result.error || 'Could not complete enrollment. Please try again.');
     }
     setEnrollingQuizId(null);
   };
@@ -127,6 +141,12 @@ export default function Quizzes() {
             {enrollSuccessMsg && (
               <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center gap-2 animate-fadeIn">
                 <CheckCircle2 size={18} /> {enrollSuccessMsg}
+              </div>
+            )}
+
+            {enrollErrorMsg && (
+              <div className="p-4 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-sm flex items-center gap-2 animate-fadeIn">
+                <AlertCircle size={18} className="shrink-0" /> <span>{enrollErrorMsg}</span>
               </div>
             )}
           </div>

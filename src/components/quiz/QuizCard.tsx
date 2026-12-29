@@ -37,13 +37,15 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
       : (quiz.enrolledUserIds && quiz.enrolledUserIds.includes(user.uid)))
   );
 
-  // Participant count: combines the quiz document's enrolledUserIds with the current user's approved registration if not yet synced
+  // Participant count: combines unique non-empty UIDs from enrolledUserIds with the current user's approved registration if not yet synced
   const enrolledCount = (() => {
-    const list = Array.isArray(quiz.enrolledUserIds) ? quiz.enrolledUserIds : [];
-    if (user?.uid && userRegistration?.status === 'approved' && !list.includes(user.uid)) {
-      return list.length + 1;
+    const unique = new Set(
+      (Array.isArray(quiz.enrolledUserIds) ? quiz.enrolledUserIds : []).filter(Boolean)
+    );
+    if (user?.uid && userRegistration?.status === 'approved') {
+      unique.add(user.uid);
     }
-    return list.length;
+    return unique.size;
   })();
 
   useEffect(() => {
@@ -253,7 +255,7 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
         )}
 
         {/* Free Quiz Access Box */}
-        {!quiz.isPaid && (
+        {!isPaid && (
           <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
               <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400" /> Free Entry • Open For All
@@ -265,7 +267,7 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
         )}
 
         {/* Paid Challenge Prize Pool Card */}
-        {quiz.isPaid && (
+        {isPaid && (
           <div className="bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/5 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-extrabold text-amber-700 dark:text-amber-400 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
@@ -405,9 +407,10 @@ export function QuizCard({ quiz, onEnroll, isEnrolling, userAttempt }: QuizCardP
                     </div>
                   ) : (
                     <RippleButton
+                      type="button"
                       onClick={() => onEnroll?.(quiz.id)}
                       disabled={isEnrolling}
-                      className="w-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm uppercase tracking-wider py-3 rounded-xl transition-all shadow-md cursor-pointer"
+                      className="w-full bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm uppercase tracking-wider py-3 rounded-xl transition-all shadow-md cursor-pointer disabled:opacity-60"
                     >
                       {isEnrolling ? 'Enrolling...' : 'Enroll For Challenge'}
                     </RippleButton>

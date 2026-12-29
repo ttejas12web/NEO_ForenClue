@@ -332,13 +332,18 @@ export function isWeeklyChallengeExpired(quiz: Quiz): boolean {
   return now > rawEndMs;
 }
 
+// Explicitly free official challenges (guaranteed free regardless of stale stored flags)
+const KNOWN_FREE_QUIZ_IDS = new Set<string>([
+  '5PkY9duGUxCwriid7i6t',
+  'weekly-challenge-digital-forensics-2026-12-20'
+]);
+
 // Universal helper to detect if a quiz or weekly challenge requires payment
 export function isPaidQuiz(quiz?: Partial<Quiz> | null): boolean {
   if (!quiz) return false;
   // Crime Scene Documentation and Digital Forensics Challenge are free
   if (
-    quiz.id === '5PkY9duGUxCwriid7i6t' ||
-    quiz.id === 'weekly-challenge-digital-forensics-2026-12-20' ||
+    (quiz.id && KNOWN_FREE_QUIZ_IDS.has(quiz.id)) ||
     (quiz.title && (
       quiz.title.toLowerCase().includes('crime sence documentation') ||
       quiz.title.toLowerCase().includes('crime scene documentation')
@@ -539,6 +544,10 @@ export async function fetchAdminQuizzes(syncOverrides: boolean = true): Promise<
           rawData.isEnrollmentOpen === false ||
           rawData.isPaid === true ||
           Number(rawData.price) > 0 ||
+          rawData.price === null ||
+          typeof rawData.price === 'string' ||
+          Boolean(rawData.upiId && String(rawData.upiId).trim().length > 0) ||
+          Boolean(rawData.prizes?.first && Number(rawData.prizes.first) > 0) ||
           rawData.status === 'draft';
 
         if (needsDfSync) {
@@ -549,6 +558,10 @@ export async function fetchAdminQuizzes(syncOverrides: boolean = true): Promise<
             isEnrollmentOpen: true,
             isPaid: false,
             price: 0,
+            upiId: '',
+            payeeName: '',
+            upiQrUrl: '',
+            prizes: { first: 0, second: 0, third: 0, currency: '₹' },
             status: 'published',
             scheduledStartTime: targetStartIso,
             scheduledEndTime: targetEndIso,
@@ -652,27 +665,51 @@ export async function fetchQuizById(quizId: string): Promise<Quiz | null> {
   }
 }
 
-// Enroll user in Weekly Challenge (For Free Quizzes only; Paid challenges require approved UTR)
-export async function enrollInQuiz(quizId: string, userId: string): Promise<boolean> {
+// Enroll user in Weekly Challenge with explicit status & error message (For Free Quizzes only)
+export async function enrollInQuizWithFeedback(quizId: string, userId: string): Promise<{ ok: boolean; error?: string }> {
+  if (!userId) {
+    return { ok: false, error: 'Please sign in first to enroll in this challenge.' };
+  }
+  if (!quizId) {
+    return { ok: false, error: 'Quiz details are missing. Please refresh the page and try again.' };
+  }
   try {
     const docRef = doc(db, QUIZZES_COLLECTION, quizId);
     const snap = await getDoc(docRef);
-    if (snap.exists()) {
-      const data = snap.data() as Quiz;
-      if (isPaidQuiz(data)) {
-        // Paid challenge requires admin UTR approval
-        console.warn("Direct enrollment blocked: This is a paid quiz challenge requiring payment approval.");
-        return false;
-      }
+    if (!snap.exists()) {
+      return { ok: false, error: 'This challenge is not yet published in the database. Please try again shortly.' };
+    }
+    // Always attach the authoritative doc ID before checking isPaidQuiz
+    const data = { ...snap.data(), id: snap.id } as Quiz;
+    if (!KNOWN_FREE_QUIZ_IDS.has(quizId) && isPaidQuiz(data)) {
+      console.warn("Direct enrollment blocked: This is a paid quiz challenge requiring payment approval.");
+      return { ok: false, error: 'This challenge requires paid registration approval before enrolling.' };
     }
     await updateDoc(docRef, {
       enrolledUserIds: arrayUnion(userId)
     });
-    return true;
-  } catch (err) {
+    return { ok: true };
+  } catch (err: any) {
     handleFirestoreError(err, OperationType.UPDATE, `${QUIZZES_COLLECTION}/${quizId}`);
-    return false;
+    const code = String(err?.code || '').toLowerCase();
+    const message = String(err?.message || '').toLowerCase();
+    if (code.includes('permission-denied') || message.includes('permission')) {
+      return {
+        ok: false,
+        error: 'Enrollment could not be saved due to a permissions issue. Please try again in a moment or contact support.'
+      };
+    }
+    return {
+      ok: false,
+      error: 'Could not complete enrollment right now. Please check your connection and try again.'
+    };
   }
+}
+
+// Backwards-compatible boolean wrapper
+export async function enrollInQuiz(quizId: string, userId: string): Promise<boolean> {
+  const result = await enrollInQuizWithFeedback(quizId, userId);
+  return result.ok;
 }
 
 // Submit Quiz Attempt
@@ -761,8 +798,8 @@ export async function submitQuizAttempt(attempt: QuizAttempt): Promise<string> {
         const quizRef = doc(db, QUIZZES_COLLECTION, attempt.quizId);
         const quizSnap = await getDoc(quizRef);
         if (quizSnap.exists()) {
-          const quizData = quizSnap.data() as Quiz;
-          if (!isPaidQuiz(quizData)) {
+          const quizData = { ...quizSnap.data(), id: quizSnap.id } as Quiz;
+          if (KNOWN_FREE_QUIZ_IDS.has(quizSnap.id) || !isPaidQuiz(quizData)) {
             await updateDoc(quizRef, {
               enrolledUserIds: arrayUnion(attempt.userId)
             });
