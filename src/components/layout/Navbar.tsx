@@ -233,7 +233,7 @@ export function Navbar() {
             >
               <div className="flex flex-col items-start min-w-0">
                 <Logo
-                  christmasDecoration
+                  newYearDecoration
                   imgClassName="h-9 xs:h-10 sm:h-11 lg:h-12 transition-transform duration-200 group-hover:scale-[1.01]"
                 />
                 <span className="text-[8px] xs:text-[9px] sm:text-[10px] text-text-muted uppercase tracking-wider xs:tracking-widest mt-0.5 font-bold group-hover:text-warning transition-colors whitespace-nowrap select-none">
