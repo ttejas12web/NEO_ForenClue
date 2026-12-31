@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Quiz, LeaderboardEntry } from '@/types/quiz';
-import { fetchQuizById, fetchQuizzes, fetchLeaderboard } from '@/services/quizService';
+import { fetchQuizzes, fetchLeaderboard } from '@/services/quizService';
+import { db } from '@/lib/firebase';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { LeaderboardPodium } from '@/components/quiz/LeaderboardPodium';
-import { Trophy, ArrowLeft, RefreshCw, Sparkles, Award } from 'lucide-react';
+import { Trophy, ArrowLeft, RefreshCw, Sparkles } from 'lucide-react';
 import { SEOManager } from '@/components/layout/SEOManager';
 
 export default function QuizLeaderboard() {
@@ -58,6 +60,37 @@ export default function QuizLeaderboard() {
       setLoading(false);
     }
   };
+
+  // Real-time listener so rankings update immediately as students finish the challenge
+  useEffect(() => {
+    if (!selectedQuiz?.id) return;
+    const attemptsRef = collection(db, 'quizAttempts');
+    const q = query(attemptsRef, where('quizId', '==', selectedQuiz.id));
+    const unsubscribe = onSnapshot(
+      q,
+      async () => {
+        try {
+          const updated = await fetchLeaderboard(selectedQuiz, leaderboardMode);
+          setEntries(updated);
+        } catch (err) {
+          console.warn('Live leaderboard refresh warning:', err);
+        }
+      },
+      (err) => {
+        console.warn('Live leaderboard listener warning:', err);
+      }
+    );
+    return () => unsubscribe();
+  }, [selectedQuiz?.id, leaderboardMode]);
+
+  const challengeDateLabel = selectedQuiz?.scheduledStartTime
+    ? new Date(selectedQuiz.scheduledStartTime).toLocaleDateString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : null;
 
   const isChallenge = Boolean(
     selectedQuiz?.isWeeklyChallenge ||
@@ -129,6 +162,15 @@ export default function QuizLeaderboard() {
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  onClick={() => selectedQuiz && handleSelectQuiz(selectedQuiz.id)}
+                  className="p-2 rounded-xl bg-black/40 border border-white/10 hover:border-amber-500/40 text-amber-300 transition-colors cursor-pointer"
+                  title="Refresh Leaderboard"
+                  aria-label="Refresh Leaderboard"
+                >
+                  <RefreshCw size={16} />
+                </button>
               </div>
             )}
           </div>
@@ -150,7 +192,7 @@ export default function QuizLeaderboard() {
             }
             subtitleNote={
               leaderboardMode === 'official' && isChallenge
-                ? '* Certified official rankings from the live competition held on October 11, 2026. Practice mode attempts are completely isolated and excluded from altering live competition standings.'
+                ? `* Official rankings from the live competition${challengeDateLabel ? ` scheduled for ${challengeDateLabel}` : ''}. Practice mode attempts are isolated and excluded from official standings.`
                 : '* Standings among students attempting this quiz in practice mode.'
             }
           />

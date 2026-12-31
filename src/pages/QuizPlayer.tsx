@@ -72,6 +72,8 @@ export default function QuizPlayer() {
   const [finalScore, setFinalScore] = useState(0);
   const [timeTakenSec, setTimeTakenSec] = useState(0);
 
+  const [saveFailedWarning, setSaveFailedWarning] = useState(false);
+
   // Live clock state for upcoming scheduled quiz countdown
   const [nowMs, setNowMs] = useState(Date.now());
 
@@ -83,6 +85,10 @@ export default function QuizPlayer() {
   }, []);
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const submitQuizRef = useRef<() => Promise<void>>(async () => {});
+  const hasSubmittedRef = useRef(false);
+  const tabWarningsRef = useRef(0);
+  const lastViolationMsRef = useRef(0);
 
   // Verify UTR approval status against Firestore
   const verifyUtrStatus = useCallback(async (qId: string, uId: string, showSpinner = false) => {
@@ -259,16 +265,20 @@ export default function QuizPlayer() {
     const shouldEnforceTabSwitch = quiz.enableTabSwitchDetection ?? (quiz.isWeeklyChallenge || isPaidQuiz(quiz) || false);
 
     const handleViolation = () => {
-      if (!shouldEnforceTabSwitch) return;
-      setTabSwitchWarnings(prev => {
-        const newWarnings = prev + 1;
-        if (newWarnings >= 3) {
-          handleAutoSubmit();
-        } else {
-          setShowCheatWarningModal(true);
-        }
-        return newWarnings;
-      });
+      if (!shouldEnforceTabSwitch || hasSubmittedRef.current) return;
+      // Debounce blur + visibilitychange firing together on a single tab switch
+      const now = Date.now();
+      if (now - lastViolationMsRef.current < 800) return;
+      lastViolationMsRef.current = now;
+
+      tabWarningsRef.current += 1;
+      const newWarnings = tabWarningsRef.current;
+      setTabSwitchWarnings(newWarnings);
+      if (newWarnings >= 3) {
+        void submitQuizRef.current();
+      } else {
+        setShowCheatWarningModal(true);
+      }
     };
 
     const handleVisibilityChange = () => {
@@ -380,6 +390,11 @@ export default function QuizPlayer() {
   }, [clueStorageKey]);
 
   const resetQuizSession = useCallback(() => {
+    hasSubmittedRef.current = false;
+    tabWarningsRef.current = 0;
+    lastViolationMsRef.current = 0;
+    setSaveFailedWarning(false);
+    setTabSwitchWarnings(0);
     setIsSubmitted(false);
     setUserAnswers({});
     setFlaggedQuestions({});
@@ -530,17 +545,21 @@ export default function QuizPlayer() {
     });
 
     const now = Date.now();
-    const elapsedSec = quizStartedAt ? Math.round((now - quizStartedAt) / 1000) : 0;
+    const rawElapsedSec = quizStartedAt ? Math.round((now - quizStartedAt) / 1000) : 0;
+    const maxSec = (quiz.durationMinutes || 35) * 60;
+    const elapsedSec = Math.max(0, Math.min(rawElapsedSec, maxSec));
     return { score, timeTaken: elapsedSec, correctCount };
   };
 
   const handleAutoSubmit = async () => {
-    await handleSubmitQuiz();
+    await submitQuizRef.current();
   };
 
   const handleSubmitQuiz = async () => {
-    if (!quiz || !user || isSubmitted) return;
+    if (!quiz || !user || isSubmitted || hasSubmittedRef.current) return;
+    hasSubmittedRef.current = true;
     setSubmitting(true);
+    setSaveFailedWarning(false);
     setShowConfirmModal(false);
 
     const { score, timeTaken } = calculateResults();
@@ -569,9 +588,13 @@ export default function QuizPlayer() {
       };
 
       try {
-        await submitQuizAttempt(attemptPayload);
+        const savedId = await submitQuizAttempt(attemptPayload);
+        if (!savedId || savedId.startsWith('local_')) {
+          setSaveFailedWarning(true);
+        }
       } catch (err) {
         console.error("Attempt submission error:", err);
+        setSaveFailedWarning(true);
       }
     }
 
@@ -587,6 +610,11 @@ export default function QuizPlayer() {
     setSubmitting(false);
   };
 
+  // Always keep submitQuizRef pointing to the latest closure so timer/auto-submit never grades stale answers
+  useEffect(() => {
+    submitQuizRef.current = handleSubmitQuiz;
+  });
+
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -600,8 +628,10 @@ export default function QuizPlayer() {
           <RefreshCw size={28} className="animate-spin text-amber-400" />
         </div>
         <div className="text-center space-y-1">
-          <p className="text-sm font-bold text-white uppercase tracking-wider">Verifying UTR Approval Status</p>
-          <p className="text-xs text-text-muted">Checking database records against Firestore...</p>
+          <p className="text-sm font-bold text-white uppercase tracking-wider">
+            {quiz && isPaidQuiz(quiz) ? 'Verifying UTR Approval Status' : 'Loading Quiz Challenge'}
+          </p>
+          <p className="text-xs text-text-muted">Preparing questions and challenge schedule...</p>
         </div>
       </div>
     );
@@ -1628,8 +1658,15 @@ export default function QuizPlayer() {
                   Completed in <strong className="text-text-main tabular-nums">{Math.floor(timeTakenSec / 60)}m {timeTakenSec % 60}s</strong>.{' '}
                   {isStaffAdmin && adminPreviewMode
                     ? 'Admin Pre-Launch Preview Mode — test submissions remain local so the official leaderboard stays untouched.'
-                    : 'Your submission is recorded on the ForenClue Leaderboard.'}
+                    : saveFailedWarning
+                      ? 'Your result is shown below, but syncing to the cloud leaderboard encountered a connection issue.'
+                      : 'Your submission is recorded on the ForenClue Leaderboard.'}
                 </p>
+                {saveFailedWarning && (
+                  <p className="text-xs text-rose-400 font-semibold max-w-md mx-auto">
+                    Please keep this screenshot and notify the ForenClue team if your score does not appear on the leaderboard.
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">

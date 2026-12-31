@@ -722,7 +722,15 @@ export async function submitQuizAttempt(attempt: QuizAttempt): Promise<string> {
     try {
       const quiz = await fetchQuizById(attempt.quizId);
       if (quiz) {
-        if (!quiz.isWeeklyChallenge || isWeeklyChallengeExpired(quiz)) {
+        // Allow a 15-minute submission grace window after scheduledEndTime so students who joined
+        // inside the live window and finished within their timer are counted as official submissions.
+        const endMs = toValidMs(quiz.scheduledEndTime);
+        const startMs = toValidMs(quiz.scheduledStartTime);
+        const durationMs = (Number(quiz.durationMinutes) || 15) * 60000;
+        const effectiveEndMs = endMs > startMs ? endMs : (startMs > 0 ? startMs + durationMs : 0);
+        const isPastGraceWindow = effectiveEndMs > 0 ? Date.now() > effectiveEndMs + 15 * 60000 : false;
+
+        if (!quiz.isWeeklyChallenge || isPastGraceWindow) {
           isPractice = true;
         } else {
           // Check if user has a prior live attempt for this weekly challenge
@@ -937,20 +945,23 @@ export async function fetchLeaderboard(
     }
 
     // Recalculate score from answers to ensure point accuracy
+    const fallbackTotalPoints = quiz.totalPoints || 100;
     attempts = attempts.map(att => {
       let trueScore = 0;
       if (att.answers && quiz.questions && (quiz.id !== 'practice-bpa-1' || quiz.questions.some(q => Object.prototype.hasOwnProperty.call(att.answers, q.id)))) {
         quiz.questions.forEach(q => {
           if (att.answers[q.id] !== undefined && att.answers[q.id] === q.correctAnswerIndex) {
-            trueScore += q.points || (quiz.questions && quiz.questions.length ? Math.round((quiz.totalPoints || 100) / quiz.questions.length) : 20);
+            trueScore += q.points || (quiz.questions && quiz.questions.length ? Math.round(fallbackTotalPoints / quiz.questions.length) : 10);
           }
         });
       } else {
         trueScore = att.score;
       }
+      const denom = att.totalPoints || fallbackTotalPoints;
       return {
         ...att,
-        score: Math.min(trueScore, att.totalPoints || 500)
+        totalPoints: denom,
+        score: Math.min(trueScore, denom)
       };
     });
 
@@ -966,7 +977,7 @@ export async function fetchLeaderboard(
     const top10 = attempts.slice(0, 10).map((att, idx) => ({
       ...att,
       rank: idx + 1,
-      accuracyPercentage: Math.round((att.score / (att.totalPoints || 500)) * 100)
+      accuracyPercentage: Math.round((att.score / (att.totalPoints || fallbackTotalPoints)) * 100)
     }));
 
     return top10;
